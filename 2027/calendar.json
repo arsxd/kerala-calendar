@@ -264,8 +264,10 @@
       "date": "2027-03-10",
       "weekday": "Wednesday",
       "name": "Id-ul-Fitr (Ramzan)",
+      "short_name": "Eid-ul-Fitr",
+      "local_name": "ചെറിയ പെരുന്നാൾ",
       "malayalam_name": "ഈദ്-ഉൽ-ഫിത്തർ (റംസാൻ)",
-      "title": "Id-ul-Fitr (Ramzan) (moon-dependent)",
+      "title": "Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)",
       "category": "Public holiday",
       "regular_closure": null,
       "moon_dependent": true,
@@ -273,7 +275,7 @@
       "malayalam": "26-7-1202",
       "saka": "19-12-1948",
       "reference": "p. 2, public holiday #4",
-      "description": "ഈദ്-ഉൽ-ഫിത്തർ (റംസാൻ)\nDate subject to change depending on the appearance of the Moon.\nPublic holiday for Kerala government offices.\nWednesday, 10 March 2027\nMalayalam 26-7-1202  ·  Saka 19-12-1948\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 2, public holiday #4\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
+      "description": "ഈദ്-ഉൽ-ഫിത്തർ (റംസാൻ)\nId-ul-Fitr (Ramzan)\nചെറിയ പെരുന്നാൾ\nDate subject to change depending on the appearance of the Moon.\nPublic holiday for Kerala government offices.\nWednesday, 10 March 2027\nMalayalam 26-7-1202  ·  Saka 19-12-1948\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 2, public holiday #4\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
     },
     {
       "id": "C0313",
@@ -584,8 +586,10 @@
       "date": "2027-05-17",
       "weekday": "Monday",
       "name": "Id-ul-Ad’ha (Bakrid)",
+      "short_name": "Eid-ul-Adha",
+      "local_name": "വലിയ പെരുന്നാൾ",
       "malayalam_name": "ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)",
-      "title": "Id-ul-Ad’ha (Bakrid) (moon-dependent)",
+      "title": "Eid-ul-Adha (വലിയ പെരുന്നാൾ)",
       "category": "Public holiday",
       "regular_closure": null,
       "moon_dependent": true,
@@ -593,7 +597,7 @@
       "malayalam": "3-10-1202",
       "saka": "27-2-1949",
       "reference": "p. 2, public holiday #10",
-      "description": "ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nDate subject to change depending on the appearance of the Moon.\nPublic holiday for Kerala government offices.\nMonday, 17 May 2027\nMalayalam 3-10-1202  ·  Saka 27-2-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 2, public holiday #10\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
+      "description": "ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nId-ul-Ad’ha (Bakrid)\nവലിയ പെരുന്നാൾ\nDate subject to change depending on the appearance of the Moon.\nPublic holiday for Kerala government offices.\nMonday, 17 May 2027\nMalayalam 3-10-1202  ·  Saka 27-2-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 2, public holiday #10\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
     },
     {
       "id": "C0523",
@@ -681,7 +685,7 @@
       "weekday": "Tuesday",
       "name": "Muharram",
       "malayalam_name": "മുഹറം",
-      "title": "Muharram (moon-dependent)",
+      "title": "Muharram",
       "category": "Public holiday",
       "regular_closure": null,
       "moon_dependent": true,
@@ -856,8 +860,10 @@
       "date": "2027-08-14",
       "weekday": "Saturday",
       "name": "Milad-i-Sherif (Birthday of Prophet Muhammed)",
+      "short_name": "Milad-i-Sherif",
+      "local_name": "നബിദിനം",
       "malayalam_name": "മിലാദി-ഷെരീഫ് (നബിദിനം)",
-      "title": "Milad-i-Sherif (Birthday of Prophet Muhammed)",
+      "title": "Milad-i-Sherif (നബിദിനം)",
       "category": "Weekend occasion",
       "regular_closure": "Second Saturday",
       "moon_dependent": false,
@@ -865,7 +871,7 @@
       "malayalam": "29-12-1202",
       "saka": "23-5-1949",
       "reference": "p. 3, weekend occasion #2",
-      "description": "മിലാദി-ഷെരീഫ് (നബിദിനം)\nKerala government offices closed · Second Saturday.\nAlready a closed day under the regular schedule.\nSaturday, 14 August 2027\nMalayalam 29-12-1202  ·  Saka 23-5-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 3, weekend occasion #2\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
+      "description": "മിലാദി-ഷെരീഫ് (നബിദിനം)\nMilad-i-Sherif (Birthday of Prophet Muhammed)\nKerala government offices closed · Second Saturday.\nAlready a closed day under the regular schedule.\nSaturday, 14 August 2027\nMalayalam 29-12-1202  ·  Saka 23-5-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 3, weekend occasion #2\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
     },
     {
       "id": "W03",

@@ -166,7 +166,7 @@ function render() {
       "<time>" +
       format(d) +
       "</time><div><strong>" +
-      safe(e.name) +
+      safe(e.short_name || e.name) +
       "</strong><small>" +
       e.weekday +
       " · " +
@@ -178,6 +178,14 @@ function render() {
       const name = document.createElement("small");
       name.lang = "ml";
       name.textContent = e.malayalam_name;
+      if (e.short_name) {
+        const original = document.createElement("small");
+        original.textContent = e.name;
+        row.querySelector("strong").after(original);
+        const local = e.local_name;
+        if (local && !e.malayalam_name.includes(local))
+          name.textContent = local + " · " + e.malayalam_name;
+      }
       row.querySelector("strong").after(name);
     }
     const more = document.createElement("small");
@@ -198,7 +206,7 @@ function render() {
     }
     const a = row.querySelector("a");
     a.download = format(d) + "-" + e.id + ".ics";
-    a.title = "Add " + e.name + " to calendar (.ics)";
+    a.title = "Add " + (e.short_name || e.name) + " to calendar (.ics)";
     a.setAttribute("aria-label", a.title);
     a.href = URL.createObjectURL(
       new Blob([data.single[e.id]], { type: "text/calendar;charset=utf-8" }),

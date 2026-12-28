@@ -88,8 +88,21 @@ assert all(e["malayalam_name"] and e["description"].startswith(e["malayalam_name
 assert named["Republic Day"]["title"] == "Republic Day"
 assert named["Good Friday"]["title"] == "Good Friday (ദുഃഖവെള്ളി)"
 assert {n for n,e in named.items() if any("\u0d00" <= c <= "\u0d7f" for c in e["title"])} == {
-    "Good Friday", "Maundy Thursday", "Independence Day"
+    "Good Friday", "Maundy Thursday", "Independence Day",
+    "Id-ul-Fitr (Ramzan)", "Id-ul-Ad’ha (Bakrid)", "Milad-i-Sherif (Birthday of Prophet Muhammed)"
 }
+for eid, title in {
+    "P04": "Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)",
+    "P10": "Eid-ul-Adha (വലിയ പെരുന്നാൾ)",
+    "W02": "Milad-i-Sherif (നബിദിനം)",
+    "P11": "Muharram",
+}.items():
+    event = next(e for e in events if e["id"] == eid)
+    assert event["title"] == title
+    if eid != "P11":
+        assert event["name"] in event["description"]
+    if event["moon_dependent"]:
+        assert "appearance of the Moon" in event["description"]
 print("All 32 Malayalam descriptions and selective title rules checked")
 
 if years.get("2028", {}).get("fixed_only"):

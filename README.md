@@ -30,7 +30,7 @@ Pick one main calendar to avoid duplicates. Add restricted or New Delhi dates se
 | New Delhi | 1 | Holi on 23 March for Kerala government offices including PSUs in New Delhi | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/delhi.ics) · [CSV](2027/delhi.csv) |
 | Complete Gazette | 89 | All entries, including conditional and location-specific dates. Use alone. | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/complete.ics) · [CSV](2027/complete.csv) |
 
-**Moon-dependent dates** are marked tentative in ICS and flagged in the title. Check later government notices for Id-ul-Fitr (10 March), Id-ul-Ad’ha (17 May) and Muharram (15 June).
+**Moon-dependent dates** are marked tentative in ICS and flagged in event descriptions and on the website. Check later government notices for Id-ul-Fitr (10 March), Id-ul-Ad’ha (17 May) and Muharram (15 June).
 
 ## Import or subscribe
 
@@ -99,4 +99,7 @@ For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `in
 
 The [name index](data/malayalam.csv) records the source page for each of the 32 named occasions in the [Kerala General Administration Department’s 2022 calendar](https://gad.kerala.gov.in/sites/default/files/inline-files/cal2022.pdf). The [2026 edition](https://gad.kerala.gov.in/sites/default/files/inline-files/calender2026.pdf) was also consulted. These editions supply terminology only. The 2027 Gazette determines dates, scope and eligibility.
 
-Search in English or Malayalam. In mobile Month view, tap a name to see the Malayalam wording. Event titles include Malayalam for Maundy Thursday, Good Friday and Independence Day. The Good Friday title uses the short form ദുഃഖവെള്ളി and its description uses the calendar's longer ദുഃഖ വെള്ളിയാഴ്ച. Spacing and punctuation are normalized. The print planner stays in English.
+Search in English or Malayalam. In mobile Month view, tap a name to see the Malayalam wording. Event titles include Malayalam for Maundy Thursday, Good Friday, Independence Day, Milad-i-Sherif and both Eids. The Good Friday title uses the short form ദുഃഖവെള്ളി and its description uses the calendar's longer ദുഃഖ വെള്ളിയാഴ്ച. Spacing and punctuation are normalized. The print planner stays in English.
+
+
+The original Gazette names remain in the details and search index. The two local Eid names come from [Kerala I&PRD](https://www.prd.kerala.gov.in/ml/node/82133) for ചെറിയ പെരുന്നാൾ and [Kerala Tourism](https://www.keralatourism.org/islam-in-kerala/festivals/eid-al-adha) for Valiya Perunnal, spelled വലിയ പെരുന്നാൾ on the [Kerala government portal](https://kerala.gov.in/subsubdetail/MTY1NDc3NDUwLjY%3D/MTA5NzkyOTc1LjE2). The [August 2026 calendar](https://gad.kerala.gov.in/sites/default/files/inline-files/calender2026.pdf#page=8) pairs Milad-i-Sherif with നബിദിനം.
