@@ -8,8 +8,6 @@ const kinds = {
   holidays: "PWF",
   office: "PWC",
   restricted: "R",
-  delhi: "D",
-  complete: "PWRDCF",
 };
 const date = (iso) => new Date(iso + "T00:00:00Z");
 const format = (d, opts) =>
@@ -91,11 +89,9 @@ async function load(targetMonth) {
   $("partial").textContent =
     year + " · Fixed dates only. Office closures are unverified.";
   $("gazette").hidden = Boolean(partial);
-  for (const option of $("type").options)
-    option.disabled = !!partial && option.value !== "holidays";
   if (partial) $("type").value = "holidays";
-  $("type").options[0].text = partial ? "Fixed dates" : "Named holidays";
-  $("type").disabled = !!partial;
+  $("type").hidden = !!partial;
+  $("delhi").hidden = $("complete").hidden = year !== "2027";
   $("pdf").hidden = year !== "2027";
   $("citation").textContent = data.source;
   const pdf = years[year].pdf_url;
@@ -119,6 +115,12 @@ function searchKey(value) {
 function render() {
   if (!data) return;
   const key = $("type").value;
+  const note = {
+    office: "Includes Sundays and second Saturdays when Kerala government offices are closed.",
+    restricted: "Only eligible groups can take these holidays. Select a date to check eligibility.",
+  }[key];
+  $("scopeNote").hidden = !note;
+  $("scopeNote").textContent = note || "";
   selected = data.events.filter((e) => kinds[key].includes(e.id[0]));
   controls();
   const monthly = view === "month";
@@ -160,7 +162,7 @@ function render() {
   $("count").textContent = compact
     ? label() + " (" + matches.length + ")"
     : monthly && !query
-      ? matches.length + " this month · " + selected.length + " in " + year
+      ? matches.length + " this month"
       : matches.length + " of " + selected.length + " dates";
   objectURLs.forEach((url) => URL.revokeObjectURL(url));
   objectURLs = [];
@@ -175,13 +177,13 @@ function render() {
         <summary>
           <time datetime="${e.date}">${format(d)}</time>
           <span class="weekday">${e.weekday.slice(0, 3)}</span>
-          <strong>${safe(e.short_name || e.name)}</strong>
+          <span class="eventName">${safe(e.short_name || e.name)}</span>
           ${e.moon_dependent ? '<span class="warn" title="Moon-dependent" aria-label="Moon-dependent">☾</span>' : ""}
         </summary>
         <div>
           ${e.malayalam_name ? `<small lang="ml">${safe(e.malayalam_name)}${e.local_name && !e.malayalam_name.includes(e.local_name) ? " · " + safe(e.local_name) : ""}</small>` : ""}
           ${e.short_name ? `<small>${safe(e.alias || e.name)}</small>` : ""}
-          <small>${e.weekday} · ${e.category}${e.moon_dependent ? ' · <span class="warn">Moon-dependent</span>' : ""}</small>
+          ${e.moon_dependent ? '<small class="warn">Date may change with moon sighting.</small>' : ""}
           ${e.eligibility ? `<small>${safe(e.eligibility)}</small>` : ""}
           ${e.malayalam ? `<small>Malayalam ${eraDate(e.malayalam)} · Saka ${eraDate(e.saka)}</small>` : ""}
         </div>
@@ -202,7 +204,7 @@ function render() {
       monthly && !query && years[year].fixed_only
         ? "<p>No fixed dates this month. Open List to see the full selection.</p>"
         : monthly && !query
-          ? "<p>No entries this month for this calendar.</p>"
+          ? "<p>No " + label().toLowerCase() + " this month.</p>"
           : "<p>No matching dates. Try another month or clear the search.</p>";
 }
 function subscribe() {
@@ -216,13 +218,13 @@ function subscribe() {
     selected.length +
     " dates in " +
     year +
-    ". Includes the whole calendar, regardless of search or month.</p>" +
+    ".</p>" +
     "<strong>Subscribe for all years</strong><small>Includes " +
     Object.keys(years)
       .filter((y) => !years[y].fixed_only || kinds[key].includes("F"))
       .map((y) => (years[y].fixed_only ? y + " (fixed dates only)" : y))
       .join(", ") +
-    ". Future years appear here once we add the published dates. Refresh timing depends on your app.</small>" +
+    ". New dates sync when your app refreshes.</small>" +
     '<a class="button primary" href="' +
     url.replace("https:", "webcal:") +
     '">Subscribe in Apple Calendar</a>' +
@@ -306,7 +308,7 @@ function plan() {
   $("breaks").lastElementChild.textContent =
     "Based on " +
     named.length +
-    " named dates for " +
+    " holidays in " +
     year +
     " and your chosen weekend. Check your employer’s schedule before booking.";
 }

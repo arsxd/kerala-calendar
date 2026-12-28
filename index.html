@@ -10,9 +10,9 @@
     />
     <meta name="theme-color" content="#15251d" />
     <link rel="stylesheet" href="assets/ui.css?v=f795a204e023" />
-    <link rel="stylesheet" href="style.css?v=c33eae9094e2" />
+    <link rel="stylesheet" href="style.css?v=79d409f87723" />
     <link rel="icon" href="icon.svg" />
-    <script defer src="assets/site.js?v=a1cb4947ca66"></script>
+    <script defer src="assets/site.js?v=359f3aeb2e9e"></script>
   </head>
   <body>
     <header>
@@ -71,11 +71,9 @@
           </div>
           <div class="tools" id="filters">
             <select id="type" aria-label="Calendar type">
-              <option value="holidays">Named holidays</option>
+              <option value="holidays">Holidays</option>
               <option value="office">Office closures</option>
               <option value="restricted">Restricted holidays</option>
-              <option value="delhi">New Delhi only</option>
-              <option value="complete">Complete Gazette</option>
             </select>
             <select id="month" aria-label="Month">
               <option value="">All months</option>
@@ -87,6 +85,7 @@
               aria-label="Search holidays"
             />
           </div>
+          <small id="scopeNote" hidden></small>
           <div id="list"></div>
         </div>
       </section>
@@ -107,23 +106,25 @@
         </div>
         <div id="ideas"></div>
         <small
-          >Based on the 28 named dates for 2027 and your selected weekend. Check
+          >Based on 28 holidays for 2027 and your selected weekend. Check
           your employer’s schedule before booking.</small
         >
       </section>
       <footer id="source">
-        <p id="citation"></p>
-        <p>
-          Independent calendar for Kerala government offices. Banks, schools and
-          private employers may follow different schedules. Moon-dependent dates
-          can change.
-        </p>
         <div class="actions">
-          <a id="gazette">Gazette portal ↗</a
-          ><a id="pdf" href="output/pdf/kerala-2027.pdf">Print planner</a
-          ><a id="csv" download>CSV</a><a id="json" download>JSON</a
-          ><a href="https://github.com/arsxd/kerala-holidays">GitHub ↗</a>
+          <a id="pdf" href="output/pdf/kerala-2027.pdf">Print planner</a>
+          <a href="https://github.com/arsxd/kerala-holidays">GitHub ↗</a>
         </div>
+        <details>
+          <summary>Sources and other downloads</summary>
+          <p id="citation"></p>
+          <p>Based on Kerala government office holidays. Banks, schools and employers may follow different schedules.</p>
+          <div class="actions">
+            <a id="gazette">Gazette portal ↗</a>
+            <a id="delhi" href="2027/delhi.ics" download>Holi · Kerala offices in New Delhi only (.ics)</a>
+            <a id="complete" href="2027/complete.ics" download>Full 2027 calendar (.ics)</a>
+            <a id="csv" download>CSV</a><a id="json" download>JSON</a>
+          </div>
         <small
           >Photo ·
           <a
@@ -139,6 +140,7 @@
             >Liquid Glass UI</a
           ></small
         >
+        </details>
       </footer>
     </main>
     <dialog aria-labelledby="heading">
