@@ -88,7 +88,8 @@ async function load(targetMonth) {
   if (targetMonth) month = targetMonth;
   const partial = years[year].fixed_only;
   $("partial").hidden = !partial;
-  $("partial").textContent = year + " · Fixed dates only. Office closures are unverified.";
+  $("partial").textContent =
+    year + " · Fixed dates only. Office closures are unverified.";
   $("gazette").hidden = Boolean(partial);
   for (const option of $("type").options)
     option.disabled = !!partial && option.value !== "holidays";
@@ -109,7 +110,10 @@ const mobile = matchMedia("(max-width: 800px)");
 mobile.addEventListener("change", render);
 
 function searchKey(value) {
-  return value.normalize("NFC").toLowerCase().replace(/[\s.\-\u200c\u200d]/g, "");
+  return value
+    .normalize("NFC")
+    .toLowerCase()
+    .replace(/[\s.\-\u200c\u200d]/g, "");
 }
 
 function render() {
@@ -131,6 +135,10 @@ function render() {
     : view === "list"
       ? "Holidays"
       : "Leave planner";
+  $("dates").classList.toggle(
+    "busy",
+    monthly && selected.filter((e) => e.date.slice(5, 7) === pad(month)).length >= 3,
+  );
   if (monthly) drawMonth();
   $("csv").href = year + "/" + key + ".csv";
   const query = searchKey($("search").value);
@@ -147,8 +155,7 @@ function render() {
         e.eligibility,
         e.date,
         format(date(e.date)),
-      ]
-        .some((field) => field && searchKey(field).includes(query)),
+      ].some((field) => field && searchKey(field).includes(query)),
   );
   $("count").textContent = compact
     ? label() + " (" + matches.length + ")"
@@ -163,48 +170,23 @@ function render() {
     row.className = "row";
     row.id = "day-" + e.date;
     const d = date(e.date);
-    row.innerHTML =
-      "<time>" +
-      format(d) +
-      "</time><div><strong>" +
-      safe(e.short_name || e.name) +
-      "</strong><small>" +
-      e.weekday +
-      " · " +
-      e.category +
-      (e.moon_dependent ? ' · <span class="warn">Moon-dependent</span>' : "") +
-      '</small></div><a><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16m-8 3v6m-3-3h6"/></svg></a>';
-    row.querySelector("time").dateTime = e.date;
-    if (e.malayalam_name) {
-      const name = document.createElement("small");
-      name.lang = "ml";
-      name.textContent = e.malayalam_name;
-      if (e.short_name) {
-        const original = document.createElement("small");
-        original.textContent = e.alias || e.name;
-        row.querySelector("strong").after(original);
-        const local = e.local_name;
-        if (local && !e.malayalam_name.includes(local))
-          name.textContent = local + " · " + e.malayalam_name;
-      }
-      row.querySelector("strong").after(name);
-    }
-    const more = document.createElement("small");
-    more.textContent =
-      e.eligibility ||
-      (e.malayalam
-        ? "Malayalam " + eraDate(e.malayalam) + " · Saka " + eraDate(e.saka)
-        : "");
-    row.querySelector("div").append(more);
-    if (compact) {
-      const details = document.createElement("details");
-      const summary = document.createElement("summary");
-      const info = row.querySelector("div");
-      summary.append(row.querySelector("time"), info.querySelector("strong"));
-      if (e.moon_dependent) summary.lastChild.append(" *");
-      details.append(summary, info);
-      row.prepend(details);
-    }
+    row.innerHTML = `
+      <details>
+        <summary>
+          <time datetime="${e.date}">${format(d)}</time>
+          <span class="weekday">${e.weekday.slice(0, 3)}</span>
+          <strong>${safe(e.short_name || e.name)}</strong>
+          ${e.moon_dependent ? '<span class="warn" title="Moon-dependent" aria-label="Moon-dependent">☾</span>' : ""}
+        </summary>
+        <div>
+          ${e.malayalam_name ? `<small lang="ml">${safe(e.malayalam_name)}${e.local_name && !e.malayalam_name.includes(e.local_name) ? " · " + safe(e.local_name) : ""}</small>` : ""}
+          ${e.short_name ? `<small>${safe(e.alias || e.name)}</small>` : ""}
+          <small>${e.weekday} · ${e.category}${e.moon_dependent ? ' · <span class="warn">Moon-dependent</span>' : ""}</small>
+          ${e.eligibility ? `<small>${safe(e.eligibility)}</small>` : ""}
+          ${e.malayalam ? `<small>Malayalam ${eraDate(e.malayalam)} · Saka ${eraDate(e.saka)}</small>` : ""}
+        </div>
+      </details>
+      <a><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16m-8 3v6m-3-3h6"/></svg></a>`;
     const a = row.querySelector("a");
     a.download = format(d) + "-" + e.id + ".ics";
     a.title = "Add " + (e.short_name || e.name) + " to calendar (.ics)";
@@ -220,8 +202,8 @@ function render() {
       monthly && !query && years[year].fixed_only
         ? "<p>No fixed dates this month. Open List to see the full selection.</p>"
         : monthly && !query
-        ? "<p>No entries this month for this calendar.</p>"
-        : "<p>No matching dates. Try another month or clear the search.</p>";
+          ? "<p>No entries this month for this calendar.</p>"
+          : "<p>No matching dates. Try another month or clear the search.</p>";
 }
 function subscribe() {
   $("heading").textContent = "Add to calendar";
@@ -237,8 +219,9 @@ function subscribe() {
     ". Includes the whole calendar, regardless of search or month.</p>" +
     "<strong>Subscribe for all years</strong><small>Includes " +
     Object.keys(years)
-      .filter(y => !years[y].fixed_only || kinds[key].includes("F"))
-      .map(y => years[y].fixed_only ? y + " (fixed dates only)" : y).join(", ") +
+      .filter((y) => !years[y].fixed_only || kinds[key].includes("F"))
+      .map((y) => (years[y].fixed_only ? y + " (fixed dates only)" : y))
+      .join(", ") +
     ". Future years appear here once we add the published dates. Refresh timing depends on your app.</small>" +
     '<a class="button primary" href="' +
     url.replace("https:", "webcal:") +
@@ -342,8 +325,12 @@ async function init() {
   const params = new URLSearchParams(location.search);
   const requested = params.get("year");
   if (params.get("view") === "list") view = "list";
-  $("year").value = Object.hasOwn(years,requested) ? requested :
-    Object.keys(years).filter(y => !years[y].fixed_only).sort().at(-1);
+  $("year").value = Object.hasOwn(years, requested)
+    ? requested
+    : Object.keys(years)
+        .filter((y) => !years[y].fixed_only)
+        .sort()
+        .at(-1);
   await load();
   $("year").onchange = () => load(month).catch(failed);
   $("filterToggle").onclick = () => {
