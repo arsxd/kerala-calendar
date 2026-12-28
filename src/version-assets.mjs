@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const html = readFileSync("index.html", "utf8");
 const versioned = html.replace(
-  /((?:href|src)=")([\w./-]+\.(?:js|css))(?:\?v=[a-f0-9]+)?"/g,
+  /((?:href|src)=")([\w./-]+\.(?:js|css|svg))(?:\?v=[a-f0-9]+)?"/g,
   (_, prefix, path) => {
     const digest = createHash("sha256").update(readFileSync(path)).digest("hex");
     return prefix + path + "?v=" + digest.slice(0, 12) + '"';

@@ -1,1 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#114f42"/><circle cx="20" cy="17" r="9" fill="#ffaf62"/><path stroke="#fff9dd" stroke-width="2" d="M5 22h30M10 27h20M15 32h10"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Kerala Holidays</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#ffe7b0"/>
+    </linearGradient>
+    <linearGradient id="red" x2=".3" y2="1">
+      <stop stop-color="#ff6351"/><stop offset="1" stop-color="#ce1439"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".8" y2="1">
+      <stop stop-color="#10b586"/><stop offset="1" stop-color="#005648"/>
+    </linearGradient>
+    <clipPath id="page"><rect x="2" y="6" width="60" height="56" rx="13"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)">
+    <path fill="url(#sky)" d="M2 6h60v56H2z"/>
+    <circle cx="34" cy="40" r="12" fill="#ffac16"/>
+    <path fill="#6dc953" d="M2 33Q21 34 46 56H2z"/>
+    <path fill="url(#hill)" d="M2 57C25 55 40 33 62 32v30H2z"/>
+    <path fill="#00795a" d="M2 42Q21 44 50 62H2z"/>
+    <path fill="url(#red)" d="M2 6h60v17H2z"/>
+  </g>
+  <path stroke="#fff" stroke-opacity=".52" stroke-width="1.5" fill="none"
+    d="M16 7h32q13 0 13 13v28q0 13-13 13H16Q3 61 3 48V20Q3 7 16 7z"/>
+  <path stroke="#a91230" stroke-width="10" stroke-linecap="round" d="M18 9v5m28-5v5"/>
+  <path stroke="white" stroke-width="7" stroke-linecap="round" d="M18 5v8m28-8v8"/>
+</svg>
