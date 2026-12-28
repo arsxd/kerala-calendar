@@ -37,6 +37,10 @@ FIXED = {
 }
 
 
+def event_description(notes):
+    return "\n".join([*notes, "", REPOSITORY]) if notes else ""
+
+
 def fixed_records(year):
     for original in records(2027):
         name = original["name"]
@@ -44,10 +48,10 @@ def fixed_records(year):
             continue
         day = date.fromisoformat(f"{year}-{FIXED[name]}")
         assert original["date"][5:] == FIXED[name]
-        notes = [REPOSITORY, original["malayalam_name"], "Office closure not yet verified."]
+        notes = [original["malayalam_name"], "Office closure not yet verified."]
         yield dict(original, id=f"F{day:%m%d}", date=str(day), weekday=day.strftime("%A"),
                    category="Fixed-date observance", regular_closure=None,
-                   malayalam=None, saka=None, reference=None, description="\n".join(notes))
+                   malayalam=None, saka=None, reference=None, description=event_description(notes))
 
 
 def records(year=2027):
@@ -91,7 +95,7 @@ def records(year=2027):
             title += " · " + ("Restricted" if kind == "R" else "New Delhi only")
         if kind == "C":
             title += " · Kerala offices closed"
-        notes = [REPOSITORY]
+        notes = []
         if ml:
             notes.append(f"{alias} · {ml}" if alias else ml)
         if short and not alias and " (" in r["name"]:
@@ -109,7 +113,7 @@ def records(year=2027):
                    malayalam_name=ml, title=title, category=KINDS[kind], regular_closure=closure or None,
                    moon_dependent=bool(r.get("moon")), eligibility=r.get("eligibility") or None,
                    malayalam=r.get("malayalam") or None, saka=r.get("saka") or None,
-                   reference=ref, description="\n".join(notes))
+                   reference=ref, description=event_description(notes))
 
 
 def escape(s):
@@ -158,7 +162,8 @@ def export(key, label, events, year=None):
                           f"DTSTAMP:{meta['timestamp']}", f"SEQUENCE:{meta['sequence']}",
                           f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                           f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
-                          "COLOR:red", "SUMMARY:" + escape(r["title"]), "DESCRIPTION:" + escape(r["description"]),
+                          "COLOR:red", "SUMMARY:" + escape(r["title"]),
+                          *(["DESCRIPTION:" + escape(r["description"])] if r["description"] else []),
                           *(["LOCATION:" + escape(location)] if location else []),
                           "URL:" + REPOSITORY,
                           "CATEGORIES:Kerala," + r["category"], "TRANSP:TRANSPARENT",

@@ -51,7 +51,7 @@ The original `feeds/holidays.ics` URL carries the same events as `kerala.ics`. S
 
 Subscriptions can pick up edits published here. There is no automatic monitoring of government orders. Client refresh timing and support for GitHub raw links may vary.
 
-ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. Event notes start with the GitHub link. The JSON file retains Gazette references and the website shows Malayalam and Saka dates in expanded details. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
+ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. The GitHub link appears at the end of holiday notes. Routine closures keep it only in the event URL field. The JSON file retains Gazette references and the website shows Malayalam and Saka dates in expanded details. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
 
 ![Year planner with monthly lists of Kerala holidays](2027/planner.svg)
 

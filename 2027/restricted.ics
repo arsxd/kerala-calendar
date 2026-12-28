@@ -11,16 +11,16 @@ X-WR-CALDESC:Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-R01@arsxd.github.io
-DTSTAMP:20261228T091246Z
-SEQUENCE:7
+DTSTAMP:20261228T091419Z
+SEQUENCE:8
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 COLOR:red
 SUMMARY:Ayya Vaikunda Swami Jayanthi · Restricted
-DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഅയ്യാ വ
- ൈകുണ്ഠ സ്വാമികളുടെ ജന്മദിന
- ം\nEmployees of government and quasi-government bodies and public sector
-  undertakings and teachers belonging to the Nadar community.
+DESCRIPTION:അയ്യാ വൈകുണ്ഠ സ്വാമികള
+ ുടെ ജന്മദിനം\nEmployees of government and quasi-gove
+ rnment bodies and public sector undertakings and teachers belonging to the
+  Nadar community.\n\nhttps://github.com/arsxd/kerala-holidays
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Restricted holiday
 TRANSP:TRANSPARENT
@@ -28,14 +28,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R02@arsxd.github.io
-DTSTAMP:20261228T091246Z
-SEQUENCE:7
+DTSTAMP:20261228T091419Z
+SEQUENCE:8
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 COLOR:red
 SUMMARY:Avani Avittam · Restricted
-DESCRIPTION:https://github.com/arsxd/kerala-holidays\nആവണി അവ
- ിട്ടം\nGovernment employees belonging to the Brahmin community.
+DESCRIPTION:ആവണി അവിട്ടം\nGovernment employees belong
+ ing to the Brahmin community.\n\nhttps://github.com/arsxd/kerala-holidays
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Restricted holiday
 TRANSP:TRANSPARENT
@@ -43,16 +43,16 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R03@arsxd.github.io
-DTSTAMP:20261228T091246Z
-SEQUENCE:7
+DTSTAMP:20261228T091419Z
+SEQUENCE:8
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 COLOR:red
 SUMMARY:Vishwakarma Day · Restricted
-DESCRIPTION:https://github.com/arsxd/kerala-holidays\nവിശ്വകർ
- മ്മദിനം\nEmployees of government and quasi-government bodies
-  and public sector undertakings and teachers belonging to the Vishwakarma 
- community.
+DESCRIPTION:വിശ്വകർമ്മദിനം\nEmployees of govern
+ ment and quasi-government bodies and public sector undertakings and teache
+ rs belonging to the Vishwakarma community.\n\nhttps://github.com/arsxd/ker
+ ala-holidays
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Restricted holiday
 TRANSP:TRANSPARENT

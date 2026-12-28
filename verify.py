@@ -38,8 +38,8 @@ for key, count in dict(holidays=28, office=85, restricted=3, delhi=1, complete=8
         assert str(item["SUMMARY"]) == row["Subject"] == by_day[day]["title"]
         repo = "https://github.com/arsxd/kerala-holidays"
         assert str(item["URL"]) == repo
-        assert str(item["DESCRIPTION"]) == row["Description"] == by_day[day]["description"]
-        assert row["Description"].splitlines()[0] == repo and "compose.kerala.gov.in" not in row["Description"]
+        assert str(item.get("DESCRIPTION", "")) == row["Description"] == by_day[day]["description"]
+        assert "compose.kerala.gov.in" not in row["Description"]
         assert row["Start Date"] == row["End Date"] == day.strftime("%m/%d/%Y")
         assert row["All Day Event"] == "True"
     print(key, count)
@@ -121,8 +121,13 @@ if years.get("2028", {}).get("fixed_only"):
 
 assert Path("kerala.ics").read_bytes() == Path("feeds/holidays.ics").read_bytes()
 for event in Calendar.from_ical(Path("feeds/complete.ics").read_bytes()).walk("VEVENT"):
-    notes = str(event["DESCRIPTION"])
-    assert notes.splitlines()[0] == str(event["URL"]) == repo
+    notes = str(event.get("DESCRIPTION", ""))
+    assert str(event["URL"]) == repo
+    if "-C" in str(event["UID"]):
+        assert not notes
+    else:
+        assert notes.endswith("\n\n" + repo) and notes.count(repo) == 1
+        assert notes.splitlines()[0].strip()
     assert "Gazette" not in notes and "Saka" not in notes
     assert ("LOCATION" in event) == ("New Delhi" in str(event["SUMMARY"]))
     assert event.decoded("DTSTART").strftime("%d %B %Y") not in notes
