@@ -78,3 +78,11 @@ The source rows use P for page 2 public holidays, W for page 3 weekend occasions
 - [Apple](https://support.apple.com/guide/iphone/iph3d1110d4/ios), [Google](https://support.google.com/calendar/answer/37100?hl=en) and [Microsoft](https://support.microsoft.com/en-gb/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web) document different subscription paths. The website offers app-specific help and a copyable HTTPS URL.
 - [India’s holiday calendar](https://www.india.gov.in/calendar/kerala) distinguishes holiday categories and supports month navigation. This site uses the state Gazette as its own source and keeps restricted eligibility visible.
 - Suggested next additions are a dated corrections log linking each amendment, Malayalam search with reviewed spellings, and a separate bank feed only after checking the applicable [RBI holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx).
+
+## Website development
+
+The site uses [Liquid Glass UI](https://liquidglass.onemorethink.dev/) for its buttons and segmented view selector. The required component sources are vendored in [src/glass](src/glass) under the [MIT license](src/glass/LICENSE). The calendar uses the annual JSON and ICS directly. A data-only update does not require a JavaScript rebuild.
+
+For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Include the regenerated JS and CSS under `assets/` in the commit. GitHub Pages serves these files directly.
+
+[Panorama of Munnar Tea Gardens](https://commons.wikimedia.org/wiki/File:Panorama_of_Munnar_Tea_Gardens.jpg) by IM3847 was resized, converted to WebP and cropped in the layout. The photograph and its adaptation are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

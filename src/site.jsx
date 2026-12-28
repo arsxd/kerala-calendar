@@ -1,3 +1,6 @@
+import { createRoot } from "react-dom/client";
+import { GlassButton } from "./glass/glass-button";
+import { GlassTabs } from "./glass/glass-tabs";
 const $ = (id) => document.getElementById(id);
 const dialog = document.querySelector("dialog");
 const base = "https://arsxd.github.io/kerala-holidays/";
@@ -13,7 +16,11 @@ const format = (d, opts) =>
   opts
     ? d.toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" })
     : d.toISOString().slice(0, 10).split("-").reverse().join("-");
-const eraDate = (value) => value.split("-").map((v) => v.padStart(2, "0")).join("-");
+const eraDate = (value) =>
+  value
+    .split("-")
+    .map((v) => v.padStart(2, "0"))
+    .join("-");
 const label = () => $("type").selectedOptions[0].text;
 const safe = (value) =>
   String(value)
@@ -62,7 +69,15 @@ async function load() {
   if (chosen !== $("year").value) return;
   year = chosen;
   data = next;
-  $("edition").textContent = year;
+  const today = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "numeric",
+  }).formatToParts(new Date());
+  month =
+    today.find((p) => p.type === "year").value === year
+      ? Number(today.find((p) => p.type === "month").value)
+      : 1;
   $("pdf").hidden = year !== "2027";
   $("citation").textContent = data.source;
   $("gazette").href = data.qr_url;
@@ -75,27 +90,49 @@ function render() {
   if (!data) return;
   const key = $("type").value;
   selected = data.events.filter((e) => kinds[key].includes(e.id[0]));
-  $("scope").textContent =
-    selected.length + " " + label().toLowerCase() + " · All-day events";
-  $("download").href = year + "/" + key + ".ics";
-  $("download").querySelector("span").textContent = "Download " + year;
+  controls();
+  const monthly = view === "month";
+  $("search").placeholder = monthly ? "Search month" : "Search holidays";
+  $("dates").hidden = view === "breaks";
+  $("breaks").hidden = view !== "breaks";
+  $("dates").classList.toggle("listView", !monthly);
+  $("month").hidden = monthly;
+  $("calendar").hidden = !monthly;
+  $("arrows").hidden = !monthly;
+  $("title").textContent = monthly
+    ? $("month").options[month].text
+    : view === "list"
+      ? "Holidays"
+      : "Leave planner";
+  if (monthly) drawMonth();
   $("csv").href = year + "/" + key + ".csv";
   const query = $("search").value.trim().toLowerCase();
   const matches = selected.filter(
     (e) =>
-      e.date.slice(5, 7).startsWith($("month").value) &&
-      [e.name, e.weekday, e.category, e.eligibility, e.date, format(date(e.date))]
+      e.date.slice(5, 7).startsWith(monthly ? pad(month) : $("month").value) &&
+      [
+        e.name,
+        e.weekday,
+        e.category,
+        e.eligibility,
+        e.date,
+        format(date(e.date)),
+      ]
         .join(" ")
         .toLowerCase()
         .includes(query),
   );
-  $("count").textContent = matches.length + " of " + selected.length + " dates";
+  $("count").textContent =
+    monthly && !query
+      ? matches.length + " this month · " + selected.length + " in " + year
+      : matches.length + " of " + selected.length + " dates";
   objectURLs.forEach((url) => URL.revokeObjectURL(url));
   objectURLs = [];
   $("list").replaceChildren();
   for (const e of matches) {
     const row = document.createElement("div");
     row.className = "row";
+    row.id = "day-" + e.date;
     const d = date(e.date);
     row.innerHTML =
       "<time>" +
@@ -112,7 +149,9 @@ function render() {
     const more = document.createElement("small");
     more.textContent =
       e.eligibility ||
-      (e.malayalam ? "Malayalam " + eraDate(e.malayalam) + " · Saka " + eraDate(e.saka) : "");
+      (e.malayalam
+        ? "Malayalam " + eraDate(e.malayalam) + " · Saka " + eraDate(e.saka)
+        : "");
     row.querySelector("div").append(more);
     const a = row.querySelector("a");
     a.download = format(d) + "-" + e.id + ".ics";
@@ -126,7 +165,9 @@ function render() {
   }
   if (!matches.length)
     $("list").innerHTML =
-      "<p>No dates match. Try another month or clear the search.</p>";
+      monthly && !query
+        ? "<p>No entries this month for this calendar.</p>"
+        : "<p>No matching dates. Try another month or clear the search.</p>";
 }
 function subscribe() {
   $("heading").textContent = "Add to calendar";
@@ -244,8 +285,131 @@ async function init() {
   );
   await load();
   $("year").onchange = () => load().catch(failed);
-  $("search").oninput = $("month").onchange = $("type").onchange = render;
+  $("search").oninput = render;
+  $("type").onchange = () => {
+    $("search").value = "";
+    render();
+  };
+  $("month").onchange = render;
   $("weekend").onchange = $("budget").onchange = plan;
-  $("subscribe").onclick = $("addSet").onclick = subscribe;
+}
+
+let month = 1,
+  view = "month";
+const actions = createRoot($("actions")),
+  arrows = createRoot($("arrows")),
+  tabs = createRoot($("tabs"));
+const icon = (path) => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d={path} />
+  </svg>
+);
+function changeMonth(offset) {
+  month = ((month - 1 + offset + 12) % 12) + 1;
+  $("search").value = "";
+  render();
+}
+function controls() {
+  const key = $("type").value;
+  actions.render(
+    <>
+      <GlassButton
+        asChild
+        size="md"
+        icon={icon("M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5")}
+        iconPosition="start"
+      >
+        <a
+          aria-label={"Download " + year + " calendar"}
+          id="download"
+          href={year + "/" + key + ".ics"}
+          download
+        >
+          Download {year}
+        </a>
+      </GlassButton>
+      <GlassButton
+        id="subscribe"
+        size="md"
+        onClick={subscribe}
+        icon={icon("M12 4v16M4 12h16")}
+        iconPosition="start"
+      >
+        Add to calendar
+      </GlassButton>
+    </>,
+  );
+  arrows.render(
+    <>
+      {[-1, 1].map((n) => (
+        <GlassButton
+          className="arrow"
+          key={n}
+          aria-label={n < 0 ? "Previous month" : "Next month"}
+          onClick={() => changeMonth(n)}
+        >
+          {icon(n < 0 ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7")}
+        </GlassButton>
+      ))}
+    </>,
+  );
+  tabs.render(
+    <GlassTabs
+      surface="liquid"
+      className="bg-white/85 backdrop-blur-xl shadow-sm"
+      size="lg"
+      aria-label="Calendar view"
+      value={view}
+      onValueChange={(v) => {
+        if (v === view) return;
+        if (v === "month" && $("month").value) month = Number($("month").value);
+        $("month").value = $("search").value = "";
+        if (v === "breaks") $("type").value = "holidays";
+        view = v;
+        render();
+      }}
+      options={[
+        { value: "month", label: "Month" },
+        { value: "list", label: "List" },
+        { value: "breaks", label: "Leave planner" },
+      ]}
+    />,
+  );
+}
+$("week").innerHTML = "Sun Mon Tue Wed Thu Fri Sat"
+  .split(" ")
+  .map((s) => "<span>" + s + "</span>")
+  .join("");
+function drawMonth() {
+  const first = new Date(Date.UTC(year, month - 1, 1));
+  const total = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const grid = $("grid");
+  grid.replaceChildren();
+  for (let n = 1; n <= total; n++) {
+    const iso = year + "-" + pad(month) + "-" + pad(n);
+    const holiday = selected.find((e) => e.date === iso);
+    const regular = data.events.some(
+      (e) => e.date === iso && e.regular_closure,
+    );
+    const named = holiday && holiday.id[0] !== "C";
+    const cell = document.createElement(holiday ? "button" : "span");
+    cell.textContent = n;
+    if (n === 1) cell.style.gridColumnStart = first.getUTCDay() + 1;
+    if (regular) cell.classList.add("regular");
+    if (named) cell.classList.add("named");
+    if (holiday) {
+      cell.title = holiday.title;
+      cell.setAttribute("aria-label", format(date(iso)) + " " + holiday.title);
+      cell.onclick = () => {
+        $("search").value = "";
+        render();
+        const row = $("day-" + iso);
+        row.classList.add("chosen");
+        row.querySelector("a").focus({ preventScroll: true });
+        row.scrollIntoView({ block: "nearest" });
+      };
+    }
+    grid.append(cell);
+  }
 }
 init().catch(failed);
