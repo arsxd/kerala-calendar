@@ -172,31 +172,6 @@ summary {
 #grid button:hover {
   box-shadow: 0 0 0 4px #c6213925;
 }
-.legend {
-  display: flex;
-  gap: 24px;
-  font-size: 13px;
-  color: var(--dim);
-  border-top: 1px solid var(--line);
-  padding-top: 16px;
-  justify-content: center;
-}
-.legend span:before {
-  display: inline-block;
-  content: "";
-  background: var(--red);
-  border-radius: 50%;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
-}
-.legend span + span:before {
-  content: "14";
-  background: none;
-  width: auto;
-  color: var(--red);
-  font-weight: 650;
-}
 .tools select,
 input {
   background: #f2f4f2;
@@ -262,8 +237,16 @@ small,
   border-radius: 8px;
   border-color: transparent;
 }
+#filterToggle {
+  display: none;
+}
 #agenda {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+}
+#filters {
+  order: -1;
 }
 #list > p,
 #breaks p {
@@ -402,7 +385,7 @@ summary {
   }
   #calendar {
     max-width: 520px;
-    margin: auto auto 28px;
+    margin: auto;
   }
   main {
     padding: 14px 0;
@@ -415,10 +398,6 @@ summary {
   #week {
     padding: 8px 0;
     font-size: 13px;
-  }
-  .legend {
-    font-size: 12px;
-    padding-top: 12px;
   }
   #breaks .tools,
   .listView .tools {
@@ -500,9 +479,6 @@ summary {
     padding: 0 9px;
     font-size: 12px;
   }
-  .legend {
-    gap: 13px;
-  }
 }
 
 .panorama {
@@ -553,5 +529,123 @@ summary {
   .panorama {
     width: 164%;
     object-position: left 56%;
+  }
+}
+
+@media (max-width: 800px) {
+  #dates:not(.listView) {
+    max-width: 520px;
+    margin-inline: auto;
+  }
+  #dates:not(.listView) #monthBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  #dates:not(.listView) #count {
+    font-size: 15px;
+    font-weight: 600;
+    color: inherit;
+    padding: 0;
+  }
+  #dates:not(.listView) #filterToggle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: 14px;
+  }
+  #filterToggle svg {
+    width: 17px;
+  }
+  #dates:not(.listView) #filters {
+    order: 0;
+    margin: 0 0 12px;
+  }
+  #dates:not(.listView) #monthBar:has([aria-expanded="false"]) + #filters {
+    display: none;
+  }
+  #dates:not(.listView) .row {
+    padding: 3px 0;
+    gap: 6px;
+  }
+  .row details {
+    padding: 0;
+    border: none;
+  }
+  .row summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 46px;
+    list-style: none;
+  }
+  .row summary::-webkit-details-marker {
+    display: none;
+  }
+  .row summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    margin: 0 6px 3px auto;
+    flex: none;
+    border: solid var(--dim);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .row details[open] summary::after {
+    transform: rotate(225deg);
+  }
+  .row summary time {
+    white-space: nowrap;
+    font-size: 13px;
+  }
+  .row summary strong {
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+  .row details div {
+    padding-bottom: 10px;
+  }
+  #dates:not(.listView) .row a {
+    grid-row: 1;
+    align-self: start;
+  }
+  #grid {
+    row-gap: 3px;
+    padding: 6px 0 10px;
+  }
+  main {
+    padding-top: 6px;
+  }
+}
+@media (max-width: 800px) and (max-height: 740px) {
+  header .wrap {
+    min-height: 205px;
+    padding: 13px 0;
+  }
+  .bottom {
+    gap: 14px;
+  }
+  #grid > * {
+    width: 36px;
+    height: 36px;
+  }
+}
+@media (max-width: 800px) and (max-height: 630px) {
+  header .wrap {
+    min-height: 168px;
+    padding: 8px 0;
+  }
+  .bottom {
+    gap: 9px;
+  }
+  #grid {
+    row-gap: 0;
+  }
+  #grid > * {
+    width: 32px;
+    height: 32px;
   }
 }

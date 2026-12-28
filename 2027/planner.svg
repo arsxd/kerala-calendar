@@ -7,9 +7,7 @@
 <text x="1148" y="113" font-size="114" fill="#006755" font-weight="700" text-anchor="end">2027</text>
 <circle cx="63" cy="163" r="7" fill="#bc1826"/>
 <text x="80" y="169" font-size="18" fill="#133831" font-weight="400" text-anchor="start">Named holiday</text>
-<text x="245" y="169" font-size="18" fill="#bc1826" font-weight="700" text-anchor="start">14</text>
-<text x="277" y="169" font-size="18" fill="#133831" font-weight="400" text-anchor="start">Sunday or second Saturday</text>
-<text x="586" y="169" font-size="18" fill="#133831" font-weight="400" text-anchor="start">*  Moon-dependent</text>
+<text x="254" y="169" font-size="18" fill="#133831" font-weight="400" text-anchor="start">*  Moon-dependent</text>
 <text x="1147" y="169" font-size="16" fill="#bc1826" font-weight="700" text-anchor="end">11-09-2027 to 15-09-2027   /   Five days closed</text>
 <path d="M54 202h340" stroke="#acbdb4"/>
 <text x="54" y="236" font-size="26" fill="#133831" font-weight="700" text-anchor="start">January</text>

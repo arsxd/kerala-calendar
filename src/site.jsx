@@ -90,12 +90,16 @@ async function load() {
   render();
   plan();
 }
+const mobile = matchMedia("(max-width: 800px)");
+mobile.addEventListener("change", render);
+
 function render() {
   if (!data) return;
   const key = $("type").value;
   selected = data.events.filter((e) => kinds[key].includes(e.id[0]));
   controls();
   const monthly = view === "month";
+  const compact = monthly && mobile.matches;
   $("search").placeholder = monthly ? "Search month" : "Search holidays";
   $("dates").hidden = view === "breaks";
   $("breaks").hidden = view !== "breaks";
@@ -126,8 +130,9 @@ function render() {
         .toLowerCase()
         .includes(query),
   );
-  $("count").textContent =
-    monthly && !query
+  $("count").textContent = compact
+    ? label() + " (" + matches.length + ")"
+    : monthly && !query
       ? matches.length + " this month · " + selected.length + " in " + year
       : matches.length + " of " + selected.length + " dates";
   objectURLs.forEach((url) => URL.revokeObjectURL(url));
@@ -157,6 +162,15 @@ function render() {
         ? "Malayalam " + eraDate(e.malayalam) + " · Saka " + eraDate(e.saka)
         : "");
     row.querySelector("div").append(more);
+    if (compact) {
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      const info = row.querySelector("div");
+      summary.append(row.querySelector("time"), info.querySelector("strong"));
+      if (e.moon_dependent) summary.lastChild.append(" *");
+      details.append(summary, info);
+      row.prepend(details);
+    }
     const a = row.querySelector("a");
     a.download = format(d) + "-" + e.id + ".ics";
     a.title = "Add " + e.name + " to calendar (.ics)";
@@ -289,6 +303,15 @@ async function init() {
   );
   await load();
   $("year").onchange = () => load().catch(failed);
+  $("filterToggle").onclick = () => {
+    const toggle = $("filterToggle");
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    if (open && $("search").value) {
+      $("search").value = "";
+      render();
+    }
+  };
   $("search").oninput = render;
   $("type").onchange = () => {
     $("search").value = "";
@@ -409,6 +432,8 @@ function drawMonth() {
         render();
         const row = $("day-" + iso);
         row.classList.add("chosen");
+        const details = row.querySelector("details");
+        if (details) details.open = true;
         row.querySelector("a").focus({ preventScroll: true });
         row.scrollIntoView({ block: "nearest" });
       };

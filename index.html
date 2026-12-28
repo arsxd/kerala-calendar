@@ -10,9 +10,9 @@
     />
     <meta name="theme-color" content="#15251d" />
     <link rel="stylesheet" href="assets/ui.css?v=f795a204e023" />
-    <link rel="stylesheet" href="style.css?v=29fe390cc401" />
+    <link rel="stylesheet" href="style.css?v=ee63de7d202a" />
     <link rel="icon" href="icon.svg" />
-    <script defer src="assets/site.js?v=8aa43778f0da"></script>
+    <script defer src="assets/site.js?v=2fb7c69c7b7f"></script>
   </head>
   <body>
     <header>
@@ -51,12 +51,24 @@
         <div id="calendar">
           <div id="week" aria-hidden="true"></div>
           <div id="grid"></div>
-          <div class="legend">
-            <span>Holiday</span><span>Sunday or second Saturday</span>
-          </div>
         </div>
         <div id="agenda">
-          <div class="tools">
+          <div id="monthBar">
+            <small id="count" role="status">Loading holidays…</small>
+            <button
+              id="filterToggle"
+              aria-controls="filters"
+              aria-expanded="false"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 7h5m4 0h9M3 17h10m4 0h4" />
+                <circle cx="10" cy="7" r="2" />
+                <circle cx="15" cy="17" r="2" />
+              </svg>
+              Filters
+            </button>
+          </div>
+          <div class="tools" id="filters">
             <select id="type" aria-label="Calendar type">
               <option value="holidays">Named holidays</option>
               <option value="office">Office closures</option>
@@ -74,7 +86,6 @@
               aria-label="Search holidays"
             />
           </div>
-          <small id="count" role="status">Loading holidays…</small>
           <div id="list"></div>
         </div>
       </section>
