@@ -223,15 +223,15 @@ function sub() {
   const f = FEEDS.find((x) => x.key === S.feed), url = feedUrl(f.key), webcal = url.replace("https:", "webcal:");
   const name = encodeURIComponent("Kerala · " + f.en[0]), enc = encodeURIComponent(webcal);
   const apps = {
-    google: [S.lang === "ml" ? "Google Calendar" : "Google Calendar", S.lang === "ml" ? "ലിങ്ക് കോപ്പി ചെയ്ത് ഗൂഗിൾ തുറക്കും" : "Copies the link and opens Google", "https://calendar.google.com/calendar/r/settings/addbyurl"],
+    google: [S.lang === "ml" ? "Google Calendar" : "Google Calendar", S.lang === "ml" ? "ആൻഡ്രോയിഡ് ഫോണുകൾ, ജിമെയിൽ" : "Android phones, Gmail", "https://calendar.google.com/calendar/r?cid=" + enc],
     apple: ["Apple Calendar", S.lang === "ml" ? "ഐഫോൺ, ഐപാഡ്, മാക്" : "iPhone, iPad and Mac", webcal],
     outlook: ["Outlook.com", S.lang === "ml" ? "വ്യക്തിപരമായ അക്കൗണ്ട്" : "Personal account", "https://outlook.live.com/calendar/0/addfromweb?name=" + name + "&url=" + enc],
     office: ["Microsoft 365", S.lang === "ml" ? "ജോലി / സ്കൂൾ അക്കൗണ്ട്" : "Work or school", "https://outlook.office.com/calendar/0/addfromweb?name=" + name + "&url=" + enc],
   };
   const order = S.plat === "ios" ? ["apple", "google", "outlook", "office"] : S.plat === "android" ? ["google", "outlook", "office"] : ["google", "apple", "outlook", "office"];
   const steps = S.lang === "ml"
-    ? ["മുകളിലെ <b>Google Calendar</b> അമർത്തുക. ലിങ്ക് കോപ്പിയാകും, ഗൂഗിളിന്റെ <b>From URL</b> പേജ് തുറക്കും.", "ലിങ്ക് ഒട്ടിച്ച് <b>Add calendar</b> അമർത്തുക.", "ആ പേജ് തുറക്കുന്നില്ലെങ്കിലോ ആവർത്തിച്ച് റീഡയറക്ട് ചെയ്യുന്നെങ്കിലോ, കമ്പ്യൂട്ടറിൽ <b>calendar.google.com</b> → Other calendars → <b>From URL</b> വഴി ചേർക്കുക.", "ഫോണിലെ Google Calendar-ൽ ☰ തുറന്ന് <b>Kerala</b> കലണ്ടർ ടിക്ക് ചെയ്യുക."]
-    : ["Tap <b>Google Calendar</b> above. It copies the link and opens Google's <b>From URL</b> page.", "Paste the link and choose <b>Add calendar</b>.", "If that page doesn't open or keeps redirecting, do it on a computer: <b>calendar.google.com</b> → Other calendars → <b>From URL</b>.", "In Google Calendar on your phone, open ☰ and tick the <b>Kerala</b> calendar."];
+    ? ["മുകളിലെ <b>Google Calendar</b> അമർത്തി <b>Add</b> കൊടുക്കുക.", "പേജ് തുറക്കുന്നില്ലെങ്കിലോ ആവർത്തിച്ച് റീഡയറക്ട് ചെയ്യുന്നെങ്കിലോ, കമ്പ്യൂട്ടറിൽ <a href=\"https://calendar.google.com/calendar/r/settings/addbyurl\" target=\"_blank\" rel=\"noopener\"><b>From URL</b></a> തുറന്ന് താഴെയുള്ള ലിങ്ക് ഒട്ടിക്കുക. (ബട്ടൺ അമർത്തുമ്പോൾ ലിങ്ക് കോപ്പിയാകും.)", "ഫോണിലെ Google Calendar-ൽ ☰ തുറന്ന് <b>Kerala</b> കലണ്ടർ ടിക്ക് ചെയ്യുക."]
+    : ["Tap <b>Google Calendar</b> above and choose <b>Add</b>.", "If the page doesn't open or keeps redirecting, open <a href=\"https://calendar.google.com/calendar/r/settings/addbyurl\" target=\"_blank\" rel=\"noopener\"><b>From URL</b></a> on a computer and paste the link below. (Tapping the button copies it.)", "In Google Calendar on your phone, open ☰ and tick the <b>Kerala</b> calendar."];
   const checkName = f.name ? f.name[S.lang] : (S.lang === "ml" ? "റിപ്പബ്ലിക് ദിനം" : "Republic Day");
   return `<section class="subs">
     <h2 class="ht">${t().subT}</h2><p>${t().subP}</p>
@@ -280,7 +280,7 @@ function go(tab) {
 }
 
 function onClick(e) {
-  // Google has no dependable one-tap subscribe link: copy the address as its "From URL" page opens.
+  // The one-tap link can redirect in a loop for some accounts: keep the address on the clipboard as a fallback.
   if (e.target.closest('[data-app="google"]')) navigator.clipboard?.writeText(feedUrl(S.feed)).catch(() => {});
   const b = e.target.closest("button");
   if (!b) return;
