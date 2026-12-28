@@ -32,6 +32,9 @@ self.addEventListener("install", (event) =>
           ...new Set([
             ...assets,
             "manifest.webmanifest",
+            ...["apple", "google", "office", "outlook"].map(
+              (app) => "assets/" + app + ".svg",
+            ),
             "2027/bank.json",
             "2027/bank.ics",
             ...years.flatMap((y) =>

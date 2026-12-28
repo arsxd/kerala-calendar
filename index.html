@@ -9,6 +9,13 @@
       name="description"
       content="Check Kerala government and bank holidays, Malayalam dates, Panchangam and prayer times. Plan leave or add the 2027 holidays to your calendar."
     />
+    <script>
+      try {
+        const theme = localStorage.getItem("kerala.theme");
+        document.documentElement.dataset.theme = theme === "light" || theme === "dark"
+          ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      } catch {}
+    </script>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="canonical" href="https://arsxd.github.io/kerala-calendar/" />
     <meta property="og:type" content="website" />
@@ -19,9 +26,9 @@
     <meta property="og:image:alt" content="Tea gardens in Munnar, Kerala" />
     <meta name="theme-color" content="#15251d" />
     <link rel="stylesheet" href="assets/ui.css?v=f795a204e023" />
-    <link rel="stylesheet" href="style.css?v=a6c2b1ccc741" />
+    <link rel="stylesheet" href="style.css?v=bf877365068b" />
     <link rel="icon" href="icon.svg?v=39d915a596b4" />
-    <script defer src="assets/site.js?v=d3884119eb9e"></script>
+    <script defer src="assets/site.js?v=95c3897fb61c"></script>
   </head>
   <body>
     <header>
@@ -36,6 +43,22 @@
           <h1>
             <img src="icon.svg?v=39d915a596b4" alt="" width="32" height="32" />Kerala Calendar
           </h1>
+          <div class="preferences">
+            <div id="language" role="group" aria-label="Holiday names">
+              <button id="english" aria-label="English holiday names">EN</button>
+              <button id="lang" lang="ml" aria-label="Malayalam holiday names">മലയാളം</button>
+            </div>
+            <label class="theme-switch">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path id="theme-icon"/>
+              </svg>
+              <select id="theme" aria-label="Appearance">
+                <option value="auto">System theme</option>
+                <option value="light">Light mode</option>
+                <option value="dark">Dark mode</option>
+              </select>
+            </label>
+          </div>
           <div id="actions" class="night">
             <a href="2027/holidays.ics" download>Download 2027</a>
           </div>
@@ -47,6 +70,7 @@
               <select id="year" aria-label="Year">
                 <option>2027</option>
               </select>
+              <span lang="ml" id="mobileEra" hidden></span>
             </div>
             <div id="arrows" class="night"></div>
           </div>
@@ -69,6 +93,7 @@
         </div>
         <div id="agenda">
           <div id="monthBar">
+            <span id="eraRange" lang="ml"></span>
             <small id="count" role="status">Loading holidays…</small>
             <button
               id="filterToggle"
@@ -102,6 +127,7 @@
           </div>
           <small id="scopeNote" hidden></small>
           <div id="list"></div>
+          <div id="prayer-preview"></div>
         </div>
       </section>
       <section id="breaks" hidden>
@@ -135,18 +161,26 @@
         >
       </section>
       <footer id="source">
-        <div class="actions">
-          <button id="lang" lang="ml">മലയാളം</button>
-          <a href="2027/">2027 holiday list</a>
-          <a id="pdf" href="output/pdf/kerala-2027.pdf">Print planner</a>
-          <a href="https://github.com/arsxd/kerala-calendar">GitHub repo ↗</a>
-        </div>
+        <section class="connect" aria-labelledby="connectTitle">
+          <div>
+            <h2 id="connectTitle">Add to calendar</h2>
+            <p id="connectHint"></p>
+          </div>
+          <nav id="appLinks" aria-label="Subscribe with your calendar app"></nav>
+        </section>
+        <nav class="resources" aria-label="Calendar resources">
+          <a href="2027/"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/></svg>2027 holidays</a>
+          <a id="pdf" href="output/pdf/kerala-2027.pdf"><svg viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></svg>Print planner</a>
+          <a id="saveIcs" download><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span></span></a>
+          <a href="https://github.com/arsxd/kerala-calendar"><svg viewBox="0 0 24 24"><path d="M9 21v-4c-5 2-4-3-7-3m13 7v-4c0-1-.3-1.6-1-2 4-.4 7-2 7-6 0-1.4-.5-2.6-1.5-3.6.4-1 .4-2.2 0-3.4-1.4 0-3 .6-4.2 1.5a13 13 0 0 0-6.6 0C7.5 2.6 6 2 4.5 2c-.4 1.2-.4 2.4 0 3.4A5 5 0 0 0 3 9c0 4 3 5.6 7 6-.7.4-1 1-1 2"/></svg>GitHub ↗</a>
+        </nav>
         <details>
           <summary>Sources and other downloads</summary>
           <p id="citation"></p>
           <p>Based on Kerala government office holidays. Bank holidays use the Kerala Government Diary. Local schedules may differ.</p>
           <div class="actions">
             <a href="?view=list&amp;type=bank&amp;year=2027">2027 bank holidays</a>
+            <a href="https://gad.kerala.gov.in/sites/default/files/inline-files/calender2026.pdf">2026 government calendar (PDF)</a>
             <a id="gazette">Gazette portal ↗</a>
             <a id="delhi" href="2027/delhi.ics" download>Holi · Kerala offices in New Delhi only (.ics)</a>
             <a id="complete" href="2027/complete.ics" download>Full 2027 calendar (.ics)</a>

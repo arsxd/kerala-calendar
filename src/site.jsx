@@ -1,5 +1,5 @@
-import { Daily } from "./daily";
-import { todayIST } from "./almanac.mjs";
+import { Daily, PrayerPreview } from "./daily";
+import { todayIST, malayalam } from "./almanac.mjs";
 import { createRoot } from "react-dom/client";
 import { GlassButton } from "./glass/glass-button";
 import { GlassTabs } from "./glass/glass-tabs";
@@ -123,12 +123,39 @@ async function load(targetMonth) {
   render();
   plan();
 }
+const preview = createRoot($("prayer-preview"));
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme() {
+  const choice = $("theme").value;
+  const dark = choice === "dark" || (choice === "auto" && systemTheme.matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  $("theme-icon").setAttribute(
+    "d",
+    dark
+      ? "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"
+      : "M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5",
+  );
+  $("theme").title = "Appearance · " + $("theme").selectedOptions[0].text;
+}
+try {
+  const stored = localStorage.getItem("kerala.theme");
+  if (["light", "dark"].includes(stored)) $("theme").value = stored;
+} catch {}
+$("theme").onchange = () => {
+  try {
+    localStorage.setItem("kerala.theme", $("theme").value);
+  } catch {}
+  applyTheme();
+};
+systemTheme.addEventListener("change", applyTheme);
+applyTheme();
+let focusPrayer = false;
 let useMalayalam = false;
 try {
   useMalayalam = localStorage.getItem("kerala.names") === "ml";
 } catch {}
-$("lang").onclick = () => {
-  useMalayalam = !useMalayalam;
+$("lang").onclick = $("english").onclick = (event) => {
+  useMalayalam = event.currentTarget.id === "lang";
   try {
     localStorage.setItem("kerala.names", useMalayalam ? "ml" : "en");
   } catch {}
@@ -147,12 +174,11 @@ function searchKey(value) {
 function render() {
   if (!data) return;
   const key = $("type").value;
-  $("lang").textContent = useMalayalam ? "English names" : "മലയാളം";
-  $("lang").lang = useMalayalam ? "en" : "ml";
-  $("lang").title = useMalayalam
-    ? "Show English holiday names"
-    : "Show Malayalam holiday names";
-  $("lang").hidden = !["month", "list"].includes(view);
+  $("lang").setAttribute("aria-pressed", String(useMalayalam));
+  $("english").setAttribute("aria-pressed", String(!useMalayalam));
+  $("english").title = "Show English holiday names";
+  $("lang").title = "Show Malayalam holiday names";
+  $("language").hidden = view === "breaks";
   $("week").innerHTML = (
     useMalayalam ? "ഞാ തി ചൊ ബു വ്യാ വെ ശ" : "Sun Mon Tue Wed Thu Fri Sat"
   )
@@ -219,6 +245,52 @@ function render() {
       dailyRoot.render(<p>Could not load daily details. Please reload.</p>),
     );
   if (monthly) drawMonth();
+  $("eraRange").hidden = !monthly || year !== "2027";
+  $("mobileEra").hidden = $("eraRange").hidden;
+  if (!$("eraRange").hidden) {
+    const start = malayalam(year + "-" + pad(month) + "-01");
+    const end = malayalam(year + "-" + pad(month) + "-28");
+    $("mobileEra").textContent = $("eraRange").textContent =
+      start.name +
+      (start.year !== end.year ? " " + start.year : "") +
+      " – " +
+      end.name +
+      " · " +
+      end.year;
+  }
+  preview.render(
+    monthly ? (
+      <PrayerPreview
+        onOpen={() => {
+          focusPrayer = true;
+          goDay(todayIST());
+        }}
+      />
+    ) : null,
+  );
+  const apps = calendarApps(key);
+  if ($("appLinks").dataset.key !== key) {
+    $("appLinks").dataset.key = key;
+    $("connectHint").textContent = label() + " · Subscribe for updates";
+    $("appLinks").innerHTML = apps
+      .map(
+        ([id, name, href, hint]) =>
+          `<a href="${href}" ${id === "apple" ? "" : 'target="_blank" rel="noopener"'}>
+        <img src="assets/${id}.svg" width="26" height="26" alt="">
+        <span>${name}<small>${hint}</small></span>
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>`,
+      )
+      .join("");
+    $("appLinks")
+      .querySelectorAll("a")
+      .forEach((link, i) => {
+        const id = apps[i][0];
+        if (id === "google" || id === "apple")
+          link.onclick = () => subscribe(id);
+      });
+  }
+  $("saveIcs").href = year + "/" + key + ".ics";
+  $("saveIcs").querySelector("span").textContent = year + " (.ics)";
   $("csv").href = year + "/" + key + ".csv";
   const query = searchKey($("search").value);
   const matches = selected.filter(
@@ -285,11 +357,11 @@ function render() {
           ? "<p>No " + label().toLowerCase() + " this month.</p>"
           : "<p>No matching dates. Try another month or clear the search.</p>";
 }
-function subscribe() {
-  $("heading").textContent = "Add to calendar";
-  const key = $("type").value;
-  const url =
-    base + (key === "holidays" ? "kerala.ics" : "feeds/" + key + ".ics");
+function feedUrl(key) {
+  return base + (key === "holidays" ? "kerala.ics" : "feeds/" + key + ".ics");
+}
+function calendarApps(key) {
+  const url = feedUrl(key);
   const apple = url.replace("https:", "webcal:");
   const feed = encodeURIComponent(apple);
   const outlook =
@@ -297,6 +369,33 @@ function subscribe() {
     encodeURIComponent("Kerala · " + label()) +
     "&amp;url=" +
     feed;
+  return [
+    [
+      "google",
+      "Google Calendar",
+      "https://calendar.google.com/calendar/r?cid=" + feed,
+      "Desktop preferred",
+    ],
+    ["apple", "Apple Calendar", apple, "iPhone, iPad & Mac"],
+    [
+      "outlook",
+      "Outlook.com",
+      "https://outlook.live.com" + outlook,
+      "Personal",
+    ],
+    [
+      "office",
+      "Microsoft 365",
+      "https://outlook.office.com" + outlook,
+      "Work or school",
+    ],
+  ];
+}
+function subscribe(setup) {
+  $("heading").textContent = "Add to calendar";
+  const key = $("type").value;
+  const apps = calendarApps(key);
+  const url = feedUrl(key);
   const coverage = Object.keys(years)
     .filter((y) =>
       key === "bank"
@@ -323,10 +422,7 @@ function subscribe() {
     `<p class="coverage">${coverage}</p>
      <p>Choose your app and confirm to get updates.</p>
      <div class="providers">
-       ${provider("google", "Google Calendar", "https://calendar.google.com/calendar/r?cid=" + feed, "Desktop preferred")}
-       ${provider("apple", "Apple Calendar", apple)}
-       ${provider("outlook", "Outlook.com", "https://outlook.live.com" + outlook, "Personal")}
-       ${provider("office", "Microsoft 365", "https://outlook.office.com" + outlook, "Work or school")}
+       ${apps.map((app) => provider(...app)).join("")}
      </div>
      <details><summary>Calendar didn’t open?</summary>` +
     '<input aria-label="Subscription URL" readonly value="' +
@@ -367,6 +463,7 @@ function subscribe() {
     }
   };
   dialog.showModal();
+  if (setup === "apple" || setup === "google") showSetup(setup);
 }
 function plan() {
   if (!data) return;
@@ -674,6 +771,8 @@ async function showDaily() {
   const y = dailyDate.slice(0, 4);
   dailyRoot.render(
     <Daily
+      focusPrayer={focusPrayer}
+      preferML={useMalayalam}
       siteUrl={base}
       iso={dailyDate}
       go={goDay}
@@ -704,6 +803,7 @@ async function showDaily() {
       }}
     />,
   );
+  focusPrayer = false;
 }
 function drawMonth() {
   const first = new Date(Date.UTC(year, month - 1, 1));

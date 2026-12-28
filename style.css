@@ -1200,12 +1200,6 @@ summary {
   opacity: 0.35;
   cursor: default;
 }
-#lang {
-  min-height: 40px;
-  color: #145b44;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 .row summary .eventName:lang(ml) {
   font-size: 14px;
   overflow-wrap: anywhere;
@@ -1216,8 +1210,8 @@ summary {
 #daily label {
   cursor: pointer;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+  & {
     color-scheme: dark;
     background: #111715;
     color: #f1f5f1;
@@ -1244,7 +1238,6 @@ summary {
   .tools select {
     border-color: #48554e;
   }
-  #lang,
   #working,
   .day-meta,
   .day-event button,
@@ -1270,10 +1263,18 @@ summary {
     color: #ffd39d;
   }
   dialog {
-    color-scheme: light;
-    color: #18211e;
-    --dim: #526058;
-    --line: #dae4de;
+    background: #17241f;
+    color: var(--ink);
+  }
+  dialog :is(.close, .providers) {
+    background: #25352f;
+  }
+  dialog .coverage {
+    color: var(--leaf);
+  }
+  dialog :is([download], #copy) {
+    background: var(--tint);
+    color: var(--leaf);
   }
   #year option {
     background: #fff;
@@ -1329,12 +1330,455 @@ summary {
     color: black;
   }
 }
-@media(max-width:360px){
-  #agenda .tools select {flex-basis:100%}
-  .day-layout .place select {font-size:13px}
+@media (max-width: 360px) {
+  #agenda .tools select {
+    flex-basis: 100%;
+  }
+  .day-layout .place select {
+    font-size: 13px;
+  }
 }
-@media (prefers-color-scheme: dark) and (forced-colors: none) {
-  .tools select {
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+@media (forced-colors: none) {
+  :root[data-theme="dark"] .tools select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+}
+
+#mobileEra {
+  display: none;
+}
+.pair select {
+  max-width: none;
+  min-width: 98px;
+}
+.day-layout section {
+  scroll-margin-top: 12px;
+}
+.day-layout summary:has(.prayer-badge):after {
+  margin-left: auto;
+}
+.day-layout details[open] > summary:after {
+  transform: rotate(225deg);
+}
+.day-layout details:not([open]) > summary:after {
+  transform: rotate(45deg);
+}
+/* Controls over the hillside */
+:root {
+  --leaf: #106047;
+  --tint: #eaf6ef;
+  --surface: #f5f7f6;
+  --ink: #18211c;
+}
+:root[data-theme="dark"] {
+  --leaf: #a0ebc6;
+  --tint: #19382d;
+  --surface: #1e2925;
+  --ink: #edf5f1;
+}
+.preferences,
+#language,
+.theme-switch {
+  display: flex;
+  align-items: center;
+}
+.preferences {
+  margin-left: auto;
+  gap: 8px;
+}
+#language,
+.theme-switch {
+  background: #0a211e70;
+  border: 1px solid #ffffff54;
+  color: white;
+  box-shadow: inset 0 1px 2px #fff2;
+  backdrop-filter: blur(18px);
+  border-radius: 30px;
+  height: 40px;
+  padding: 3px;
+  cursor: pointer;
+}
+#language button {
+  cursor: pointer;
+  padding: 0 10px;
+  line-height: 32px;
+  font-size: 13px;
+  font-weight: 550;
+  border-radius: 22px;
+}
+#language button[aria-pressed="true"] {
+  background: white;
+  color: #153c2f;
+}
+.theme-switch {
+  width: 40px;
+  justify-content: center;
+  position: relative;
+}
+.theme-switch select {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.theme-switch:focus-within {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+#monthBar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#eraRange {
+  font-size: 14px;
+  color: var(--ink);
+  margin-right: auto;
+}
+#count {
+  white-space: nowrap;
+}
+#grid button:not(.named):hover {
+  background: var(--tint);
+}
+#prayer-preview {
+  order: 5;
+}
+.prayer-link {
+  margin-top: 18px;
+  border-radius: 16px;
+  background: var(--tint);
+  color: var(--leaf);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  font-size: 16px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.prayer-link svg {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.prayer-link svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+.prayer-link small {
+  font-size: 13px;
+  color: inherit;
+  margin-bottom: 4px;
+}
+.prayer-link strong {
+  font-weight: 600;
+}
+.prayer-link em,
+.prayer-badge em {
+  display: inline-block;
+  font-size: 13px;
+  font-style: normal;
+  margin-left: 4px;
+}
+.day-layout summary:has(.prayer-badge) {
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.prayer-badge {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--leaf);
+  font-weight: 550;
+}
+.day-layout summary:has(.prayer-badge) span {
+  margin-right: 3px;
+}
+.pair[data-next] {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--tint);
+  color: var(--leaf);
+}
+.pair[data-next] span,
+.pair[data-next] strong {
+  color: inherit;
+  font-weight: 650;
+}
+.pair[data-next] span:after {
+  content: " · Next";
+  font-size: 13px;
+}
+#source {
+  margin-top: 16px;
+  padding: 22px 0 4px;
+}
+.connect {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  color: var(--ink);
+}
+.connect h2 {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+#connectHint {
+  font-size: 13px;
+  color: var(--dim);
+  margin-top: 2px;
+}
+#appLinks,
+.resources {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+#appLinks {
+  flex: 1;
+}
+#source :is(#appLinks, .resources) a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--ink);
+  border-radius: 13px;
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+}
+#appLinks a {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+#appLinks img {
+  width: 28px;
+  flex: none;
+}
+#appLinks svg {
+  margin-left: auto;
+  width: 15px;
+  color: var(--dim);
+}
+#appLinks small {
+  font-weight: 400;
+}
+.resources {
+  margin: 18px 0 10px;
+}
+#source .resources a {
+  justify-content: center;
+  border: 1px solid var(--line);
+  color: var(--leaf);
+}
+.resources svg {
+  width: 18px;
+}
+#source :is(#appLinks, .resources) a:hover,
+.prayer-link:hover {
+  box-shadow: 0 0 0 1px var(--leaf);
+}
+#source summary {
+  min-height: 40px;
+  align-content: center;
+}
+@media (min-width: 801px) {
+  #dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5%;
+  }
+  #dates.listView {
+    grid-template-columns: 1fr;
+  }
+  #grid {
+    padding: 12px 0;
+    row-gap: 4px;
+  }
+  #week {
+    padding-bottom: 14px;
+  }
+  header .wrap {
+    min-height: clamp(154px, 22vh, 200px);
+  }
+  #dates:not(.listView) #monthBar {
+    order: -2;
+  }
+  #dates:not(.listView) #filters {
+    margin: 8px 0 12px;
+  }
+  #dates:not(.listView) #eraRange {
+    font-size: 17px;
+    font-weight: 500;
+  }
+}
+@media (max-width: 1100px) {
+  .connect {
+    display: block;
+  }
+  .connect > div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+}
+@media (max-width: 900px) {
+  #appLinks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #actions #download {
+    display: none;
+  }
+}
+@media (max-width: 800px) {
+  #dates:not(.listView) #monthBar {
+    gap: 6px;
+  }
+  #eraRange {
+    display: none;
+  }
+  .period {
+    flex-wrap: wrap;
+    row-gap: 5px;
+    min-width: 0;
+  }
+  #mobileEra {
+    display: block;
+    flex-basis: 100%;
+    font-size: 13px;
+    line-height: 1.5;
+    color: white;
+  }
+  #arrows {
+    flex-shrink: 0;
+  }
+  .bottom {
+    gap: 12px;
+  }
+  header .wrap {
+    min-height: clamp(190px, 25svh, 222px);
+    padding-block: 12px;
+  }
+  #filterToggle {
+    order: 2;
+  }
+  #dates:not(.listView) #count {
+    font-size: 14px;
+  }
+  .prayer-link {
+    font-size: 14px;
+    padding: 12px;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .prayer-link small {
+    font-size: 12px;
+  }
+  .prayer-link svg:first-child {
+    width: 20px;
+  }
+  .resources {
+    grid-template-columns: 1fr 1fr;
+    margin-top: 10px;
+  }
+}
+@media (max-width: 660px) {
+  .top,
+  .preferences {
+    gap: 6px;
+  }
+  #actions #subscribe {
+    font-size: 0;
+    gap: 0;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+  #actions #subscribe svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+  }
+  #lang,
+  .theme-switch {
+    height: 38px;
+  }
+  .theme-switch {
+    width: 38px;
+  }
+  #language button {
+    font-size: 12px;
+    padding: 0 7px;
+    line-height: 30px;
+  }
+  #source {
+    margin-top: 16px;
+    padding-top: 14px;
+  }
+  .connect h2 {
+    font-size: 16px;
+  }
+  #appLinks,
+  .resources {
+    gap: 7px;
+  }
+  #source #appLinks a {
+    padding: 10px 7px;
+    gap: 7px;
+    font-size: 13px;
+  }
+  #appLinks img {
+    width: 22px;
+  }
+  #appLinks svg {
+    display: none;
+  }
+  #appLinks small,
+  #connectHint {
+    font-size: 11px;
+  }
+}
+@media (max-width: 420px) {
+  #language button[aria-pressed="true"] {
+    display: none;
+  }
+  #language {
+    min-width: 45px;
+    justify-content: center;
+  }
+  #dates:not(.listView) #monthBar {
+    flex-wrap: wrap;
+  }
+  .day-layout summary:has(.prayer-badge) span {
+    order: 2;
+    width: 100%;
+  }
+  .day-layout summary:has(.prayer-badge):after {
+    margin-left: auto;
+  }
+}
+@media (max-width: 355px) {
+  #source #appLinks a {
+    font-size: 12px;
+    gap: 5px;
+  }
+  #appLinks img {
+    width: 18px;
+  }
+  #appLinks small {
+    font-size: 10px;
+  }
+  #language button {
+    padding: 0 4px;
   }
 }

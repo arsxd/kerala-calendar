@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useRef } from "react";
 import {
   almanac,
   dayMs,
@@ -32,19 +32,81 @@ function useSetting(key, fallback) {
   ];
 }
 const prayers = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-const pretty = (iso) => iso.split("-").reverse().join("-");
-function Pair({ name, children }) {
+function useClock() {
+  const [now, update] = useState(Date.now);
+  useEffect(() => {
+    const refresh = () => update(Date.now());
+    const timer = setInterval(refresh, 10000);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
+  return now;
+}
+
+function upcomingPrayer(solar, now, iso, town, asr) {
+  const name = prayers.find((p) => solar[p.toLowerCase()] > now);
+  const at = name
+    ? solar[name.toLowerCase()]
+    : almanac(shift(iso, 1), town, asr === "Hanafi").solar.fajr;
+  const minutes = Math.ceil((at - now) / 60000);
+  const hours = Math.floor(minutes / 60);
+  return {
+    name,
+    when: (name || "Fajr tomorrow") + " · " + time(at),
+    remaining: "in " + (hours ? hours + "h " : "") + (minutes % 60) + "m",
+  };
+}
+
+export function PrayerPreview({ onOpen }) {
+  const [saved] = useSetting("town", "Thiruvananthapuram");
+  const town = Object.hasOwn(towns, saved) ? saved : "Thiruvananthapuram";
+  const [asr] = useSetting("asr", "Shafi");
+  const now = useClock();
+  const iso = todayIST();
+  const { solar } = useMemo(
+    () => almanac(iso, town, asr === "Hanafi"),
+    [iso, town, asr],
+  );
+  const next = upcomingPrayer(solar, now, iso, town, asr);
   return (
-    <div className="pair">
+    <button className="prayer-link" onClick={onOpen}>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z M17 3v6m-3-3h6" />
+      </svg>
+      <span>
+        <small>Islamic prayer time · {town}</small>
+        <strong>Next · {next.when}</strong> <em>{next.remaining}</em>
+      </span>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 6l6 6-6 6" />
+      </svg>
+    </button>
+  );
+}
+const pretty = (iso) => iso.split("-").reverse().join("-");
+function Pair({ name, children, active }) {
+  return (
+    <div className="pair" data-next={active || undefined}>
       <span>{name}</span>
       <strong>{children}</strong>
     </div>
   );
 }
-function Panel({ name, summary, children }) {
+function Panel({ name, summary, children, reveal }) {
   const [open, save] = useSetting(name, "no");
+  const panel = useRef(null);
+  useEffect(() => {
+    if (!reveal) return;
+    panel.current.open = true;
+    panel.current.querySelector("summary").focus({ preventScroll: true });
+    panel.current.closest("section").scrollIntoView({ block: "start" });
+  }, [reveal]);
   return (
     <details
+      ref={panel}
       open={open === "yes"}
       onToggle={(e) => save(e.currentTarget.open ? "yes" : "no")}
     >
@@ -57,6 +119,8 @@ function Panel({ name, summary, children }) {
   );
 }
 export function Daily({
+  focusPrayer,
+  preferML,
   siteUrl,
   iso,
   go,
@@ -69,12 +133,8 @@ export function Daily({
   const [place, savePlace] = useSetting("town", "Thiruvananthapuram");
   const town = Object.hasOwn(towns, place) ? place : "Thiruvananthapuram";
   const [asr, setAsr] = useSetting("asr", "Shafi");
-  const [now, setNow] = useState(Date.now);
+  const now = useClock();
   const [message, notify] = useState("");
-  useEffect(() => {
-    const timer = setInterval(() => setNow(Date.now()), 30000);
-    return () => clearInterval(timer);
-  }, []);
   useEffect(() => notify(""), [iso]);
   const ml = useMemo(() => malayalam(iso), [iso]);
   const a = useMemo(
@@ -95,10 +155,7 @@ export function Daily({
   const restricted = all.find((r) => r.date === iso && r.id[0] === "R");
   const next = named.find((r) => r.date > iso);
   const distance = next && (Date.parse(next.date) - Date.parse(iso)) / dayMs;
-  const nextPrayer =
-    today && prayers.find((p) => a.solar[p.toLowerCase()] > now);
-  const minutes =
-    nextPrayer && Math.ceil((a.solar[nextPrayer.toLowerCase()] - now) / 60000);
+  const prayer = today && upcomingPrayer(a.solar, now, iso, town, asr);
   const bankEvent = banks.find((e) => e.date === iso && !e.regular_closure);
   const status = (d, bank) => {
     // December 2026 bridge for launch. Kerala Government Diary 2026, pp. 181,183.
@@ -180,8 +237,12 @@ export function Daily({
         </div>
         {[event, restricted].filter(Boolean).map((e) => (
           <div className="day-event" key={e.id}>
-            <strong>{e.short_name || e.name}</strong>
-            <small lang="ml">{e.malayalam_name}</small>
+            <strong>
+              {(preferML && e.malayalam_name) || e.short_name || e.name}
+            </strong>
+            <small>
+              {preferML && e.malayalam_name ? e.name : e.malayalam_name}
+            </small>
             {e.moon_dependent && (
               <small>Date may change with moon sighting.</small>
             )}
@@ -235,7 +296,10 @@ export function Daily({
               {distance === 1 ? "Tomorrow" : distance + " days away"}
             </small>
             <strong>
-              {next.short_name || next.name} {next.moon_dependent ? "☾" : ""}
+              {(preferML && next.malayalam_name) ||
+                next.short_name ||
+                next.name}{" "}
+              {next.moon_dependent ? "☾" : ""}
             </strong>{" "}
             · {pretty(next.date)} →
           </button>
@@ -281,24 +345,20 @@ export function Daily({
           </small>
         </Panel>
         <Panel
-          name="Prayer times"
+          name="Islamic prayer time"
+          reveal={focusPrayer}
           summary={
-            nextPrayer
-              ? nextPrayer + " · " + time(a.solar[nextPrayer.toLowerCase()])
-              : "നമസ്കാര സമയം"
+            prayer ? (
+              <b className="prayer-badge">
+                Next · {prayer.when} <em>{prayer.remaining}</em>
+              </b>
+            ) : (
+              "നമസ്കാര സമയം"
+            )
           }
         >
-          {nextPrayer && (
-            <small>
-              {nextPrayer} in{" "}
-              {Math.floor(minutes / 60) > 0
-                ? Math.floor(minutes / 60) + " h "
-                : ""}
-              {minutes % 60} min
-            </small>
-          )}
           {prayers.map((p) => (
-            <Pair key={p} name={p}>
+            <Pair key={p} name={p} active={prayer && prayer.name === p}>
               {time(a.solar[p.toLowerCase()])}
             </Pair>
           ))}
