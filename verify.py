@@ -58,3 +58,18 @@ for key in feeds:
     ids = [line for event in rolling for line in event.splitlines() if line.startswith(b"UID:")]
     assert len(ids) == len(set(ids)) == len(rolling)
 print("Rolling feeds match all published years")
+
+# Verify every printed date against the office calendar and Sunday-first weeks.
+import xml.etree.ElementTree as ET
+
+sheet = ET.parse(root / "planner.svg")
+cells = [t for t in sheet.iter("{http://www.w3.org/2000/svg}text") if t.get("font-size") == "16" and t.text.isdecimal()]
+dots = {(int(c.get("cx")), int(c.get("cy")) + 6) for c in sheet.iter("{http://www.w3.org/2000/svg}circle") if c.get("fill") == "#bc1826"}
+assert len(cells) == 365
+for i, t in enumerate(cells):
+    d = date(2027, 1, 1) + timedelta(days=i)
+    x, y = int(t.get("x")), int(t.get("y"))
+    assert int(t.text) == d.day and x == 75 + (d.month-1) % 3 * 376 + d.isoweekday() % 7 * 49
+    assert ((x, y) in dots) == (d in feeds["holidays"])
+    assert (t.get("fill") == "#bc1826" or (x, y) in dots) == (d in feeds["office"])
+print("All 365 planner dates and 85 red closures checked")

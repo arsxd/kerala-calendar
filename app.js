@@ -9,8 +9,11 @@ const kinds = {
   complete: "PWRDC",
 };
 const date = (iso) => new Date(iso + "T00:00:00Z");
-const format = (d, opts = { day: "numeric", month: "short" }) =>
-  d.toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" });
+const format = (d, opts) =>
+  opts
+    ? d.toLocaleDateString("en-GB", { ...opts, timeZone: "UTC" })
+    : d.toISOString().slice(0, 10).split("-").reverse().join("-");
+const eraDate = (value) => value.split("-").map((v) => v.padStart(2, "0")).join("-");
 const label = () => $("type").selectedOptions[0].text;
 const safe = (value) =>
   String(value)
@@ -81,7 +84,7 @@ function render() {
   const matches = selected.filter(
     (e) =>
       e.date.slice(5, 7).startsWith($("month").value) &&
-      [e.name, e.weekday, e.category, e.eligibility, e.date]
+      [e.name, e.weekday, e.category, e.eligibility, e.date, format(date(e.date))]
         .join(" ")
         .toLowerCase()
         .includes(query),
@@ -96,10 +99,8 @@ function render() {
     const d = date(e.date);
     row.innerHTML =
       "<time>" +
-      pad(d.getUTCDate()) +
-      "<small>" +
-      format(d, { month: "short" }) +
-      "</small></time><div><strong>" +
+      format(d) +
+      "</time><div><strong>" +
       safe(e.name) +
       "</strong><small>" +
       e.weekday +
@@ -111,10 +112,10 @@ function render() {
     const more = document.createElement("small");
     more.textContent =
       e.eligibility ||
-      (e.malayalam ? "Malayalam " + e.malayalam + " · Saka " + e.saka : "");
+      (e.malayalam ? "Malayalam " + eraDate(e.malayalam) + " · Saka " + eraDate(e.saka) : "");
     row.querySelector("div").append(more);
     const a = row.querySelector("a");
-    a.download = e.date + "-" + e.id + ".ics";
+    a.download = format(d) + "-" + e.id + ".ics";
     a.title = "Add " + e.name + " to calendar (.ics)";
     a.setAttribute("aria-label", a.title);
     a.href = URL.createObjectURL(
