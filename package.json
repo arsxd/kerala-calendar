@@ -15,8 +15,8 @@
   },
   "private": true,
   "scripts": {
-    "build": "esbuild src/app/main.js --bundle --minify --target=es2022 --loader:.woff2=file --asset-names=[name] --legal-comments=linked --outfile=assets/app.js && node src/version-assets.mjs",
-    "test": "node --test src/*.test.mjs src/app/*.test.mjs",
+    "build": "esbuild src/app/main.js --bundle --minify --target=es2022 --loader:.woff2=file --asset-names=[name] --legal-comments=linked --outfile=assets/app.js && node src/version-assets.mjs && esbuild src/pages/client.js --bundle --minify --target=es2022 --outfile=assets/pages.js && node src/pages.mjs",
+    "test": "node --test src/*.test.mjs src/app/*.test.mjs src/pages/*.test.mjs",
     "android": "npm run build && node src/android-www.mjs && cap sync android"
   }
 }

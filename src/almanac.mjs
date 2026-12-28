@@ -88,6 +88,14 @@ const tithis =
   "Pratipada Dwitiya Tritiya Chaturthi Panchami Shashthi Saptami Ashtami Navami Dashami Ekadashi Dwadashi Trayodashi Chaturdashi".split(
     " ",
   );
+/** Star at an instant. `edge` means a change of star is within about half an hour. */
+export function starAt(instant) {
+  // Approximate Lahiri ayanamsa in degrees relative to J2000.
+  const offset = 23.857 + (((instant - Date.UTC(2000, 0, 1, 12)) / dayMs / 365.2425) * 50.29) / 3600;
+  const longitude = (EclipticGeoMoon(instant).lon - offset + 360) % 360;
+  const position = (longitude * 27) / 360;
+  return { index: Math.floor(position), edge: Math.min(position % 1, 1 - (position % 1)) < 0.022 };
+}
 export function almanac(iso, town, hanafi = false) {
   const point = new Coordinates(...(Array.isArray(town) ? town : towns[town]));
   const params = CalculationMethod.Karachi();
@@ -96,11 +104,6 @@ export function almanac(iso, town, hanafi = false) {
   const { sunrise, sunset } = solar;
   const phase = MoonPhase(sunrise);
   const t = Math.floor(phase / 12);
-  // Approximate Lahiri ayanamsa in degrees relative to J2000.
-  const offset =
-    23.857 +
-    (((sunrise - Date.UTC(2000, 0, 1, 12)) / dayMs / 365.2425) * 50.29) / 3600;
-  const longitude = (EclipticGeoMoon(sunrise).lon - offset + 360) % 360;
   const slot = [7, 1, 6, 4, 5, 3, 2][new Date(iso).getUTCDay()];
   const eighth = (sunset - sunrise) / 8;
   const rahuWindow = [slot, slot + 1].map(
@@ -112,7 +115,7 @@ export function almanac(iso, town, hanafi = false) {
     rahu,
     rahuWindow,
     qibla: Math.round(Qibla(point)),
-    star: stars[Math.floor((longitude * 27) / 360)],
+    star: stars[starAt(sunrise).index],
     phase: phases[Math.round(phase / 45) % 8],
     tithi:
       t === 14

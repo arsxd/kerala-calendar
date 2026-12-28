@@ -262,7 +262,9 @@ def year_page(year, meta, rows):
 
 
 def sitemap():
+    pages = Path("data/pages.json")  # written by src/pages.mjs
     urls = [SITE] + [SITE + y + "/" for y, meta in YEARS.items() if not meta.get("fixed_only")]
+    urls += [SITE + p for p in (json.loads(pages.read_text()) if pages.exists() else [])]
     entries = "".join(f"  <url><loc>{url}</loc></url>\n" for url in urls)
     Path("sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

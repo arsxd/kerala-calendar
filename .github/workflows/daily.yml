@@ -1,0 +1,32 @@
+name: Refresh today and tomorrow pages
+on:
+  schedule:
+    - cron: "35 18 * * *" # 00:05 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: daily-pages
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node src/pages.mjs --daily
+      - name: Publish if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git diff --quiet -- today tomorrow && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "chore(pages): refresh today and tomorrow" today tomorrow
+          git push origin HEAD:main
+          # Pushes made with this token do not start a Pages build on their own.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

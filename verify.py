@@ -148,8 +148,11 @@ for path in public:
         assert "/kerala-holidays" not in content.lower(), f"Outdated link in {path}"
 
 urls = [node.text for node in ElementTree.parse("sitemap.xml").findall(".//{*}loc")]
-assert urls == [site] + [site + y + "/" for y, meta in years.items() if not meta.get("fixed_only")]
-for url in urls:
+pages = [site + p for p in json.loads(Path("data/pages.json").read_text())]
+assert urls == [site] + [site + y + "/" for y, meta in years.items() if not meta.get("fixed_only")] + pages
+for url in pages:
+    assert f'<link rel="canonical" href="{url}">' in (Path(url.removeprefix(site)) / "index.html").read_text(encoding="utf8")
+for url in urls[: len(urls) - len(pages)]:
     folder = Path(url.removeprefix(site))
     page = (folder / "index.html").read_text(encoding="utf8")
     assert f'<link rel="canonical" href="{url}"' in page
