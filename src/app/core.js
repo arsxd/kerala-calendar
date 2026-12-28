@@ -71,6 +71,7 @@ export function createCalendar({ holidays, bank, hijri, town = "Thiruvananthapur
   const holByIso = Object.fromEntries(holidays.map((h) => [h.date, h]));
   const bankSet = new Set(bank);
   const days = new Map();
+  let here = null; // [lat, lon] when the visitor shares their location
   const sakaFmt = new Intl.DateTimeFormat("en-u-ca-indian", { day: "numeric", month: "numeric", year: "numeric", timeZone: "UTC" });
   const clockText = (d) => time(d).replace(/\u202f/g, " ");
 
@@ -83,16 +84,26 @@ export function createCalendar({ holidays, bank, hijri, town = "Thiruvananthapur
     get townName() {
       return town;
     },
+    /** Times are calculated for this point. Rounded to about 1 km. */
+    setHere(lat, lon) {
+      here = [Math.round(lat * 100) / 100, Math.round(lon * 100) / 100];
+      town = "here";
+      days.clear();
+      return here;
+    },
     setTown(name) {
       if (!towns[name] || name === town) return;
       town = name;
       days.clear();
     },
-    town: (lang, name = town) => (lang === "ml" ? townMl[name] : name),
+    town(lang, name = town) {
+      if (name === "here") return lang === "ml" ? "എന്റെ സ്ഥലം" : "My location";
+      return lang === "ml" ? townMl[name] : name;
+    },
     day(iso) {
       let d = days.get(iso);
       if (d) return d;
-      const m = mlOf(iso), a = almanac(iso, town), s = a.solar;
+      const m = mlOf(iso), a = almanac(iso, town === "here" ? here : town), s = a.solar;
       d = {
         iso, mlMonth: m.name, mlDay: m.day, mlYear: m.year, mlApprox: Boolean(m.approx), star: a.star, tithi: a.tithi,
         sunrise: clockText(s.sunrise), sunset: clockText(s.sunset), sunriseMs: +s.sunrise, sunsetMs: +s.sunset,

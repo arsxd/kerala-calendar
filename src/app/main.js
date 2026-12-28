@@ -20,7 +20,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -37,7 +37,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -171,7 +171,7 @@ function prayers(iso, a, first) {
   // After Isha the next prayer is tomorrow's Fajr.
   const tmr = live && !nx ? P.day(P.shift(iso, 1)) : null;
   if (tmr) nx = "Fajr";
-  return `<section class="pray ${first ? "first" : ""}"><h3>${t().prayer}<select class="town" aria-label="${t().town}">${Object.keys(towns).map((n) => `<option value="${n}" ${n === P.townName ? "selected" : ""}>${P.town(S.lang, n)}</option>`).join("")}</select></h3><dl>${Object.entries(a.prayer).map(([k, v]) => {
+  return `<section class="pray ${first ? "first" : ""}"><h3>${t().prayer}<select class="town" aria-label="${t().town}">${["here", ...Object.keys(towns)].map((n) => `<option value="${n}" ${n === P.townName ? "selected" : ""}>${P.town(S.lang, n)}</option>`).join("")}</select></h3>${S.locError ? `<p class="pending" role="alert">${t()[S.locError]}</p>` : ""}<dl>${Object.entries(a.prayer).map(([k, v]) => {
     const cls = k === nx ? "nx" : live && !tmr && toMin(v) <= now ? "past" : "";
     const tm = tmr && k === "Fajr" ? tmr.prayer.Fajr : v;
     return `<div class="${cls}" ${k === nx ? 'aria-current="true"' : ""}><dt>${S.lang === "ml" ? P.prayerMl[k] : k}</dt><dd>${tm.replace(/ [AP]M/, "")}</dd></div>`; }).join("")}</dl></section>`;
@@ -339,6 +339,25 @@ function go(tab) {
   S.tab = tab;
 }
 
+// Prayer and daily timings for where the visitor is. The position stays on this device.
+function locate(quiet) {
+  const fail = (key) => { if (!quiet) { S.locError = key; render(); } };
+  // All times are shown in Indian Standard Time.
+  if (!/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return fail("locAbroad");
+  if (!navigator.geolocation) return fail("locFail");
+  navigator.geolocation.getCurrentPosition(
+    ({ coords }) => {
+      const point = P.setHere(coords.latitude, coords.longitude);
+      store.set("here", point.join(","));
+      store.set("town", "here");
+      S.locError = "";
+      render();
+    },
+    () => fail("locFail"),
+    { maximumAge: 3600000, timeout: 10000 },
+  );
+}
+
 function onClick(e) {
   // The one-tap link can redirect in a loop for some accounts: keep the address on the clipboard as a fallback.
   if (e.target.closest('[data-app="google"]')) navigator.clipboard?.writeText(feedUrl(S.feed)).catch(() => {});
@@ -398,6 +417,9 @@ async function start() {
   data = fromPublished({ calendar, bank, hijri, extra, next });
   const town = store.get("town");
   P = createCalendar({ ...data, town: towns[town] ? town : undefined });
+  const saved = (store.get("here") || "").split(",").map(Number);
+  const useHere = town === "here" && saved.length === 2 && saved.every(Number.isFinite);
+  if (useHere) P.setHere(...saved);
   listed = { bankList: data.bankList, breaks: P.longBreaks(2027) };
   S = {
     tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
@@ -418,6 +440,8 @@ async function start() {
   });
   document.addEventListener("change", (e) => {
     if (!e.target.matches(".town")) return;
+    if (e.target.value === "here") { e.target.value = P.townName; e.target.blur(); locate(false); return; }
+    S.locError = "";
     P.setTown(e.target.value); store.set("town", P.townName); render();
   });
   document.addEventListener("keydown", (e) => {
@@ -429,6 +453,8 @@ async function start() {
   // Android back: previous tab first, then leave the app from the calendar.
   if (native) App.addListener("backButton", () => (S.tab === "month" ? App.exitApp() : history.back()));
   render();
+  // Refresh a shared location without prompting again.
+  if (useHere) navigator.permissions?.query({ name: "geolocation" }).then((p) => p.state === "granted" && locate(true)).catch(() => {});
   if (view === "planner") $(".tips")?.scrollIntoView();
   if (new URLSearchParams(location.search).get("year") === "2028") $("#y2028")?.scrollIntoView();
 

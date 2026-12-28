@@ -89,7 +89,7 @@ const tithis =
     " ",
   );
 export function almanac(iso, town, hanafi = false) {
-  const point = new Coordinates(...towns[town]);
+  const point = new Coordinates(...(Array.isArray(town) ? town : towns[town]));
   const params = CalculationMethod.Karachi();
   params.madhab = hanafi ? Madhab.Hanafi : Madhab.Shafi;
   const solar = new PrayerTimes(point, new Date(iso + "T12:00:00"), params);
