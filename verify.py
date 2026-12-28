@@ -85,6 +85,8 @@ print("All 365 planner dates and 85 red closures checked")
 named = {e["name"]: e for e in events if not e["id"].startswith("C")}
 assert len(named) == 32
 assert all(e["malayalam_name"] and e["malayalam_name"] in e["description"] for e in named.values())
+assert named["Maundy Thursday"]["title"] == "Maundy Thursday (പെസഹാ വ്യാഴം)"
+assert "പെസഹാ വ്യാഴാഴ്ച" in named["Maundy Thursday"]["description"]
 assert named["Republic Day"]["title"] == "Republic Day"
 assert named["Good Friday"]["title"] == "Good Friday (ദുഃഖവെള്ളി)"
 assert {n for n,e in named.items() if any("\u0d00" <= c <= "\u0d7f" for c in e["title"])} == {
