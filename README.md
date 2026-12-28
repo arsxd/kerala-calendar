@@ -1,6 +1,6 @@
-# Kerala Holidays
+# Kerala Holidays 2027
 
-See all 28 [Kerala holidays for 2027](https://arsxd.github.io/kerala-holidays/2027/), including Onam and other celebrations that fall on weekends.
+Browse the [Kerala government holiday list](https://arsxd.github.io/kerala-holidays/2027/) in English and Malayalam. Download all 28 dates as an ICS file or subscribe for updates in Google Calendar, Apple Calendar or Outlook.
 
 [![View holidays](docs/buttons/browse-863de9ae33.svg)](https://arsxd.github.io/kerala-holidays/) [![Download 2027 as a one-time copy](docs/buttons/download-3266ac74e2.svg)](https://arsxd.github.io/kerala-holidays/2027/holidays.ics)
 
@@ -65,19 +65,19 @@ The calendar requests red, but some apps pick their own colour. In [Google Calen
 
 [Print the 2027 planner](https://arsxd.github.io/kerala-holidays/output/pdf/kerala-2027.pdf) · [See 2028 dates](#2028-fixed-dates) · [Original Gazette](#source-and-scope) · [Add another year](#add-another-year)
 
+## Kerala public holidays 2027
+
+[Download the 28 holidays](https://arsxd.github.io/kerala-holidays/2027/holidays.ics) · [Print the A4 planner](output/pdf/kerala-2027.pdf) · [Holiday CSV](2027/holidays.csv) · [Full JSON](2027/calendar.json)
+
+For personal planning, choose **Holidays**. It includes the 21 public holidays and all seven occasions that fall on a Sunday or second Saturday, including First Onam and Thiruvonam.
+
+**11–15 September** gives Kerala government offices five consecutive closed days, from First Onam through Sree Narayana Guru Jayanthi.
+
 ## 2028 fixed dates
 
 [View all eight dates](https://arsxd.github.io/kerala-holidays/?year=2028&view=list) · [Download 2028 ICS](https://arsxd.github.io/kerala-holidays/2028/holidays.ics)
 
 The Holidays and Complete rolling feeds include eight fixed Gregorian observances carried forward from 2027. The 2028 dates mark the occasions only. Government office closures, restricted holidays, movable festivals and local exceptions await the 2028 Gazette. The office, restricted and Delhi feeds still cover 2027 only.
-
-## 2027 edition
-
-[Download the 28 holidays](https://arsxd.github.io/kerala-holidays/2027/holidays.ics) · [Print the A4 planner](output/pdf/kerala-2027.pdf) · [Browse the data](data/2027.csv)
-
-For personal planning, choose **Holidays**. It includes the 21 public holidays and all seven occasions that fall on a Sunday or second Saturday, including First Onam and Thiruvonam.
-
-**11–15 September** gives Kerala government offices five consecutive closed days, from First Onam through Sree Narayana Guru Jayanthi.
 
 ## More 2027 calendars
 
@@ -92,6 +92,21 @@ Pick one main calendar to avoid duplicates. Add restricted or New Delhi dates se
 | Complete Gazette | 89 | All entries, including conditional and location-specific dates. Use alone. | [ICS](https://arsxd.github.io/kerala-holidays/2027/complete.ics) · [CSV](2027/complete.csv) |
 
 **Moon-dependent dates** are marked tentative in ICS and flagged in event descriptions and on the website. Check later government notices for Id-ul-Fitr (10 March), Id-ul-Ad’ha (17 May) and Muharram (15 June).
+
+## Kerala holiday data for developers
+
+| File | What it contains |
+| --- | --- |
+| [2027 holiday dates (CSV)](https://arsxd.github.io/kerala-holidays/2027/holidays.csv) | 28 all-day events for calendar import |
+| [2027 calendar (JSON)](https://arsxd.github.io/kerala-holidays/2027/calendar.json) | 89 entries with ISO dates, categories, eligibility and Gazette references |
+| [Gazette transcription (CSV)](data/2027.csv) | The original 32 entries before adding regular office closures |
+
+To get the same 28 dates as the main 2027 calendar, filter the JSON by category. This example prints the date and both names for each holiday.
+
+```sh
+curl -fsSL https://arsxd.github.io/kerala-holidays/2027/calendar.json |
+  jq -r '.events[] | select(.category == "Public holiday" or .category == "Weekend occasion") | [.date, .name, .malayalam_name] | @tsv'
+```
 
 ## Calendar file details
 
