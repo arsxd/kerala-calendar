@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="222" height="64" viewBox="0 0 222 64">
+  <title>Microsoft 365 — Work or school</title>
+  <linearGradient id="surface" x2=".25" y2="1">
+    <stop stop-color="#ffffff"/><stop offset="1" stop-color="#f0f6f3"/>
+  </linearGradient>
+  <rect x=".5" y=".5" width="221" height="61" rx="15" fill="url(#surface)" stroke="#c7d6d0"/>
+  <g transform="translate(13 15) scale(1)">
+    <path fill="#f25022" d="M2 2h13v13H2z"/>
+  <path fill="#7fba00" d="M17 2h13v13H17z"/>
+  <path fill="#00a4ef" d="M2 17h13v13H2z"/>
+  <path fill="#ffb900" d="M17 17h13v13H17z"/>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="56" y="27" font-size="15" font-weight="bold" fill="#172922">Microsoft 365</text>
+    <text x="56" y="45" font-size="12.5" fill="#51635c">Work or school</text>
+  </g>
+  <path d="M200 26l5 5-5 5" fill="none" stroke="#51635c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
