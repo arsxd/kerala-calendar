@@ -5,6 +5,7 @@ from xml.etree import ElementTree
 import csv
 import json
 from pathlib import Path
+from urllib.parse import unquote
 
 from icalendar import Calendar
 
@@ -137,6 +138,15 @@ for event in Calendar.from_ical(Path("feeds/complete.ics").read_bytes()).walk("V
 # Every listed year must be readable without the interactive calendar.
 site = "https://arsxd.github.io/kerala-calendar/"
 years = json.loads(Path("data/years.json").read_text())
+# Check public links even inside provider URLs and folded iCalendar lines.
+public = [Path(name) for name in ("README.md", "index.html", "apple.html", "assets/site.js", "kerala.ics")]
+for folder in ("feeds", *years):
+    public.extend(Path(folder).glob("*.*"))
+for path in public:
+    if path.suffix in {".html", ".md", ".js", ".ics", ".csv", ".json", ".svg"}:
+        content = unquote(path.read_text(encoding="utf8").replace("\n ", ""))
+        assert "/kerala-holidays" not in content.lower(), f"Outdated link in {path}"
+
 urls = [node.text for node in ElementTree.parse("sitemap.xml").findall(".//{*}loc")]
 assert urls == [site] + [site + y + "/" for y, meta in years.items() if not meta.get("fixed_only")]
 for url in urls:

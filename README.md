@@ -137,8 +137,6 @@ Independent transcription of **Kerala Gazette Extraordinary, Vol. XV, No. 2800**
 
 Source PDF SHA-256: `fe93e10e72d8cb37b105db8e6d135984a0e3d6daea78421891cc0ea8757a4994`
 
-Existing subscriptions under `/kerala-holidays/` still work. Keep your current subscription to avoid duplicate events. The compatibility workflow copies published calendar files to the old address on each push to main.
-
 ## Rebuild and verify
 
 Run from the repository root with Python 3 and uv.

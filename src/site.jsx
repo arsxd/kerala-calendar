@@ -674,6 +674,7 @@ async function showDaily() {
   const y = dailyDate.slice(0, 4);
   dailyRoot.render(
     <Daily
+      siteUrl={base}
       iso={dailyDate}
       go={goDay}
       all={all}

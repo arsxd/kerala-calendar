@@ -57,6 +57,7 @@ function Panel({ name, summary, children }) {
   );
 }
 export function Daily({
+  siteUrl,
   iso,
   go,
   all,
@@ -121,7 +122,7 @@ export function Daily({
       : "Working day";
   };
   const share = async () => {
-    const url = new URL(location.href);
+    const url = new URL(siteUrl);
     url.search = "?date=" + iso;
     try {
       if (navigator.share)
