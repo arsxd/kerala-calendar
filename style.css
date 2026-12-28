@@ -2001,3 +2001,743 @@ summary {
     padding-bottom: calc(18px + env(safe-area-inset-bottom));
   }
 }
+
+/* Calendar workspace */
+@media screen {
+  body {
+    --paper: #fff;
+    --active: #105b48;
+  }
+  [data-theme="dark"] body {
+    --paper: #111715;
+    --active: #99e3c7;
+  }
+  header {
+    overflow: visible;
+    isolation: auto;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  header:after {
+    display: none;
+  }
+  body header .wrap,
+  body:has(#dates.busy) header .wrap,
+  header:has(+ main #daily:not([hidden])) .wrap {
+    min-height: 0;
+    padding: 0;
+  }
+  .wrap {
+    max-width: 1136px;
+    width: min(94%, 1136px);
+  }
+  .top {
+    height: 76px;
+    gap: 14px;
+  }
+  .top h1 {
+    font-size: 19px;
+    letter-spacing: -0.8px;
+    white-space: nowrap;
+  }
+  .top h1 img {
+    filter: none;
+  }
+  #tabs {
+    margin-left: 3%;
+    color: var(--ink);
+  }
+  #tabs [role="radiogroup"] {
+    background: var(--surface);
+    box-shadow: none;
+  }
+  #tabs [role="radio"] {
+    color: var(--dim);
+    font-size: 14px;
+    font-weight: 500;
+    padding-inline: 13px;
+  }
+  #tabs [role="radio"] svg {
+    width: 17px;
+    height: 17px;
+  }
+  #tabs [aria-checked="true"] {
+    color: var(--active);
+    font-weight: 630;
+  }
+  #tabs [data-glass-highlight] {
+    background: var(--paper);
+    box-shadow: 0 1px 5px #12322724;
+  }
+  #language,
+  .theme-switch {
+    color: var(--ink);
+    background: var(--surface);
+    border: none;
+    box-shadow: none;
+  }
+  #language button[aria-pressed="true"] {
+    background: var(--paper);
+    color: var(--leaf);
+    box-shadow: 0 1px 3px #0002;
+  }
+  #actions #download {
+    display: none;
+  }
+  #actions #subscribe {
+    background: var(--active);
+    color: var(--paper);
+    box-shadow: none;
+  }
+  .bottom,
+  header:has(+ main #daily:not([hidden])) .bottom {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 22px;
+    min-height: 151px;
+    padding: 24px 34px;
+    color: #fff;
+    background: #173c32;
+    flex-direction: row;
+    gap: 12px;
+  }
+  .bottom:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(97deg, #071f1bc9, transparent 58%, #031913ad);
+    z-index: -1;
+  }
+  .heading {
+    gap: 23px;
+  }
+  .heading .period {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    align-items: baseline;
+    gap: 8px;
+    position: relative;
+    line-height: 1.1;
+  }
+  #title {
+    font-size: clamp(38px, 4.3vw, 58px);
+    font-weight: 540;
+    letter-spacing: -0.055em;
+  }
+  #year {
+    font-size: clamp(24px, 2.6vw, 36px);
+    letter-spacing: -0.035em;
+  }
+  #jump {
+    align-self: center;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  #jump:before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    content: "";
+    width: 61%;
+  }
+  #jump svg {
+    width: 18px;
+    height: 18px;
+  }
+  #mobileEra {
+    display: block;
+    grid-column: 1/-1;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #ffffffe0;
+  }
+  #months {
+    margin: auto;
+    padding: 20px;
+    width: min(94vw, 360px);
+    border-radius: 22px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  #months::backdrop {
+    background: #041d1ba6;
+    backdrop-filter: blur(5px);
+  }
+  #months h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  #monthChoices {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  #monthChoices button {
+    height: 46px;
+    background: var(--surface);
+    border-radius: 9px;
+  }
+  #monthChoices button[aria-pressed="true"] {
+    background: var(--active);
+    color: var(--paper);
+  }
+  #upNext {
+    display: grid;
+    gap: 3px;
+    text-align: left;
+    border-left: 1px solid #ffffff65;
+    padding: 2px 0 2px 24px;
+    min-width: 225px;
+    max-width: 38%;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #upNext strong {
+    font-size: 23px;
+    letter-spacing: -0.55px;
+    font-weight: 560;
+  }
+  #upNext span {
+    color: #ffffffe8;
+  }
+  #upNext:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  body:not([data-view="month"]) .bottom {
+    min-height: 96px;
+    padding-block: 15px;
+  }
+  body:not([data-view="month"]) #title {
+    font-size: 36px;
+  }
+  #dates:not(.listView) {
+    gap: 0 5%;
+  }
+  #dates:not(.listView) #monthBar {
+    justify-content: space-between;
+    min-height: 46px;
+  }
+  #dates:not(.listView) #count {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 570;
+    letter-spacing: -0.45px;
+    padding: 0;
+  }
+  #dates:not(.listView) #filterToggle {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    font-size: 14px;
+    color: var(--leaf);
+    min-height: 44px;
+  }
+  #dates:not(.listView) #monthBar:has([aria-expanded="false"]) + #filters {
+    display: none;
+  }
+  #dates:not(.listView) .row summary {
+    gap: 12px;
+    min-height: 53px;
+  }
+  #dates:not(.listView) .row time {
+    font-size: 22px;
+    font-weight: 520;
+    letter-spacing: -0.7px;
+  }
+  #dates:not(.listView) .row .weekday {
+    display: inline-block;
+    width: 33px;
+    flex: none;
+    font-size: 13px;
+  }
+  #dates:not(.listView) .row a {
+    background: transparent;
+    color: var(--dim);
+  }
+  #dates:not(.listView) .row a:hover {
+    color: var(--leaf);
+    background: var(--tint);
+  }
+  #calendar #week {
+    padding: 12px 0;
+  }
+  #calendar #grid {
+    padding: 9px 0;
+    row-gap: 3px;
+  }
+  .date-options {
+    border-top: 1px solid var(--line);
+  }
+  #resetMonth {
+    color: var(--leaf);
+    white-space: nowrap;
+  }
+  .date-options:has(#range:not(:empty)) #resetMonth {
+    display: none;
+  }
+  #leaveTip {
+    margin-top: 8px;
+    border-radius: 14px;
+    background: var(--tint);
+    color: var(--leaf);
+  }
+  #previewBreak {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    width: 100%;
+    gap: 12px;
+    padding: 13px 16px;
+  }
+  #previewBreak svg {
+    flex: none;
+  }
+  #previewBreak svg:last-child {
+    margin-left: auto;
+    width: 16px;
+  }
+  #previewBreak[aria-expanded="true"] svg:last-child {
+    transform: rotate(180deg);
+  }
+  #previewBreak strong {
+    font-size: 16px;
+    font-weight: 600;
+  }
+  #previewBreak small {
+    color: inherit;
+    font-size: 13px;
+  }
+  #breakInfo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top: 1px solid var(--line);
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+  #breakInfo button {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  #grid .vacation {
+    box-shadow: 0 0 0 2px var(--leaf);
+  }
+  #grid .leave {
+    background: var(--active);
+    color: var(--paper);
+  }
+  #grid .leave span {
+    color: inherit;
+  }
+  #grid button:not(.named, .leave):hover {
+    background: var(--tint);
+  }
+  .today-strip {
+    margin-top: 16px;
+  }
+  .strip-items {
+    gap: 0 16px;
+  }
+  .strip-items button,
+  .strip-items .daylight {
+    border-radius: 0;
+    padding: 12px 0;
+    background: none;
+  }
+  :root[data-theme="dark"] .strip-items .daylight {
+    background: none;
+  }
+  .strip-items .daylight {
+    border-block: 1px solid var(--line);
+  }
+  .strip-items .daylight span {
+    display: grid;
+    gap: 1px;
+  }
+  .strip-items .daylight span:nth-child(2) {
+    text-align: center;
+  }
+  .strip-items button:hover {
+    box-shadow: none;
+    color: var(--leaf);
+  }
+  .strip-items button:not(.daylight) {
+    font-weight: 540;
+  }
+  #source .resources a {
+    border: 0;
+    font-weight: 450;
+    color: var(--dim);
+    font-size: 13px;
+  }
+  #source .resources {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+  #source .resources a:hover {
+    box-shadow: none;
+    color: var(--leaf);
+  }
+  #source #appLinks a {
+    background: none;
+    border-radius: 12px;
+  }
+  #source .connect {
+    gap: 15px;
+  }
+  #source {
+    margin-top: 22px;
+  }
+  #ideas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(315px, 100%), 1fr));
+    column-gap: 28px;
+  }
+  #ideas article {
+    line-height: 1.8;
+  }
+  #ideas article strong {
+    font-weight: 550;
+  }
+  #ideas article b {
+    color: var(--leaf);
+  }
+}
+@media screen and (min-width: 801px) and (max-width: 1090px) {
+  #tabs {
+    margin-left: 0;
+  }
+  #tabs [role="radio"] {
+    padding: 0 10px;
+  }
+  #tabs [role="radio"] svg {
+    display: none;
+  }
+  .top {
+    gap: 6px;
+  }
+  #actions #subscribe {
+    font-size: 0;
+    gap: 0;
+    width: 40px;
+    padding: 0;
+  }
+  .top h1 {
+    font-size: 17px;
+  }
+  #language button {
+    padding: 0 7px;
+  }
+}
+@media screen and (max-width: 800px) {
+  body {
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  body .wrap {
+    max-width: 560px;
+    width: 92%;
+  }
+  .top {
+    height: 61px;
+    gap: 6px;
+  }
+  .top h1 {
+    font-size: clamp(14px, 4vw, 18px);
+    gap: 5px;
+  }
+  .top h1 img {
+    width: 25px;
+  }
+  #tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    z-index: 10;
+    justify-content: center;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 -1px var(--line);
+  }
+  #tabs [role="radiogroup"] {
+    width: 100%;
+    max-width: 520px;
+    justify-content: space-between;
+    padding: 0;
+    background: none;
+  }
+  #tabs [role="radio"] {
+    height: 51px;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 12px;
+    padding: 0 6px;
+    border-radius: 15px;
+  }
+  #tabs [role="radio"] svg {
+    width: 20px;
+    height: 20px;
+  }
+  #tabs [data-glass-highlight] {
+    background: var(--tint);
+    box-shadow: none;
+    border-radius: 16px;
+  }
+  .bottom,
+  header:has(+ main #daily:not([hidden])) .bottom {
+    min-height: 0;
+    border-radius: 16px;
+    padding: 15px 16px;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+  }
+  .bottom:after {
+    background: linear-gradient(100deg, #061d17bb, #081d1244);
+  }
+  .heading {
+    gap: 4px;
+    justify-content: space-between;
+    width: 100%;
+  }
+  #title {
+    font-size: clamp(23px, 7.5vw, 38px);
+  }
+  #year {
+    font-size: clamp(17px, 5vw, 26px);
+  }
+  #mobileEra {
+    font-size: 12px;
+  }
+  .heading .period {
+    gap: 4px;
+  }
+  #jump svg {
+    width: 14px;
+  }
+  #arrows {
+    gap: 5px;
+  }
+  #arrows .arrow {
+    width: 36px;
+    height: 36px;
+  }
+  #upNext {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 7px;
+    padding: 8px 0 0;
+    border-left: 0;
+    border-top: 1px solid #ffffff4d;
+    font-size: 12px;
+  }
+  #upNext strong {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  #upNext > span:last-child {
+    display: none;
+  }
+  #upNext > span:first-child:after {
+    content: "  ›";
+  }
+  body:not([data-view="month"]) .bottom {
+    min-height: 0;
+  }
+  body:not([data-view="month"]) #title {
+    font-size: 28px;
+  }
+  main.wrap {
+    padding-top: 4px;
+  }
+  #calendar #grid {
+    row-gap: 1px;
+    padding: 5px 0;
+  }
+  #calendar #week {
+    padding: 8px 0;
+  }
+  #dates:not(.listView) #count {
+    font-size: 16px;
+  }
+  #dates:not(.listView) .row summary {
+    min-height: 42px;
+  }
+  #dates:not(.listView) .row time {
+    font-size: 19px;
+  }
+  #dates:not(.listView) .row summary .eventName {
+    font-size: 15px;
+  }
+  #dates:not(.listView) #monthBar {
+    border-top: 0;
+  }
+  #dates:not(.listView) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #calendar {
+    width: 100%;
+    margin: 0;
+  }
+  #agenda {
+    display: contents;
+  }
+  #dates:not(.listView) #filters {
+    order: 0;
+  }
+  #leaveTip {
+    margin-top: 6px;
+    order: 4;
+  }
+  #previewBreak {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+  #previewBreak strong {
+    font-size: 14px;
+  }
+  #previewBreak small {
+    font-size: 12px;
+  }
+  #source .resources {
+    display: grid;
+    gap: 0;
+    grid-template-columns: 1fr 1fr;
+  }
+  #source .resources a {
+    justify-content: start;
+  }
+  #source .connect > div {
+    margin-bottom: 5px;
+  }
+  #source .connect h2 {
+    font-size: 16px;
+  }
+  #source .connect #connectHint {
+    font-size: 12px;
+  }
+  #tabs [role="radio"] span:empty {
+    pointer-events: none;
+  }
+}
+@media screen and (max-width: 365px) {
+  .bottom {
+    padding-inline: 10px;
+  }
+  #arrows .arrow {
+    width: 32px;
+    height: 34px;
+  }
+  #arrows {
+    gap: 3px;
+  }
+  .top h1 img {
+    width: 21px;
+  }
+  #language button {
+    padding: 0 4px;
+  }
+}
+.nextDate {
+  display: none;
+}
+#arrows .arrow:disabled {
+  opacity: 0.46;
+  cursor: default;
+}
+#ideas [data-leave],
+#breakInfo button {
+  font-size: 14px;
+  color: var(--leaf);
+  min-height: 40px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#breakInfo {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#breakInfo span {
+  order: -1;
+}
+@media screen and (max-width: 800px) {
+  html {
+    scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  #upNext .nextDate {
+    display: inline;
+  }
+  #dates:not(.listView) #monthBar {
+    border-top: 1px solid var(--line);
+  }
+  #calendar .date-options {
+    border: none;
+  }
+  #leaveTip {
+    margin: 10px 0 0;
+  }
+  #breakInfo span {
+    width: 100%;
+  }
+  #calendar .period {
+    min-width: 0;
+  }
+  .bottom #year {
+    min-width: 0;
+  }
+  .bottom .heading {
+    min-width: 0;
+  }
+  body:not([data-view="month"]) .bottom {
+    flex-direction: row;
+  }
+  #grid button {
+    scroll-margin: 80px;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  #dates.busy:not(.listView) .row summary {
+    min-height: 37px;
+  }
+  #dates.busy:not(.listView) .row {
+    padding: 0;
+  }
+  #dates.busy:not(.listView) .row a {
+    height: 39px;
+  }
+  #dates.busy #calendar #grid {
+    padding-block: 2px;
+  }
+  #dates.busy #calendar .date-options {
+    min-height: 30px;
+  }
+  #dates.busy #alternate {
+    min-height: 30px;
+  }
+  #upNext .nextDate {
+    font-size: 13px;
+  }
+  #upNext {
+    gap: 2px 6px;
+  }
+  #upNext strong {
+    font-size: 13px;
+  }
+}

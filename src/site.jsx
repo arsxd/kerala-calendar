@@ -120,8 +120,8 @@ async function load(targetMonth) {
   $("delhi").hidden = $("complete").hidden = year !== "2027";
   $("pdf").hidden = year !== "2027";
   $("month").value = $("search").value = "";
-  render();
   plan();
+  render();
 }
 const preview = createRoot($("day-preview"));
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
@@ -217,7 +217,10 @@ function render() {
       : data.events.filter((e) => kinds[key].includes(e.id[0]));
   controls();
   const monthly = view === "month";
-  const compact = monthly && mobile.matches;
+  const tipParent = mobile.matches ? $("agenda") : $("calendar");
+  if ($("leaveTip").parentElement !== tipParent)
+    tipParent.append($("leaveTip"));
+  if (!monthly) $("leaveTip").hidden = true;
   $("search").placeholder = monthly ? "Search month" : "Search holidays";
   $("dates").hidden = view === "breaks" || view === "today";
   $("breaks").hidden = view !== "breaks";
@@ -225,6 +228,7 @@ function render() {
   $("month").hidden = monthly;
   $("calendar").hidden = !monthly;
   $("arrows").hidden = !monthly;
+  document.body.dataset.view = view;
   $("title").textContent =
     view === "today"
       ? dailyDate === todayIST()
@@ -244,13 +248,25 @@ function render() {
     showDaily().catch(() =>
       dailyRoot.render(<p>Could not load daily details. Please reload.</p>),
     );
-  if (monthly) drawMonth();
-  $("eraRange").hidden = !monthly || year !== "2027";
-  $("mobileEra").hidden = $("eraRange").hidden;
-  if (!$("eraRange").hidden) {
+  if (monthly) {
+    const currentUrl = new URL(location.href);
+    if (
+      currentUrl.searchParams.has("month") ||
+      currentUrl.searchParams.has("year") ||
+      month !== 1
+    ) {
+      currentUrl.searchParams.set("month", month);
+      currentUrl.searchParams.set("year", year);
+      history.replaceState(null, "", currentUrl);
+    }
+    drawMonth();
+  }
+  $("jump").hidden = !monthly;
+  $("mobileEra").hidden = !monthly || year !== "2027";
+  if (!$("mobileEra").hidden) {
     const start = malayalam(year + "-" + pad(month) + "-01");
     const end = malayalam(year + "-" + pad(month) + "-28");
-    $("mobileEra").textContent = $("eraRange").textContent =
+    $("mobileEra").textContent =
       start.name +
       (start.year !== end.year ? " " + start.year : "") +
       " – " +
@@ -258,6 +274,13 @@ function render() {
       " · " +
       end.year;
   }
+  $("resetMonth").hidden =
+    !years[todayIST().slice(0, 4)] ||
+    todayIST().startsWith(year + "-" + pad(month));
+  if (monthly) {
+    showNext(key);
+    showBreak();
+  } else $("upNext").hidden = true;
   preview.render(
     monthly ? (
       <TodayPreview
@@ -271,7 +294,7 @@ function render() {
   const apps = calendarApps(key);
   if ($("appLinks").dataset.key !== key) {
     $("appLinks").dataset.key = key;
-    $("connectHint").textContent = label() + " · Subscribe for updates";
+    $("connectHint").textContent = label() + " · Auto-updates";
     $("appLinks").innerHTML = apps
       .map(
         ([id, name, href, hint]) =>
@@ -308,11 +331,9 @@ function render() {
         format(date(e.date)),
       ].some((field) => field && searchKey(field).includes(query)),
   );
-  $("count").textContent = compact
-    ? label() + " (" + matches.length + ")"
-    : monthly && !query
-      ? matches.length + " this month"
-      : matches.length + " of " + selected.length + " dates";
+  $("count").textContent = monthly
+    ? label() + " · " + matches.length
+    : matches.length + " of " + selected.length + " dates";
   objectURLs.forEach((url) => URL.revokeObjectURL(url));
   objectURLs = [];
   $("list").replaceChildren();
@@ -325,12 +346,13 @@ function render() {
     row.innerHTML = `
       <details>
         <summary>
-          <time datetime="${e.date}">${format(d)}</time>
+          <time datetime="${e.date}" title="${format(d)}">${monthly ? e.date.slice(-2) : format(d)}</time>
           <span class="weekday">${e.weekday.slice(0, 3)}</span>
           <span class="eventName" lang="${translated ? "ml" : "en"}">${safe(translated || e.short_name || e.name)}</span>
           ${e.moon_dependent ? '<span class="warn" title="Moon-dependent" aria-label="Moon-dependent">☾</span>' : ""}
         </summary>
         <div>
+          ${monthly ? `<small>${e.weekday} · ${format(d)}</small>` : ""}
           ${translated ? `<small>${safe(e.name)}</small>` : e.malayalam_name ? `<small lang="ml">${safe(e.malayalam_name)}${e.local_name && !e.malayalam_name.includes(e.local_name) ? " · " + safe(e.local_name) : ""}</small>` : ""}
           ${!translated && e.short_name ? `<small>${safe(e.alias || e.name)}</small>` : ""}
           ${e.moon_dependent ? '<small class="warn">Date may change with moon sighting.</small>' : ""}
@@ -465,6 +487,126 @@ function subscribe(setup) {
   dialog.showModal();
   if (setup === "apple" || setup === "google") showSetup(setup);
 }
+function saveLeave(iso) {
+  const compact = (d) => d.replaceAll("-", "");
+  const next = date(iso);
+  next.setUTCDate(next.getUTCDate() + 1);
+  const file = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//arsxd//Kerala Calendar//EN",
+    "BEGIN:VEVENT",
+    "UID:leave-" + iso + "@arsxd.github.io",
+    "DTSTAMP:" +
+      new Date()
+        .toISOString()
+        .replace(/[-:]/g, "")
+        .replace(/\.\d+Z/, "Z"),
+    "DTSTART;VALUE=DATE:" + compact(iso),
+    "DTEND;VALUE=DATE:" + compact(isoDay(next)),
+    "SUMMARY:Planned leave",
+    "STATUS:TENTATIVE",
+    "TRANSP:TRANSPARENT",
+    "END:VEVENT",
+    "END:VCALENDAR",
+    "",
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(
+    new Blob([file], { type: "text/calendar;charset=utf-8" }),
+  );
+  a.download = "leave-" + iso + ".ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+}
+let suggestions = [];
+let showingBreak = false;
+const isoDay = (d) => d.toISOString().slice(0, 10);
+const shortDate = (d) => format(d, { day: "numeric", month: "short" });
+function showNext(key) {
+  const today = todayIST();
+  const prefix = year + "-" + pad(month);
+  const inMonth = selected.filter((event) => event.date.startsWith(prefix));
+  const next =
+    inMonth.find((event) => event.date >= today) ||
+    (prefix <= today.slice(0, 7)
+      ? selected.find((event) => event.date >= today)
+      : null);
+  const button = $("upNext");
+  button.hidden = !next;
+  if (!next) return;
+  const distance = (Date.parse(next.date) - Date.parse(today)) / 86400000;
+  const category = {
+    holidays: "holiday",
+    bank: "bank closure",
+    office: "office closure",
+    restricted: "restricted holiday",
+  }[key];
+  const when =
+    distance === 0
+      ? "Today"
+      : distance === 1
+        ? "Tomorrow"
+        : "in " + distance + " days";
+  const name =
+    (useMalayalam && next.malayalam_name) || next.short_name || next.name;
+  const caption = next.id.startsWith("F")
+    ? "Fixed date"
+    : prefix > today.slice(0, 7) && inMonth.includes(next) && distance > 31
+      ? "First " + category
+      : "Next " + category;
+  button.innerHTML = `<span>${caption} · ${when}</span><strong><span class="nextDate">${shortDate(date(next.date))} · </span>${safe(name)}${next.moon_dependent ? " ☾" : ""}</strong><span>${next.weekday} · ${format(date(next.date))} ↗</span>`;
+  button.onclick = () => goDay(next.date);
+}
+
+function showBreak() {
+  const tip = $("leaveTip");
+  const prefix = year + "-" + pad(month);
+  const suggestion = suggestions.find(
+    (item) =>
+      item.holidays.some((h) => isoDay(h.d).startsWith(prefix)) &&
+      isoDay(item.first) >= todayIST(),
+  );
+  tip.hidden =
+    !suggestion || years[year].fixed_only || $("type").value !== "holidays";
+  if (tip.hidden) return;
+  const { first, last, leave, length, holidays } = suggestion;
+  const uncertain = holidays.some((h) => h.event.moon_dependent);
+  const range = shortDate(first) + " – " + shortDate(last);
+  const action = leave
+    ? "Take " +
+      format(leave, { weekday: "short", day: "numeric", month: "short" }) +
+      " off"
+    : "No leave needed";
+  $("previewBreak").innerHTML =
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16V10a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v6M4 13h16M2 12v7m20-7v7M2 17h20"/></svg><span><strong>${length} days off · ${range}</strong><small>${action} · ${$("weekend").selectedIndex === 0 ? "Sat–Sun weekend" : $("weekend").selectedOptions[0].text}${uncertain ? " · Tentative" : ""}</small></span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>`;
+  $("breakInfo").innerHTML =
+    `<span>${holidays.map((h) => safe(h.event.short_name || h.event.name)).join(" · ")}</span><button>All breaks →</button>`;
+  $("breakInfo").querySelector("button").onclick = () => changeView("breaks");
+  if (leave) {
+    const button = document.createElement("button");
+    button.textContent = "Save leave day (.ics)";
+    button.onclick = () => saveLeave(isoDay(leave));
+    $("breakInfo").prepend(button);
+  }
+  $("previewBreak").setAttribute("aria-expanded", String(showingBreak));
+  $("breakInfo").hidden = !showingBreak;
+  for (const cell of $("grid").children) {
+    const d = date(cell.dataset.date);
+    cell.classList.toggle("vacation", showingBreak && d >= first && d <= last);
+    cell.classList.toggle("leave", showingBreak && !!leave && +d === +leave);
+    if (showingBreak && leave && +d === +leave)
+      cell.setAttribute(
+        "aria-label",
+        cell.getAttribute("aria-label") + ", take leave",
+      );
+  }
+}
+$("previewBreak").onclick = () => {
+  showingBreak = !showingBreak;
+  drawMonth();
+  showBreak();
+};
 function plan() {
   if (!data) return;
   const named = data.events.filter((e) => "PWF".includes(e.id[0]));
@@ -521,9 +663,19 @@ function plan() {
         range.length +
         " calendar days"
       : "Choose a valid date range in " + year + ".";
+  const breaks = partial
+    ? []
+    : options.filter((o) => !options.some((p) => p.i < o.i && p.j >= o.j));
+  suggestions = breaks
+    .map((o) => ({
+      ...o,
+      first: days[o.i].d,
+      last: days[o.j - 1].d,
+      length: o.j - o.i,
+    }))
+    .sort((a, b) => b.length - a.length);
   $("ideas").innerHTML =
-    options
-      .filter((o) => !options.some((p) => p.i < o.i && p.j >= o.j))
+    breaks
       .map(
         ({ i, j, leave, holidays }) =>
           "<article><b>" +
@@ -536,9 +688,23 @@ function plan() {
           (leave ? "Take leave on " + format(leave) : "No leave needed") +
           "<small>" +
           holidays.map((h) => safe(h.event.title)).join(" · ") +
-          "</small></article>",
+          "</small>" +
+          (leave
+            ? '<button data-leave="' +
+              isoDay(leave) +
+              '">Save leave day (.ics)</button>'
+            : "") +
+          "</article>",
       )
-      .join("") || "<p>No matching breaks.</p>";
+      .join("") ||
+    (partial
+      ? "<p>Leave suggestions will appear when the full holiday schedule is published.</p>"
+      : "<p>No matching breaks.</p>");
+  $("ideas")
+    .querySelectorAll("[data-leave]")
+    .forEach((button) => {
+      button.onclick = () => saveLeave(button.dataset.leave);
+    });
   $("breaks").lastElementChild.textContent =
     "Based on " +
     named.length +
@@ -570,7 +736,21 @@ async function init() {
         .filter((y) => !years[y].fixed_only)
         .sort()
         .at(-1);
-  await load();
+  for (const id of ["weekend", "budget"]) {
+    try {
+      const saved = localStorage.getItem("kerala." + id);
+      if (saved !== null && $(id).options[saved])
+        $(id).selectedIndex = Number(saved);
+    } catch {}
+  }
+  const requestedMonth = Number(params.get("month"));
+  await load(
+    Number.isInteger(requestedMonth) &&
+      requestedMonth >= 1 &&
+      requestedMonth <= 12
+      ? requestedMonth
+      : undefined,
+  );
   const shared = params.get("date");
   if (validDate(shared)) await goDay(shared);
   else if (params.get("view") === "today") await goDay(todayIST());
@@ -601,7 +781,7 @@ async function init() {
       const follow = view === "today" && dailyDate === current;
       current = todayIST();
       if (follow) goDay(current);
-      else if (view === "month") drawMonth();
+      else if (view === "month") render();
     }
   }, 30000);
   if (params.get("subscribe") === "1") {
@@ -630,7 +810,13 @@ async function init() {
     render();
   };
   $("month").onchange = render;
-  $("weekend").onchange = $("budget").onchange = plan;
+  $("weekend").onchange = $("budget").onchange = () => {
+    try {
+      localStorage.setItem("kerala.weekend", $("weekend").selectedIndex);
+      localStorage.setItem("kerala.budget", $("budget").selectedIndex);
+    } catch {}
+    plan();
+  };
 }
 
 let month = 1,
@@ -643,7 +829,33 @@ const icon = (path) => (
     <path d={path} />
   </svg>
 );
+$("resetMonth").onclick = () => {
+  $("year").value = todayIST().slice(0, 4);
+  load(Number(todayIST().slice(5, 7))).catch(failed);
+};
+$("months").onbeforetoggle = (event) => {
+  if (event.newState !== "open") return;
+  $("monthChoices").replaceChildren(
+    ...Array.from($("month").options)
+      .slice(1)
+      .map((option, i) => {
+        const button = document.createElement("button");
+        button.textContent = option.text.slice(0, 3);
+        button.setAttribute("aria-label", option.text);
+        button.setAttribute("aria-pressed", String(month === i + 1));
+        button.onclick = () => {
+          $("months").hidePopover();
+          showingBreak = false;
+          month = i + 1;
+          $("search").value = "";
+          render();
+        };
+        return button;
+      }),
+  );
+};
 function changeMonth(offset) {
+  showingBreak = false;
   month = ((month - 1 + offset + 12) % 12) + 1;
   if ((offset === 1 && month === 1) || (offset === -1 && month === 12)) {
     const adjacent = String(Number(year) + offset);
@@ -652,8 +864,30 @@ function changeMonth(offset) {
       load(month).catch(failed);
       return;
     }
+    month = offset === 1 ? 12 : 1;
+    return;
   }
   $("search").value = "";
+  render();
+}
+function changeView(v) {
+  window.scrollTo(0, 0);
+
+  if (v === "today") return goDay(todayIST());
+  if (v === view) return;
+  if (v === "month" && $("month").value) month = Number($("month").value);
+  $("month").value = $("search").value = "";
+  if (v === "breaks") $("type").value = "holidays";
+  view = v;
+  const url = new URL(location.href);
+  url.searchParams.delete("date");
+  if ($("type").value === "bank") url.searchParams.set("type", "bank");
+  else url.searchParams.delete("type");
+  url.searchParams.delete("subscribe");
+  if (v === "breaks") url.searchParams.set("view", "planner");
+  else if (v === "list") url.searchParams.set("view", "list");
+  else url.searchParams.delete("view");
+  history.replaceState(null, "", url);
   render();
 }
 function controls() {
@@ -692,6 +926,10 @@ function controls() {
       {[-1, 1].map((n) => (
         <GlassButton
           className="arrow"
+          disabled={
+            ((n === -1 && month === 1) || (n === 1 && month === 12)) &&
+            !years[Number(year) + n]
+          }
           key={n}
           aria-label={n < 0 ? "Previous month" : "Next month"}
           onClick={() => changeMonth(n)}
@@ -708,32 +946,30 @@ function controls() {
       size="lg"
       aria-label="Calendar view"
       value={view}
-      onValueChange={(v) => {
-        if (v === "today") return goDay(todayIST());
-        if (v === view) return;
-        if (v === "month" && $("month").value) month = Number($("month").value);
-        $("month").value = $("search").value = "";
-        if (v === "breaks") $("type").value = "holidays";
-        view = v;
-        const url = new URL(location.href);
-        url.searchParams.delete("date");
-        if ($("type").value === "bank") url.searchParams.set("type", "bank");
-        else url.searchParams.delete("type");
-        url.searchParams.delete("subscribe");
-        if (v === "breaks") url.searchParams.set("view", "planner");
-        else if (v === "list") url.searchParams.set("view", "list");
-        else url.searchParams.delete("view");
-        history.replaceState(null, "", url);
-        render();
-      }}
+      onValueChange={changeView}
       options={[
+        {
+          value: "month",
+          label: "Month",
+          icon: icon("M3 5h18v16H3zM3 10h18M7 3v4m10-4v4M8 15h1m5 0h1"),
+        },
         {
           value: "today",
           label: view === "today" && dailyDate !== todayIST() ? "Day" : "Today",
+          icon: icon(
+            "M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1m12-12 1-1",
+          ),
         },
-        { value: "month", label: "Month" },
-        { value: "list", label: "Holidays" },
-        { value: "breaks", label: "Planner" },
+        {
+          value: "list",
+          label: "Holidays",
+          icon: icon("M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"),
+        },
+        {
+          value: "breaks",
+          label: "Planner",
+          icon: icon("M3 7h18v13H3zM8 7V4h8v3M3 12h18M12 11v3"),
+        },
       ]}
     />,
   );
@@ -786,9 +1022,7 @@ async function showDaily() {
       returnToMonth={
         years[y]
           ? () => {
-              view = "month";
-              history.replaceState(null, "", "?year=" + year);
-              render();
+              changeView("month");
             }
           : null
       }
@@ -816,6 +1050,7 @@ alternate.onchange = () => {
     localStorage.setItem("kerala.alternate", alternate.value);
   } catch {}
   drawMonth();
+  showBreak();
 };
 
 function drawMonth() {
@@ -839,6 +1074,7 @@ function drawMonth() {
       holiday.id[0] !== "C" &&
       !(keyBank && holiday.name === holiday.regular_closure);
     const cell = document.createElement("button");
+    cell.dataset.date = iso;
     cell.textContent = n;
     const extra = calendar && alternateDate(iso, calendar);
     if (extra) {

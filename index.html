@@ -27,23 +27,18 @@
     <meta property="og:image:alt" content="Tea gardens in Munnar, Kerala" />
     <meta name="theme-color" content="#15251d" />
     <link rel="stylesheet" href="assets/ui.css?v=f795a204e023" />
-    <link rel="stylesheet" href="style.css?v=54ee4a778f00" />
+    <link rel="stylesheet" href="style.css?v=f85dc30d30a8" />
     <link rel="icon" href="icon.svg?v=39d915a596b4" />
-    <script defer src="assets/site.js?v=15794dc6c1fa"></script>
+    <script defer src="assets/site.js?v=91a8185f6bcd"></script>
   </head>
   <body>
     <header>
-      <img
-        class="panorama"
-        src="assets/munnar.webp"
-        fetchpriority="high"
-        alt="Tea gardens in Munnar, Kerala"
-      />
       <div class="wrap">
         <div class="top">
           <h1>
             <img src="icon.svg?v=39d915a596b4" alt="" width="32" height="32" />Kerala Calendar
           </h1>
+          <div id="tabs"></div>
           <div class="preferences">
             <div id="language" role="group" aria-label="Holiday names">
               <button id="english" aria-label="English holiday names">EN</button>
@@ -65,9 +60,18 @@
           </div>
         </div>
         <div class="bottom">
+      <img
+        class="panorama"
+        src="assets/munnar.webp"
+        fetchpriority="high"
+        alt="Tea gardens in Munnar, Kerala"
+      />
+
           <div class="heading">
             <div class="period">
               <h2 id="title">January</h2>
+              <button id="jump" popovertarget="months" aria-label="Jump to month"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+              <div popover id="months"><h3>Choose a month</h3><div id="monthChoices"></div></div>
               <select id="year" aria-label="Year">
                 <option>2027</option>
               </select>
@@ -75,7 +79,7 @@
             </div>
             <div id="arrows" class="night"></div>
           </div>
-          <div id="tabs"></div>
+          <button id="upNext" hidden></button>
         </div>
       </div>
     </header>
@@ -101,11 +105,16 @@
               </select>
             </label>
             <small id="range" role="status"></small>
+            <button id="resetMonth">This month</button>
+          </div>
+          <div id="leaveTip" hidden>
+            <button id="previewBreak" aria-expanded="false" aria-controls="breakInfo"></button>
+            <div id="breakInfo" hidden></div>
           </div>
         </div>
         <div id="agenda">
           <div id="monthBar">
-            <span id="eraRange" lang="ml"></span>
+
             <small id="count" role="status">Loading holidays…</small>
             <button
               id="filterToggle"
@@ -175,7 +184,7 @@
       <footer id="source">
         <section class="connect" aria-labelledby="connectTitle">
           <div>
-            <h2 id="connectTitle">Add to calendar</h2>
+            <h2 id="connectTitle">Subscribe</h2>
             <p id="connectHint"></p>
           </div>
           <nav id="appLinks" aria-label="Subscribe with your calendar app"></nav>

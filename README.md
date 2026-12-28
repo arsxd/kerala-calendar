@@ -77,6 +77,8 @@ For personal planning, choose **Holidays**. It includes the 21 public holidays a
 
 [Today in Kerala](https://arsxd.github.io/kerala-calendar/?view=today) · [Working days and leave planner](https://arsxd.github.io/kerala-calendar/?view=planner) · [Bank closures](https://arsxd.github.io/kerala-calendar/?year=2027&view=list&type=bank)
 
+Tap the month name to jump to another month. Open a suggested break to see the days highlighted on the grid. **Save leave day** downloads a tentative all-day event for just the workday you would take off. It keeps your availability free. Change your weekend and leave allowance in **Planner**. The app saves both choices on your device.
+
 Under the month grid, choose **Second date** to show Malayalam, Hijri or Saka days. Choose **Off** for the standard grid. An underline marks the start of a new month in the second calendar.
 
 Choose your town beside **Today** for local times in IST. The sliders button lets you show or hide Panchangam and Islamic prayer time independently. These preferences stay on your device.
