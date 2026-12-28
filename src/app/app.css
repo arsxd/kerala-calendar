@@ -239,8 +239,8 @@ header { padding-top: calc(14px + env(safe-area-inset-top)); }
 
 /* Install card */
 .install { margin-top: 14px; display: grid; grid-template-columns: auto 1fr; gap: 10px 14px; align-items: center; padding: 14px 16px; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--leaf); }
-.install img { border-radius: 12px; }
-.install b { display: block; font-size: 17px; line-height: 1.3; }
+.install img { border-radius: 12px; box-shadow: 0 0 0 1.5px var(--rule); }
+.install div b { display: block; font-size: 17px; line-height: 1.3; }
 .install span { font-size: 14.5px; color: var(--ink-2); }
 .install button { grid-column: 1 / -1; min-height: 48px; border-radius: 10px; background: var(--red); color: var(--leaf); font-weight: 700; }
 .install p { grid-column: 1 / -1; font-size: 15px; padding-top: 10px; border-top: 1px solid var(--rule); }
