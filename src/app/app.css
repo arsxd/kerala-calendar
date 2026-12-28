@@ -244,3 +244,15 @@ header { padding-top: calc(14px + env(safe-area-inset-top)); }
 .install span { font-size: 14.5px; color: var(--ink-2); }
 .install button { grid-column: 1 / -1; min-height: 48px; border-radius: 10px; background: var(--red); color: var(--leaf); font-weight: 700; }
 .install p { grid-column: 1 / -1; font-size: 15px; padding-top: 10px; border-top: 1px solid var(--rule); }
+
+/* Menu bar stays at the bottom of the screen, above the calendar pages */
+.stack { isolation: isolate; }
+.tabs { position: fixed; z-index: 10; bottom: 0; left: 50%; transform: translateX(-50%); width: min(100%, 440px); }
+main { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+
+/* One-time install popup */
+.popup { position: fixed; z-index: 11; left: 50%; transform: translateX(-50%); bottom: calc(72px + env(safe-area-inset-bottom)); width: min(calc(100% - 20px), 420px); }
+.popup .install { margin: 0; padding: 12px 14px; box-shadow: 0 12px 32px -8px rgb(40 25 5 / .45); }
+.popup .install div { padding-right: 36px; }
+.popup .close { position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+body.has-popup main { padding-bottom: calc(300px + env(safe-area-inset-bottom)); }

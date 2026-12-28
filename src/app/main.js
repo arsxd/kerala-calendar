@@ -19,7 +19,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -36,7 +36,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -74,6 +74,9 @@ function render(anim) {
   $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "plus"]]
     .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
   $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub }[S.tab]();
+  // The Subscribe screen already carries the card.
+  $("#pop").innerHTML = S.tab === "sub" ? "" : installPopup();
+  document.body.classList.toggle("has-popup", Boolean($("#pop").firstChild));
   if (S.tab === "today") wireLeaf(anim);
 }
 
@@ -113,7 +116,6 @@ function month() {
     <ul class="notes">${notes}</ul>
     <p class="legend">${t().legend}</p>
     ${cta()}
-    ${installCard()}
   </section>`;
 }
 
@@ -219,6 +221,12 @@ function installCard() {
     ${installPrompt ? `<button data-install>${t().insB}</button>` : `<p>${S.plat === "ios" ? t().insIos : t().insMenu}</p>`}</section>`;
 }
 
+// Shown on open until the visitor closes it or installs.
+function installPopup() {
+  const card = store.get("install") === "dismissed" ? "" : installCard();
+  return card && `<div class="popup" role="dialog" aria-label="${t().insT}">${card}<button class="close" data-dismiss aria-label="${t().close}">${P.icon("x", 20)}</button></div>`;
+}
+
 function sub() {
   const f = FEEDS.find((x) => x.key === S.feed), url = feedUrl(f.key), webcal = url.replace("https:", "webcal:");
   const name = encodeURIComponent("Kerala · " + f.en[0]), enc = encodeURIComponent(webcal);
@@ -287,7 +295,7 @@ function onClick(e) {
   const d = b.dataset;
   if (d.lang) { S.lang = d.lang; store.set("lang", S.lang); render(); }
   else if (d.cal) { S.cal = d.cal; store.set("cal", S.cal); render(); }
-  else if (d.list) { S.list = d.list; render(); }
+  else if (d.list) { S.list = d.list; store.set("list", S.list); render(); }
   else if (d.feed) { S.feed = d.feed; S.copied = false; render(); scrollTo(0, 0); }
   else if ("copy" in d) {
     navigator.clipboard?.writeText(feedUrl(S.feed)).then(() => {
@@ -296,9 +304,11 @@ function onClick(e) {
     });
   }
   else if ("install" in d) {
+    store.set("install", "dismissed");
     installPrompt.prompt();
     installPrompt.userChoice.finally(() => { installPrompt = null; render(); });
   }
+  else if ("dismiss" in d) { store.set("install", "dismissed"); render(); }
   else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); }
   else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }
   else if (d.day || d.goto) {
@@ -341,7 +351,7 @@ async function start() {
   S = {
     tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
     sel: P.inRange(P.today) ? P.today : FIRST,
-    ym: null, list: "public", feed: "holidays", plat: platform(), copied: false,
+    ym: null, list: store.get("list") === "bank" ? "bank" : "public", feed: "holidays", plat: platform(), copied: false,
     cal: P.calendars[store.get("cal")] ? store.get("cal") : "malayalam",
   };
   S.ym = clampMonth(S.sel);
