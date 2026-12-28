@@ -1,8 +1,64 @@
 # Kerala Holidays
 
-**[Open the website](https://arsxd.github.io/kerala-holidays/)** · [Subscribe to all published years](https://arsxd.github.io/kerala-holidays/kerala.ics) · [2027 Gazette PDF](https://kppha.in/uploads/downloads/Govt%20of%20Keralam%20-%20Public%20Holidays%20-2027.pdf) · [Add another year](#add-another-year)
+See all 28 Kerala holidays for 2027, including Onam and other celebrations that fall on weekends.
 
-Use the website to search by name, filter by month, download individual events and plan breaks with or without a day of leave. Choose the calendar type before selecting **Add to calendar**. Month and search filters affect the list only.
+[![View holidays](docs/buttons/browse.svg)](https://arsxd.github.io/kerala-holidays/) [![Download 2027](docs/buttons/download.svg)](https://arsxd.github.io/kerala-holidays/2027/holidays.ics)
+
+## Add holidays to your calendar
+
+**Pick your app** to jump to its setup steps. Subscribe once and new dates will appear as we publish them and your app refreshes. There’s no need to download a file.
+
+[![Google Calendar](docs/buttons/google.svg)](#google-calendar) [![Apple Calendar](docs/buttons/apple.svg)](#apple-calendar) [![Outlook](docs/buttons/outlook.svg)](#outlook)
+
+### Google Calendar
+
+Start on a **computer**. Sign in with the Google account you use on your phone.
+
+1. Copy this link using the copy icon on the right.
+
+   ```text
+   https://arsxd.github.io/kerala-holidays/kerala.ics
+   ```
+
+2. Open [Google Calendar → From URL](https://calendar.google.com/calendar/r/settings/addbyurl). If you see your calendar instead, click **+** next to **Other calendars** and choose **From URL**.
+3. Paste the link and click **Add calendar**. On your phone, open Google Calendar and check that **Kerala · Holidays** is ticked in the ☰ menu.
+
+### Apple Calendar
+
+1. Open [Kerala Holidays](https://arsxd.github.io/kerala-holidays/) on your iPhone, iPad or Mac.
+2. Tap **Add to calendar** → **Subscribe in Apple Calendar**.
+3. Confirm the subscription in Calendar. If asked where to save it, choose **iCloud** to see it on your other Apple devices.
+
+### Outlook
+
+1. Copy this link.
+
+   ```text
+   https://arsxd.github.io/kerala-holidays/kerala.ics
+   ```
+
+2. Open [Outlook Calendar](https://outlook.live.com/calendar/) in a browser. Choose **Add calendar** → **Subscribe from web**.
+3. Paste the link, name it **Kerala Holidays** and select **Import**.
+
+**Check it worked** by opening **26 January 2027**. You should see **Republic Day**. If it appears twice, check whether you also imported the file or have another holiday calendar turned on.
+
+<details>
+<summary>Only want 2027? Download a one-time copy</summary>
+
+[Download the 2027 calendar file](https://arsxd.github.io/kerala-holidays/2027/holidays.ics) and open it in your calendar app. In [Google Calendar on a computer](https://calendar.google.com/calendar/r/settings/export), go to **Settings → Import & export → Import**, select the file, choose a calendar and click **Import**.
+
+This copy won’t receive corrections or future years. Skip this step if you already subscribed.
+
+</details>
+
+<details>
+<summary>Want holidays in red?</summary>
+
+The calendar requests red, but some apps pick their own colour. In [Google Calendar on a computer](https://support.google.com/calendar/answer/37095?hl=en), find **Kerala · Holidays** under **Other calendars**, click **⋮** and choose red.
+
+</details>
+
+[Print the 2027 planner](https://arsxd.github.io/kerala-holidays/output/pdf/kerala-2027.pdf) · [See 2028 dates](#2028-fixed-dates) · [Original Gazette](#source-and-scope) · [Add another year](#add-another-year)
 
 ## 2028 fixed dates
 
@@ -12,44 +68,29 @@ The Holidays and Complete rolling feeds include eight fixed Gregorian observance
 
 ## 2027 edition
 
-[Download the 28 named holidays](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/holidays.ics) · [Print the A4 planner](output/pdf/kerala-2027.pdf) · [Browse the data](data/2027.csv)
+[Download the 28 holidays](https://arsxd.github.io/kerala-holidays/2027/holidays.ics) · [Print the A4 planner](output/pdf/kerala-2027.pdf) · [Browse the data](data/2027.csv)
 
 For personal planning, choose **Holidays**. It includes the 21 public holidays and all seven occasions that fall on a Sunday or second Saturday, including First Onam and Thiruvonam.
 
 **11–15 September** gives Kerala government offices five consecutive closed days, from First Onam through Sree Narayana Guru Jayanthi.
 
-## Choose a calendar
+## More 2027 calendars
 
 Pick one main calendar to avoid duplicates. Add restricted or New Delhi dates separately if relevant.
 
 | Calendar | Dates | Coverage | Files |
 | --- | ---: | --- | --- |
-| Holidays | 28 | Named holidays and weekend occasions | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/holidays.ics) · [CSV](2027/holidays.csv) |
-| Office closures | 85 | Holidays plus every Sunday and second Saturday, counted once | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/office.ics) · [CSV](2027/office.csv) |
-| Restricted | 3 | Eligibility in each event description | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/restricted.ics) · [CSV](2027/restricted.csv) |
-| New Delhi | 1 | Holi on 23 March for Kerala government offices including PSUs in New Delhi | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/delhi.ics) · [CSV](2027/delhi.csv) |
-| Complete Gazette | 89 | All entries, including conditional and location-specific dates. Use alone. | [ICS](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/complete.ics) · [CSV](2027/complete.csv) |
+| Holidays | 28 | Public holidays and celebrations on weekends | [ICS](https://arsxd.github.io/kerala-holidays/2027/holidays.ics) · [CSV](2027/holidays.csv) |
+| Office closures | 85 | Holidays plus every Sunday and second Saturday, counted once | [ICS](https://arsxd.github.io/kerala-holidays/2027/office.ics) · [CSV](2027/office.csv) |
+| Restricted | 3 | Eligibility in each event description | [ICS](https://arsxd.github.io/kerala-holidays/2027/restricted.ics) · [CSV](2027/restricted.csv) |
+| New Delhi | 1 | Holi on 23 March for Kerala government offices including PSUs in New Delhi | [ICS](https://arsxd.github.io/kerala-holidays/2027/delhi.ics) · [CSV](2027/delhi.csv) |
+| Complete Gazette | 89 | All entries, including conditional and location-specific dates. Use alone. | [ICS](https://arsxd.github.io/kerala-holidays/2027/complete.ics) · [CSV](2027/complete.csv) |
 
 **Moon-dependent dates** are marked tentative in ICS and flagged in event descriptions and on the website. Check later government notices for Id-ul-Fitr (10 March), Id-ul-Ad’ha (17 May) and Muharram (15 June).
 
-## Import or subscribe
+## Calendar file details
 
-For a one-time copy, download an ICS file and import it into a separate calendar so you can hide or replace it easily. [Google Calendar import guide](https://support.google.com/calendar/answer/37118?hl=en).
-
-For a rolling subscription, copy the URL below. The table above contains single-year snapshots.
-
-```text
-https://arsxd.github.io/kerala-holidays/kerala.ics
-```
-
-- [Apple Calendar on Mac](https://support.apple.com/guide/calendar/share-calendars-icl32362/mac) — File → New Calendar Subscription. Paste the URL and choose a refresh interval.
-- [Google Calendar on desktop](https://support.google.com/calendar/answer/37100?hl=en) — Other calendars → + → From URL. Paste the URL and add the calendar.
-
-The ICS files request red for the calendar and its events. Apps can ignore this preference. In [Google Calendar on desktop](https://support.google.com/calendar/answer/37095?hl=en), use the ⋮ menu beside the holiday calendar and choose red or add `#FF0000`. For a file import, choose a separate calendar so you only recolour the holidays.
-
-The original `feeds/holidays.ics` URL carries the same events as `kerala.ics`. Subscribe to only one of them.
-
-Subscriptions can pick up edits published here. There is no automatic monitoring of government orders. Client refresh timing and support for GitHub raw links may vary.
+The [main subscription](https://arsxd.github.io/kerala-holidays/kerala.ics) and `feeds/holidays.ics` carry the same events. Subscribe to only one. Updates are published manually and each app controls when it refreshes.
 
 ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. The GitHub link appears at the end of holiday notes. Routine closures keep it only in the event URL field. The JSON file retains Gazette references and the website shows Malayalam and Saka dates in expanded details. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
 

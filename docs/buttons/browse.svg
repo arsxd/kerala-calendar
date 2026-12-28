@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="158" height="44" viewBox="0 0 158 44">
+  <title>View holidays</title>
+  <rect x=".5" y=".5" width="157" height="43" rx="11" fill="#116148" stroke="#ffffff" stroke-opacity=".35"/>
+  <g fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="14" width="18" height="17" rx="3"/><path d="M13 20h18M18 12v4m8-4v4M18 25h3"/></g>
+  <text x="41" y="27" fill="white" font-family="Arial, sans-serif" font-size="15" font-weight="600">View holidays</text>
+</svg>
