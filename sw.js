@@ -1,12 +1,12 @@
 // Always prefer live schedules. Only use cached public files when offline.
-const cacheName = "kerala-calendar-v1";
+const cacheName = "kerala-calendar-v2";
 const base = new URL(self.registration.scope);
 const local = (path) => new URL(path, base).href;
 const pathForCache = (url) => {
   const path = url.pathname.slice(base.pathname.length);
   if (!path || path === "index.html") return base.href;
   if (
-    /^(assets\/[\w.-]+|\d{4}\/(?:[\w.-]+)?|icon.svg|style.css|manifest.webmanifest|data\/years.json)$/.test(
+    /^(assets\/[\w.-]+|\d{4}\/(?:[\w.-]+)?|icon.svg|manifest.webmanifest|data\/[\w.-]+)$/.test(
       path,
     )
   )
@@ -21,7 +21,7 @@ self.addEventListener("install", (event) =>
       const html = await page.clone().text();
       const assets = Array.from(
         html.matchAll(
-          /(?:href|src)="((?:assets\/|style\.css|icon\.svg)[^"]*)"/g,
+          /(?:href|src)="((?:assets\/|icon\.svg)[^"]*)"/g,
         ),
         (m) => m[1],
       );
@@ -41,6 +41,11 @@ self.addEventListener("install", (event) =>
             ),
             "2027/bank.json",
             "2027/bank.ics",
+            "data/hijri.json",
+            "data/extra-holidays.json",
+            ...["anek-malayalam-malayalam-standard", "anek-malayalam-latin-standard", "noto-serif-malayalam-malayalam-wght", "noto-serif-malayalam-latin-wght"].map(
+              (f) => "assets/" + f + "-normal.woff2",
+            ),
             ...years.flatMap((y) =>
               ["calendar.json", "complete.ics", "holidays.ics"].map(
                 (file) => y + "/" + file,
@@ -55,7 +60,13 @@ self.addEventListener("install", (event) =>
   ),
 );
 self.addEventListener("activate", (event) =>
-  event.waitUntil(self.clients.claim()),
+  event.waitUntil(
+    (async () => {
+      for (const key of await caches.keys())
+        if (key.startsWith("kerala-calendar-") && key !== cacheName) await caches.delete(key);
+      await self.clients.claim();
+    })(),
+  ),
 );
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);

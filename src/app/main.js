@@ -1,0 +1,367 @@
+// Kerala Calendar app: state, views and events.
+import { App } from "@capacitor/app";
+import { Capacitor } from "@capacitor/core";
+import { createCalendar, fromPublished, towns, FIRST, LAST } from "./core.js";
+import "./app.css";
+
+const L = {
+  ml: { mark: "കേരള <span>കലണ്ടർ</span>", month: "മാസം", today: "ഇന്ന്", hol: "അവധികൾ", prev: "മുൻ മാസം", next: "അടുത്ത മാസം",
+    star: "നക്ഷത്രം", tithi: "തിഥി", rise: "ഉദയം", set: "അസ്തമയം", rahu: "രാഹുകാലം", kollam: "കൊല്ലവർഷം",
+    yesterday: "ഇന്നലെ", tomorrow: "നാളെ", backToday: "ഇന്ന്", nextHol: "അടുത്ത അവധി", inDays: (n) => n === 1 ? "നാളെ" : `${n} ദിവസം കൂടി`,
+    legend: "<b>ചുവപ്പ്</b> = സർക്കാർ ഓഫീസുകൾക്ക് അവധി", swipe: "ഇടത്തോട്ട് വലിച്ചാൽ അടുത്ത ദിവസം",
+    listTitle: "2027 പൊതു അവധികൾ", listSub: (n) => `സർക്കാർ ഓഫീസുകൾക്ക് · ${n} ദിവസം`, tipsTitle: "ലീവ് എടുത്താൽ നീണ്ട അവധി",
+    tipsSub: "ഞായറും രണ്ടാം ശനിയും ചേർത്ത്. ഓഫീസിൽ ചോദിച്ച് ഉറപ്പാക്കുക.", days: "ദിവസം", leave: "ലീവ്", noLeave: "ലീവ് വേണ്ട",
+    moon: "* ചന്ദ്രദർശനം അനുസരിച്ച് തീയതി മാറാം.", out: "ഈ തീയതിയുടെ വിവരം ലഭ്യമല്ല", closed: "അവധി",
+    sub: "സബ്സ്ക്രൈബ്", second: "രണ്ടാം കലണ്ടർ", town: "സ്ഥലം", pub: "പൊതു അവധി", bankL: "ബാങ്ക് അവധി", bankT: "2027 ബാങ്ക് അവധികൾ", bankS: "ഞായർ, രണ്ടും നാലും ശനി എന്നിവയ്ക്ക് പുറമേ", listL: "അവധി പട്ടിക", approx: "കേരളത്തിലെ ഖാസിമാർ മാസപ്പിറവി പ്രഖ്യാപിക്കുമ്പോൾ തീയതി ഉറപ്പാകും. അതുവരെ ഒരു ദിവസം മാറാം.", approxShort: "ഏകദേശം",
+    srcQazi: "കേരളത്തിലെ ഖാസിമാർ പ്രഖ്യാപിച്ചത്", srcGovt: "കേരള സർക്കാർ അവധി പട്ടികയുമായി ഒത്തുനോക്കിയത്", srcCalc: "ഏകദേശം · മാസപ്പിറവി കണ്ടാൽ ഉറപ്പാകും",
+    fromMaghrib: (tm, d) => `മഗ്‌രിബ് (${tm}) മുതൽ ${d}`,
+    yama: "യമഗണ്ഡം", gulika: "ഗുളികകാലം", prayer: "നമസ്കാര സമയം",
+    ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
+    subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
+    more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
+    android: "ഫോണിൽ ചേർക്കാൻ ചോദിച്ചില്ലെങ്കിൽ", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
+    once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
+  en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
+    star: "Star", tithi: "Tithi", rise: "Sunrise", set: "Sunset", rahu: "Rahu Kalam", kollam: "Kollam era",
+    yesterday: "Yesterday", tomorrow: "Tomorrow", backToday: "Today", nextHol: "Next holiday", inDays: (n) => n === 1 ? "tomorrow" : `in ${n} days`,
+    legend: "<b>Red</b> = government offices closed", swipe: "Swipe left for the next day",
+    listTitle: "2027 public holidays", listSub: (n) => `Government offices · ${n} days`, tipsTitle: "Long breaks for a little leave",
+    tipsSub: "Counts Sundays and second Saturdays. Check with your office.", days: "days", leave: "Leave", noLeave: "No leave needed",
+    moon: "* Depends on the moon; the date may change.", out: "No data for this date", closed: "Holiday",
+    sub: "Subscribe", second: "Second calendar", town: "Town", pub: "Public", bankL: "Bank", bankT: "2027 bank holidays", bankS: "Besides Sundays and second and fourth Saturdays", listL: "Holiday list", approx: "Dates are confirmed when Kerala's Qazis announce the crescent. Until then they can move by a day.", approxShort: "estimate",
+    srcQazi: "As announced by Kerala Qazis", srcGovt: "Checked against the Kerala holiday list", srcCalc: "Estimate until the moon is sighted",
+    fromMaghrib: (tm, d) => `From Maghrib (${tm}): ${d}`,
+    yama: "Yamagandam", gulika: "Gulika", prayer: "Prayer times",
+    ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
+    subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
+    more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
+    android: "If your phone doesn't ask to add it", copy: "Copy", copied: "Copied",
+    check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
+    once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
+};
+const FEEDS = [
+  { key: "holidays", en: ["Public holidays", "Only the named holidays the government declares."], ml: ["പൊതു അവധികൾ", "സർക്കാർ പ്രഖ്യാപിച്ച പേരുള്ള അവധികൾ മാത്രം."], check: "2027-01-26" },
+  { key: "bank", en: ["Bank holidays", "Days Kerala banks close, including second and fourth Saturdays."], ml: ["ബാങ്ക് അവധി", "കേരളത്തിലെ ബാങ്കുകൾ അടയ്ക്കുന്ന ദിവസങ്ങൾ, രണ്ടും നാലും ശനി ഉൾപ്പെടെ."], check: "2027-01-26" },
+  { key: "restricted", en: ["Restricted holidays", "Only for employees of certain communities."], ml: ["നിയന്ത്രിത അവധി", "ചില സമുദായങ്ങളിലെ ജീവനക്കാർക്ക് മാത്രം."], check: "2027-03-04", name: { en: "Ayya Vaikunda Swami Jayanthi", ml: "അയ്യാ വൈകുണ്ഠ സ്വാമികളുടെ ജന്മദിനം" } },
+];
+const BASE = "https://arsxd.github.io/kerala-calendar/";
+const feedUrl = (k) => BASE + (k === "holidays" ? "kerala.ics" : "feeds/" + k + ".ics");
+const native = Capacitor.isNativePlatform();
+const store = {
+  get(k) { try { return localStorage.getItem("kerala." + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem("kerala." + k, v); } catch { /* private mode */ } },
+};
+const platform = () => {
+  const ua = navigator.userAgent;
+  if (native || /Android/i.test(ua)) return "android";
+  if (/iPhone|iPad|Macintosh/i.test(ua) && "ontouchend" in document) return "ios";
+  return "desktop";
+};
+let P, S, listed;
+const clampMonth = (iso) => { const d = iso < FIRST ? FIRST : iso > LAST ? LAST : iso; return [P.year(d), P.mon(d)]; };
+const $ = (s) => document.querySelector(s);
+const t = () => L[S.lang];
+const W = (i) => (S.lang === "ml" ? P.weekMl : P.weekEn)[i];
+const M = (i) => (S.lang === "ml" ? P.monthMl : P.monthEn)[i];
+
+function render(anim) {
+  document.documentElement.lang = S.lang;
+  document.title = S.lang === "ml" ? "കേരള കലണ്ടർ" : "Kerala Calendar";
+  $("#mark").innerHTML = t().mark;
+  document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
+  $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "plus"]]
+    .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
+  $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub }[S.tab]();
+  if (S.tab === "today") wireLeaf(anim);
+}
+
+function calSwitch() {
+  return `<div class="calsw" role="radiogroup" aria-label="${t().second}">${Object.keys(P.calendars).map((c) => `<button role="radio" data-cal="${c}" aria-checked="${S.cal === c}">${P.calendars[c].short[S.lang]}</button>`).join("")}</div>`;
+}
+
+function month() {
+  const [y, m] = S.ym;
+  const cells = P.weeks(y, m);
+  const days = cells.filter(Boolean);
+  const first = P.alt(days[0], S.cal, S.lang), last = P.alt(days.at(-1), S.cal, S.lang);
+  const kollam = `${first.month === last.month ? first.month : `${first.month} – ${last.month}`} ${last.year}`;
+  const notes = days.filter((d) => P.officeClosed(d) && P.wd(d) !== 0).map((d) =>
+    `<li class="${P.hol(d) ? "" : "reg"}"><time>${String(P.dom(d)).padStart(2, "0")}</time><span>${P.esc(P.closedReason(d, S.lang))}${P.hol(d)?.moon ? " *" : ""}</span></li>`).join("");
+  const grid = cells.map((d) => {
+    if (!d) return `<span class="cell empty"></span>`;
+    const a = P.day(d), off = P.officeClosed(d), h = P.hol(d);
+    const x = P.alt(d, S.cal, S.lang);
+    const ml = x.day === 1 ? `<small class="m1">${x.month}</small>` : `<small>${x.day}</small>`;
+    return `<button class="cell ${off ? "off" : ""} ${h ? "hol" : ""} ${d === P.today ? "today" : ""}" data-day="${d}"
+      aria-label="${P.long(d, S.lang)}, ${x.month} ${x.day}${a ? `, ${P.star(a.star, S.lang)}` : ""}${off ? `, ${P.esc(P.closedReason(d, S.lang))}` : ""}">
+      <b>${P.dom(d)}</b>${ml}${S.cal === "hijri" ? "" : `<i>${a ? P.star(a.star, S.lang) : ""}</i>`}</button>`;
+  }).join("");
+  const canPrev = !(y === 2026 && m === 11), canNext = !(y === 2027 && m === 11);
+  return `<section>
+    <div class="mhead">
+      <button class="nav" data-move="-1" aria-label="${t().prev}" ${canPrev ? "" : "disabled"}>${P.icon("left", 26)}</button>
+      <h2 class="mt">${M(m)} <span class="y">${y}</span></h2>
+      <button class="nav" data-move="1" aria-label="${t().next}" ${canNext ? "" : "disabled"}>${P.icon("right", 26)}</button>
+    </div>
+    <p class="kollam">${kollam}</p>
+    ${calSwitch()}
+    ${S.cal === "hijri" && days.some((d) => { const x = P.alt(d, "hijri", S.lang); return P.shift(d, 1 - x.day) > P.today; }) ? `<p class="approx">${t().approx}</p>` : ""}
+    <div class="wk" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<span>${P.wShort(i, S.lang)}</span>`).join("")}</div>
+    <div class="grid">${grid}</div>
+    <ul class="notes">${notes}</ul>
+    <p class="legend">${t().legend}</p>
+    ${cta()}
+  </section>`;
+}
+
+function leafHTML(iso, cls) {
+  const a = P.day(iso);
+    const off = P.officeClosed(iso), reason = P.closedReason(iso, S.lang);
+  return `<article class="leaf ${cls} ${off ? "off" : ""} ${S.cal === "hijri" ? "hj" : ""}" ${cls === "top" ? 'id="leaf" aria-live="polite"' : 'aria-hidden="true" inert'}>
+    <p class="wd">${W(P.wd(iso))}</p>
+    <p class="big">${P.dom(iso)}</p>
+    <p class="gm">${M(P.mon(iso))} ${P.year(iso)}</p>
+    ${off ? `<p class="stamp">${t().closed} · ${P.esc(reason)}</p>` : ""}
+    ${S.cal === "hijri" ? prayers(iso, a, true) : ""}
+    <hr class="perf" />
+    ${dateBlock(iso, a)}
+    <dl class="facts"><div><dt>${t().rise}</dt><dd>${P.time(a.sunrise, S.lang)}</dd></div><div><dt>${t().set}</dt><dd>${P.time(a.sunset, S.lang)}</dd></div></dl>
+    ${S.cal === "hijri" ? "" : panchang(a) + prayers(iso, a, false)}
+  </article>`;
+}
+
+function dateBlock(iso, a) {
+  const x = P.alt(iso, S.cal, S.lang), c = P.calendars[S.cal];
+  const others = Object.keys(P.calendars).filter((k) => k !== S.cal).map((k) => { const y = P.alt(iso, k, S.lang); return `${P.calendars[k].short[S.lang]} ${y.month} ${y.day}`; }).join(" · ");
+  let extra = "";
+  if (S.cal === "hijri") {
+    const n = P.alt(P.shift(iso, 1), "hijri", S.lang);
+    extra = `<p class="maghrib">${t().fromMaghrib(P.time(a.prayer.Maghrib, S.lang), `${n.month} ${n.day}`)}</p>${badge(x, iso)}`;
+  }
+  return `<p class="mlbig">${x.month} ${x.day}</p><p class="mlyr">${c[S.lang]} ${x.year}</p>${extra}<p class="others">${others}</p>`;
+}
+// Announced months are confirmed; only months that haven't started are estimates.
+function badge(x, iso) {
+  if (x.source === "qazi") return `<span class="src ok">${t().srcQazi}</span>`;
+  if (P.shift(iso, 1 - x.day) <= P.today) return "";
+  return `<span class="src">${x.source === "govt" ? t().srcGovt : t().srcCalc}</span>`;
+}
+function panchang(a) {
+  const k = P.kalams(a), r = (v) => P.range(v, S.lang);
+  return `<dl class="facts"><div><dt>${t().star}</dt><dd>${P.star(a.star, S.lang)}</dd></div><div><dt>${t().tithi}</dt><dd>${P.tithi(a, S.lang)}</dd></div></dl>
+    <dl class="kal"><div class="rahu"><dt>${t().rahu}</dt><dd>${r(k.rahu)}</dd></div><div><dt>${t().yama}</dt><dd>${r(k.yama)}</dd></div><div><dt>${t().gulika}</dt><dd>${r(k.gulika)}</dd></div></dl>`;
+}
+const toMin = (s) => { const [, h, m, ap] = s.match(/(\d+):(\d+)\s*(AM|PM)/); return (+h % 12 + (ap === "PM" ? 12 : 0)) * 60 + +m; };
+function prayers(iso, a, first) {
+  const live = iso === P.today, now = P.nowMinutes();
+  let nx = live ? Object.entries(a.prayer).find(([, v]) => toMin(v) > now)?.[0] : null;
+  // After Isha the next prayer is tomorrow's Fajr.
+  const tmr = live && !nx ? P.day(P.shift(iso, 1)) : null;
+  if (tmr) nx = "Fajr";
+  return `<section class="pray ${first ? "first" : ""}"><h3>${t().prayer}<select class="town" aria-label="${t().town}">${Object.keys(towns).map((n) => `<option value="${n}" ${n === P.townName ? "selected" : ""}>${P.town(S.lang, n)}</option>`).join("")}</select></h3><dl>${Object.entries(a.prayer).map(([k, v]) => {
+    const cls = k === nx ? "nx" : live && !tmr && toMin(v) <= now ? "past" : "";
+    const tm = tmr && k === "Fajr" ? tmr.prayer.Fajr : v;
+    return `<div class="${cls}" ${k === nx ? 'aria-current="true"' : ""}><dt>${S.lang === "ml" ? P.prayerMl[k] : k}</dt><dd>${tm.replace(/ [AP]M/, "")}</dd></div>`; }).join("")}</dl></section>`;
+}
+
+function today() {
+  const nh = P.nextHoliday(S.sel), n = nh && P.daysUntil(S.sel, nh.date);
+  return `<div class="pad-sw">${calSwitch()}</div><section class="pad">
+    <div class="binding" aria-hidden="true"><span></span><span></span></div>
+    <div class="stack">${leafHTML(P.shift(S.sel, 1), "under")}${leafHTML(S.sel, "top")}</div>
+    <p class="hint">${t().swipe}</p>
+    <div class="leafnav">
+      <button data-step="-1" ${P.inRange(P.shift(S.sel, -1)) ? "" : "disabled"}>${P.icon("left")}${t().yesterday}</button>
+      <button class="now" data-goto="${P.today}" ${S.sel === P.today ? "disabled" : ""}>${t().backToday}</button>
+      <button data-step="1" ${P.inRange(P.shift(S.sel, 1)) ? "" : "disabled"}>${t().tomorrow}${P.icon("right")}</button>
+    </div>
+    ${nh ? `<button class="next" data-goto="${nh.date}"><span><small>${t().nextHol}</small><strong>${P.esc(P.holName(nh, S.lang))}</strong></span><em>${P.short(nh.date, S.lang)} · ${t().inDays(n)}</em></button>` : ""}
+  </section>`;
+}
+
+function hol() {
+  const bank = S.list === "bank";
+  const list = bank ? listed.bankList : P.holidays.filter((h) => h.date.startsWith("2027"));
+  let cur = -1, out = "";
+  for (const h of list) {
+    const m = P.mon(h.date);
+    if (m !== cur) { out += `<h2 class="${S.lang === "ml" ? "ml" : ""}">${M(m)}</h2>`; cur = m; }
+    out += `<button class="row ${h.date < P.today ? "past" : ""}" data-goto="${h.date}">
+      <time>${String(P.dom(h.date)).padStart(2, "0")}</time><span class="w">${S.lang === "en" ? P.wShort(P.wd(h.date), "en") : W(P.wd(h.date))}</span>
+      <span class="n">${P.esc(P.holName(h, S.lang))}${h.moon ? " *" : ""}</span></button>`;
+  }
+  const tips = listed.breaks.map((b) => {
+    const leave = b.leave.length ? `${t().leave}: ${b.leave.map((d) => `${W(P.wd(d))} ${P.short(d, S.lang)}`).join(", ")}` : t().noLeave;
+    return `<div class="tip"><b>${P.short(b.from, S.lang)} – ${P.short(b.to, S.lang)}</b><span class="d">${b.days}<small>${t().days}</small></span><span>${leave}</span></div>`;
+  }).join("");
+  return `<section class="list">
+    <h2 class="ht">${bank ? t().bankT : t().listTitle}</h2><p class="sub">${bank ? t().bankS : t().listSub(list.length)}</p>
+    <div class="calsw" role="radiogroup" aria-label="${t().listL}">${[["public", t().pub], ["bank", t().bankL]].map(([k, n]) => `<button role="radio" data-list="${k}" aria-checked="${S.list === k}">${n}</button>`).join("")}</div>
+    ${cta()}
+    ${out}
+    <p class="foot">${t().moon}</p>
+    <div class="tips"><h2 class="${S.lang === "ml" ? "ml" : ""}">${t().tipsTitle}</h2><p>${t().tipsSub}</p>${tips}</div>
+  </section>`;
+}
+
+function cta() {
+  return `<button class="cta" data-tab="sub"><b>${t().ctaT}</b>${P.icon("right", 26)}<span>${t().ctaS}</span></button>`;
+}
+
+function sub() {
+  const f = FEEDS.find((x) => x.key === S.feed), url = feedUrl(f.key), webcal = url.replace("https:", "webcal:");
+  const name = encodeURIComponent("Kerala · " + f.en[0]), enc = encodeURIComponent(webcal);
+  const apps = {
+    google: [S.lang === "ml" ? "Google Calendar" : "Google Calendar", S.lang === "ml" ? "ആൻഡ്രോയിഡ് ഫോണുകൾ, ജിമെയിൽ" : "Android phones, Gmail", "https://calendar.google.com/calendar/r?cid=" + enc],
+    apple: ["Apple Calendar", S.lang === "ml" ? "ഐഫോൺ, ഐപാഡ്, മാക്" : "iPhone, iPad and Mac", webcal],
+    outlook: ["Outlook.com", S.lang === "ml" ? "വ്യക്തിപരമായ അക്കൗണ്ട്" : "Personal account", "https://outlook.live.com/calendar/0/addfromweb?name=" + name + "&url=" + enc],
+    office: ["Microsoft 365", S.lang === "ml" ? "ജോലി / സ്കൂൾ അക്കൗണ്ട്" : "Work or school", "https://outlook.office.com/calendar/0/addfromweb?name=" + name + "&url=" + enc],
+  };
+  const order = S.plat === "ios" ? ["apple", "google", "outlook", "office"] : S.plat === "android" ? ["google", "outlook", "office"] : ["google", "apple", "outlook", "office"];
+  const steps = S.lang === "ml"
+    ? ["താഴെയുള്ള ലിങ്ക് <b>കോപ്പി</b> ചെയ്യുക.", "കമ്പ്യൂട്ടറിൽ <b>calendar.google.com</b> തുറന്ന് Other calendars → <b>From URL</b> എടുക്കുക.", "ലിങ്ക് ഒട്ടിച്ച് <b>Add calendar</b> അമർത്തുക.", "ഫോണിലെ Google Calendar-ൽ ☰ തുറന്ന് <b>Kerala</b> കലണ്ടർ ടിക്ക് ചെയ്യുക."]
+    : ["<b>Copy</b> the link below.", "On a computer, open <b>calendar.google.com</b> → Other calendars → <b>From URL</b>.", "Paste the link and choose <b>Add calendar</b>.", "In Google Calendar on your phone, open ☰ and tick the <b>Kerala</b> calendar."];
+  const checkName = f.name ? f.name[S.lang] : (S.lang === "ml" ? "റിപ്പബ്ലിക് ദിനം" : "Republic Day");
+  return `<section class="subs">
+    <h2 class="ht">${t().subT}</h2><p>${t().subP}</p>
+    ${f.key === "holidays" ? "" : `<p class="adding">${t().adding}: <b>${f[S.lang][0]}</b></p>`}
+    <h2><i>1</i>${t().s2}</h2>
+    <div class="apps">${order.map((k, i) => `<a class="app-link ${i === 0 ? "first" : ""}" href="${P.esc(apps[k][2])}" target="_blank" rel="noopener"><span class="ic"><img src="assets/${k}.svg" alt="" width="34" height="34" /></span><span><b>${apps[k][0]}</b><small>${apps[k][1]}</small></span>${P.icon("right")}</a>`).join("")}</div>
+    ${S.plat !== "ios" ? `<p class="stepsT">${t().android}:</p><ol class="steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}
+    <div class="copy"><code>${url}</code><button data-copy>${P.icon(S.copied ? "check" : "copy", 18)}${S.copied ? t().copied : t().copy}</button></div>
+    <h2><i>2</i>${t().s3}</h2>
+    <p class="check">${t().check(P.long(f.check, S.lang), checkName)}</p>
+    <p class="once">${t().once} <a href="${BASE}2027/${f.key}.ics" download>${t().onceA}</a>. ${t().onceN}</p>
+    <details class="more" ${f.key === "holidays" ? "" : "open"}><summary>${t().more}</summary>
+      <div class="feeds" role="radiogroup" aria-label="${t().more}">${FEEDS.map((x) => `<button class="feed" role="radio" data-feed="${x.key}" aria-checked="${x.key === S.feed}"><b>${x[S.lang][0]}</b><span>${x[S.lang][1]}</span></button>`).join("")}</div>
+    </details>
+  </section>`;
+}
+
+function step(n) {
+  const next = P.shift(S.sel, n);
+  if (!P.inRange(next)) return;
+  const leaf = $("#leaf");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (n > 0 && leaf && !reduce) {
+    leaf.classList.add("tearing");
+    leaf.addEventListener("animationend", () => { S.sel = next; render(); }, { once: true });
+  } else { S.sel = next; render(n < 0 && !reduce ? "drop" : ""); }
+}
+
+function wireLeaf(anim) {
+  const leaf = $("#leaf");
+  if (!leaf) return;
+  if (anim) leaf.classList.add(anim);
+  let x0 = null;
+  leaf.addEventListener("pointerdown", (e) => { x0 = e.clientX; });
+  leaf.addEventListener("pointerup", (e) => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0; x0 = null;
+    if (dx < -50) step(1); else if (dx > 50) step(-1);
+  });
+}
+
+function go(tab) {
+  if (tab !== S.tab) history.pushState({ tab }, "");
+  S.tab = tab;
+}
+
+function onClick(e) {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const d = b.dataset;
+  if (d.lang) { S.lang = d.lang; store.set("lang", S.lang); render(); }
+  else if (d.cal) { S.cal = d.cal; store.set("cal", S.cal); render(); }
+  else if (d.list) { S.list = d.list; render(); }
+  else if (d.feed) { S.feed = d.feed; S.copied = false; render(); scrollTo(0, 0); }
+  else if ("copy" in d) {
+    navigator.clipboard?.writeText(feedUrl(S.feed)).then(() => {
+      S.copied = true; render();
+      setTimeout(() => { S.copied = false; if (S.tab === "sub") render(); }, 2000);
+    });
+  }
+  else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); }
+  else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }
+  else if (d.day || d.goto) {
+    const iso = d.day || d.goto;
+    if (!P.inRange(iso)) return;
+    S.sel = iso; S.ym = clampMonth(iso); go("today"); render("drop"); scrollTo(0, 0);
+  }
+  else if (d.step) step(+d.step);
+}
+
+// Old links: ?date= ?view=today|list|planner ?month= ?type=bank ?subscribe=1
+function fromLink() {
+  const q = new URLSearchParams(location.search);
+  if (q.get("type") === "bank") { S.list = "bank"; S.feed = "bank"; }
+  const view = q.get("view");
+  if (view === "today") S.tab = "today";
+  if (view === "list" || view === "planner" || q.get("type") === "bank") S.tab = "hol";
+  const month = Number(q.get("month"));
+  if (month >= 1 && month <= 12) { S.ym = [2027, month - 1]; S.tab = "month"; }
+  const day = q.get("date");
+  if (/^\d{4}-\d\d-\d\d$/.test(day || "") && P.inRange(day)) { S.sel = day; S.ym = clampMonth(day); S.tab = "today"; }
+  if (q.get("subscribe") === "1") S.tab = "sub";
+  return view;
+}
+
+async function start() {
+  const get = async (url, options) => {
+    const r = await fetch(url, options);
+    if (!r.ok) throw Error(url);
+    return r.json();
+  };
+  // The installed app takes newer dates (such as an announced Hijri month) from the site,
+  // and uses its bundled copy when offline or slow.
+  const read = (url) => (native ? get(BASE + url, { signal: AbortSignal.timeout(2500), cache: "no-cache" }).catch(() => get(url)) : get(url));
+  const [calendar, bank, hijri, extra] = await Promise.all(["2027/calendar.json", "2027/bank.json", "data/hijri.json", "data/extra-holidays.json"].map(read));
+  const data = fromPublished({ calendar, bank, hijri, extra });
+  const town = store.get("town");
+  P = createCalendar({ ...data, town: towns[town] ? town : undefined });
+  listed = { bankList: data.bankList, breaks: P.longBreaks(2027) };
+  S = {
+    tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
+    sel: P.inRange(P.today) ? P.today : FIRST,
+    ym: null, list: "public", feed: "holidays", plat: platform(), copied: false,
+    cal: P.calendars[store.get("cal")] ? store.get("cal") : "malayalam",
+  };
+  S.ym = clampMonth(S.sel);
+  const view = fromLink();
+  history.replaceState({ tab: S.tab }, "");
+  document.addEventListener("click", onClick);
+  document.addEventListener("change", (e) => {
+    if (!e.target.matches(".town")) return;
+    P.setTown(e.target.value); store.set("town", P.townName); render();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (S.tab !== "today" || e.target.closest("input,select")) return;
+    if (e.key === "ArrowRight") step(1);
+    if (e.key === "ArrowLeft") step(-1);
+  });
+  addEventListener("popstate", (e) => { S.tab = e.state?.tab || "month"; render(); });
+  // Android back: previous tab first, then leave the app from the calendar.
+  if (native) App.addListener("backButton", () => (S.tab === "month" ? App.exitApp() : history.back()));
+  render();
+  if (view === "planner") $(".tips")?.scrollIntoView();
+
+  // Keep "today" and the next prayer current.
+  let current = P.today;
+  const tick = () => {
+    if (document.querySelector(".tearing") || document.activeElement?.matches("select")) return;
+    if (current !== P.today) {
+      if (S.sel === current && P.inRange(P.today)) { S.sel = P.today; S.ym = clampMonth(S.sel); }
+      current = P.today;
+      render();
+    } else if (S.tab === "today" && S.sel === current) render();
+  };
+  setInterval(tick, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+}
+
+start().then(
+  () => { if (!native && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {}); },
+  () => { $("#view").innerHTML = '<p class="boot">The calendar could not load. Check your connection and reload.<br><a href="2027/">View the 2027 holiday list</a></p>'; },
+);
+

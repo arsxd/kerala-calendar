@@ -1,20 +1,22 @@
 {
   "dependencies": {
-    "@ui-sdk/core": "^0.1.0-beta.13",
-    "@ui-sdk/react": "^0.1.0-beta.13",
+    "@capacitor/android": "9.2.1",
+    "@capacitor/app": "9.0.3",
+    "@capacitor/core": "9.2.1",
+    "@fontsource-variable/anek-malayalam": "6.0.0",
+    "@fontsource-variable/noto-serif-malayalam": "6.0.0",
     "adhan": "^4.4.6",
     "astronomy-engine": "^2.1.19",
-    "kollavarsham": "^2.5.4",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "kollavarsham": "^2.5.4"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "esbuild": "^0.28.2",
-    "tailwindcss": "^4.3.5"
+    "@capacitor/cli": "9.2.1",
+    "esbuild": "^0.28.2"
   },
   "private": true,
   "scripts": {
-    "build": "esbuild src/site.jsx --bundle --jsx=automatic --minify --legal-comments=linked --outfile=assets/site.js && tailwindcss -i src/theme.css -o assets/ui.css --minify && node src/version-assets.mjs"
+    "build": "esbuild src/app/main.js --bundle --minify --target=es2022 --loader:.woff2=file --asset-names=[name] --legal-comments=linked --outfile=assets/app.js && node src/version-assets.mjs",
+    "test": "node --test src/*.test.mjs src/app/*.test.mjs",
+    "android": "npm run build && node src/android-www.mjs && cap sync android"
   }
 }

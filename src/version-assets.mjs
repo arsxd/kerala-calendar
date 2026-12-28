@@ -1,6 +1,6 @@
 // Keep the deployed HTML tied to the exact CSS and JavaScript from this build.
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const html = readFileSync("index.html", "utf8");
 const versioned = html.replace(
@@ -13,5 +13,5 @@ const versioned = html.replace(
 if (html !== versioned) writeFileSync("index.html", versioned);
 
 // Preserve bundled license notices without generator-specific trailing whitespace.
-const notices = "assets/site.js.LEGAL.txt";
-writeFileSync(notices, readFileSync(notices,"utf8").replace(/[ \t]+$/gm,""));
+const notices = "assets/app.js.LEGAL.txt";
+if (existsSync(notices)) writeFileSync(notices, readFileSync(notices,"utf8").replace(/[ \t]+$/gm,""));

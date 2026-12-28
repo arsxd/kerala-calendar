@@ -174,11 +174,20 @@ The source rows use P for page 2 public holidays, W for page 3 weekend occasions
 
 ## Website development
 
-The site uses [Liquid Glass UI](https://liquidglass.onemorethink.dev/) for its buttons and segmented view selector. The required component sources are vendored in [src/glass](src/glass) under the [MIT license](src/glass/LICENSE). The calendar uses the annual JSON and ICS directly. A data-only update does not require a JavaScript rebuild.
+The app lives in `src/app/`: `core.js` holds the calendar logic and `main.js` the screens. Fonts are Anek Malayalam and Noto Serif Malayalam, bundled from Fontsource. Licenses are in `assets/third-party-notices.txt`.
 
-For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci`, `node src/almanac.test.mjs` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Commit the rebuilt files under `assets/` and the updated `index.html`. The build adds content hashes to script and stylesheet URLs so returning visitors receive matching versions. GitHub Pages serves these files directly.
+```sh
+npm ci
+npm test
+npm run build      # website: assets/app.js and app.css
+npm run android    # copies the app into android/ with Capacitor
+cd android && ./gradlew assembleDebug   # needs JDK 21 and Android SDK 37
+python3 -m http.server
+```
 
-[Panorama of Munnar Tea Gardens](https://commons.wikimedia.org/wiki/File:Panorama_of_Munnar_Tea_Gardens.jpg) by IM3847 was resized, converted to WebP and cropped in the layout. The photograph and its adaptation are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+### When a Hijri month is announced
+
+Edit that month in `data/hijri.json`: set `start`, set `source` to `qazi` and add the report as `ref`. Run `npm test`. The website and the installed Android app pick it up after you publish.
 
 ## Malayalam names
 

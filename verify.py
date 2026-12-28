@@ -139,7 +139,7 @@ for event in Calendar.from_ical(Path("feeds/complete.ics").read_bytes()).walk("V
 site = "https://arsxd.github.io/kerala-calendar/"
 years = json.loads(Path("data/years.json").read_text())
 # Check public links even inside provider URLs and folded iCalendar lines.
-public = [Path(name) for name in ("README.md", "index.html", "apple.html", "assets/site.js", "kerala.ics")]
+public = [Path(name) for name in ("README.md", "index.html", "apple.html", "assets/app.js", "kerala.ics")]
 for folder in ("feeds", *years):
     public.extend(Path(folder).glob("*.*"))
 for path in public:

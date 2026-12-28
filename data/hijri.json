@@ -1,0 +1,20 @@
+[
+  {"start":"2026-10-12","month":5,"year":1448,"source":"calc"},
+  {"start":"2026-11-11","month":6,"year":1448,"source":"calc"},
+  {"start":"2026-12-10","month":7,"year":1448,"source":"qazi","ref":"https://www.sirajlive.com/rajab-crescent-sighted-in-kerala-isra-and-miraj-to-be-observed-on-january-5.html"},
+  {"start":"2027-01-09","month":8,"year":1448,"source":"calc"},
+  {"start":"2027-02-08","month":9,"year":1448,"source":"calc"},
+  {"start":"2027-03-10","month":10,"year":1448,"source":"govt"},
+  {"start":"2027-04-08","month":11,"year":1448,"source":"calc"},
+  {"start":"2027-05-08","month":12,"year":1448,"source":"govt"},
+  {"start":"2027-06-06","month":1,"year":1449,"source":"govt"},
+  {"start":"2027-07-05","month":2,"year":1449,"source":"calc"},
+  {"start":"2027-08-03","month":3,"year":1449,"source":"govt"},
+  {"start":"2027-09-02","month":4,"year":1449,"source":"calc"},
+  {"start":"2027-10-01","month":5,"year":1449,"source":"calc"},
+  {"start":"2027-10-31","month":6,"year":1449,"source":"calc"},
+  {"start":"2027-11-29","month":7,"year":1449,"source":"calc"},
+  {"start":"2027-12-29","month":8,"year":1449,"source":"calc"},
+  {"start":"2028-01-28","month":9,"year":1449,"source":"calc"},
+  {"start":"2028-02-26","month":10,"year":1449,"source":"calc"}
+]
