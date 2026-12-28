@@ -28,9 +28,9 @@ Try the Google Calendar button in your phone’s browser. If the subscription pr
 
 ### Apple Calendar
 
-1. Open [Kerala Holidays](https://arsxd.github.io/kerala-holidays/) on your iPhone, iPad or Mac.
-2. Tap **Add to calendar** → **Apple Calendar**.
-3. Confirm the subscription in Calendar. If asked where to save it, choose **iCloud** to see it on your other Apple devices.
+1. [Copy the subscription link](https://arsxd.github.io/kerala-holidays/apple.html#manual) using **Copy subscription link**.
+2. Open Apple Calendar. On Mac, choose **File → New Calendar Subscription**. On iPhone or iPad, tap **Calendars → Add Calendar → Add Subscription Calendar**.
+3. Paste the link and confirm. Choose **iCloud** if you want the calendar on your other Apple devices.
 
 ### Outlook
 

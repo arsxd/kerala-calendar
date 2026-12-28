@@ -244,9 +244,9 @@ function subscribe() {
     '<input aria-label="Subscription URL" readonly value="' +
     url +
     '"><button id="copy">Copy subscription link</button>' +
-    '<details><summary>Google Calendar</summary>Copy the link. Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar → From URL</a>. Paste the link and select <b>Add calendar</b>. If the setup page doesn’t open, try a computer and choose Other calendars → + → From URL. <p>For red holidays, find the new calendar under Other calendars and select ⋮ → red. You can also add the custom colour <b>#FF0000</b>.</p></details>' +
+    '<details id="google-help"><summary>Google Calendar</summary>Copy the link. Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar → From URL</a>. Paste the link and select <b>Add calendar</b>. If the setup page doesn’t open, try a computer and choose Other calendars → + → From URL. <p>For red holidays, find the new calendar under Other calendars and select ⋮ → red. You can also add the custom colour <b>#FF0000</b>.</p></details>' +
     '<details><summary>Outlook</summary>Copy the link. In <a href="https://outlook.live.com/calendar/">Outlook on the web</a>, choose Add calendar → Subscribe from web. Paste the address, name the calendar and select Import.</details>' +
-    "<details><summary>Apple Calendar manual setup</summary>On iPhone, open Calendars → Add Calendar → Add Subscription Calendar. On Mac, use File → New Calendar Subscription. Paste the link.</details></details>" +
+    '<details id="apple-help"><summary>Apple Calendar</summary>Copy the link above and open the Calendar app. <p>Mac · Choose File → New Calendar Subscription. Paste the link and click Subscribe.</p>iPhone or iPad · Tap Calendars → Add Calendar → Add Subscription Calendar. Paste the link and confirm.</details></details>' +
     '<a class="button" download href="' +
     year +
     "/" +
@@ -254,13 +254,18 @@ function subscribe() {
     '.ics">Download ' +
     year +
     " only (.ics)</a><small>One-time copy. Skip this if you subscribed.</small>";
-  // Keep a recovery path in the original tab if Google redirects or drops the feed.
-  dialog.querySelector('a[href^="https://calendar.google.com/"]').onclick = () => {
-    const manual = dialog.querySelector("details");
+  // Browsers can route webcal back to themselves. Keep the manual path visible.
+  const manual = dialog.querySelector("details");
+  function showSetup(app) {
     manual.open = true;
-    manual.querySelector("details").open = true;
-    manual.querySelector("summary").textContent = "Google didn’t open? Add by URL";
-  };
+    $("google-help").open = app === "google";
+    $("apple-help").open = app === "apple";
+    manual.querySelector("summary").textContent =
+      app === "apple" ? "Apple Calendar didn’t open?" : "Google didn’t open? Add by URL";
+    manual.scrollIntoView({ block: "nearest" });
+  }
+  dialog.querySelector('a[href^="https://calendar.google.com/"]').onclick = () => showSetup("google");
+  dialog.querySelector('a[href^="webcal:"]').onclick = () => showSetup("apple");
   $("copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText(url);
