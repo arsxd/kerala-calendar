@@ -229,3 +229,10 @@ header { padding-top: calc(14px + env(safe-area-inset-top)); }
 .leaf { position: relative; isolation: isolate; }
 .leaf.under { z-index: 0; }
 .leaf.top { z-index: 1; }
+
+/* Ranges that cross morning into afternoon are long: let them drop to a second line */
+.kal div { flex-wrap: wrap; row-gap: 0; }
+.kal dd { white-space: normal; margin-left: auto; text-align: right; }
+.leaf.under { overflow: hidden; }
+@media (max-width: 340px) { .leaf { padding-inline: 14px; } .pray dt { font-size: 11px; letter-spacing: -.02em; } .pray dd { font-size: 15px; } .pray.first dd { font-size: 17px; } .kal div { padding-inline: 8px; } }
+@media (max-width: 340px) { .perf { margin-inline: -14px; } }
