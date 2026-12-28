@@ -1,4 +1,10 @@
-# Kerala holidays · 2027
+# Kerala Holidays
+
+**[Open the website](https://arsxd.github.io/kerala-holidays/)** · [Subscribe to all published years](https://arsxd.github.io/kerala-holidays/feeds/holidays.ics) · [Add another year](#add-another-year)
+
+Use the website to search by name, filter by month, download individual events and plan breaks with or without a day of leave. Choose the calendar type before selecting **Add to calendar**. Month and search filters affect the list only.
+
+## 2027 edition
 
 [Download the 28 named holidays](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/holidays.ics) · [Print the A4 planner](output/pdf/kerala-2027.pdf) · [Browse the data](data/2027.csv)
 
@@ -24,10 +30,10 @@ Pick one main calendar to avoid duplicates. Add restricted or New Delhi dates se
 
 For a one-time copy, download an ICS file and import it into a separate calendar so you can hide or replace it easily. [Google Calendar import guide](https://support.google.com/calendar/answer/37118?hl=en).
 
-For a subscription, copy the ICS link from the table. The personal calendar URL is
+For a rolling subscription, copy the URL below. The table above contains single-year snapshots.
 
 ```text
-https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/holidays.ics
+https://arsxd.github.io/kerala-holidays/feeds/holidays.ics
 ```
 
 - [Apple Calendar on Mac](https://support.apple.com/guide/calendar/share-calendars-icl32362/mac) — File → New Calendar Subscription. Paste the URL and choose a refresh interval.
@@ -58,3 +64,17 @@ uv run --with icalendar==7.3.3 verify.py
 ```
 
 The source rows use P for page 2 public holidays, W for page 3 weekend occasions, R for restricted holidays and D for the New Delhi note. C rows are generated from the weekly closure rules. Preserve row IDs when correcting dates. Update the event revision timestamp and sequence when publishing changes. The PDF is a print of the SVG on portrait A4 with zero margins and browser headers disabled.
+
+## Add another year
+
+1. Wait for the new Gazette. Create `data/2028.csv` using the same column names as `data/2027.csv`. Enter that year's verified dates, weekday abbreviations and unique row IDs. Use `yes` only for dates flagged by the Gazette and leave other moon cells empty. Quote CSV fields containing commas.
+2. Add a "2028" object to `data/years.json`. Set the actual source, link, UTC timestamp in YYYYMMDDTHHMMSSZ format, sequence 0 and verified regular closure rules. Review page numbers, categories, eligibility, weekend rules and wording in build.py if the Gazette format changes.
+3. Run `python3 build.py` and `uv run --with icalendar==7.3.3 verify.py`. Compare all generated dates and counts with the Gazette. Preview with `python3 -m http.server 8000` and check the year selector at http://localhost:8000/.
+4. Commit the data, annual folder and feeds together. Push to main. GitHub Pages serves the new year at the existing subscription URLs. Check the live files after deployment. The print edition is specific to 2027.
+5. For a correction, retain the row ID, increment that year's sequence and update its timestamp. A new build refreshes the whole year's metadata. Subscription clients control refresh timing. People who previously subscribed to the 2027-only file should replace it with the rolling subscription.
+
+## Research and next steps
+
+- [Apple](https://support.apple.com/guide/iphone/iph3d1110d4/ios), [Google](https://support.google.com/calendar/answer/37100?hl=en) and [Microsoft](https://support.microsoft.com/en-gb/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web) document different subscription paths. The website offers app-specific help and a copyable HTTPS URL.
+- [India’s holiday calendar](https://www.india.gov.in/calendar/kerala) distinguishes holiday categories and supports month navigation. This site uses the state Gazette as its own source and keeps restricted eligibility visible.
+- Suggested next additions are a dated corrections log linking each amendment, Malayalam search with reviewed spellings, and a separate bank feed only after checking the applicable [RBI holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx).

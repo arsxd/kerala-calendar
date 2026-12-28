@@ -1,0 +1,431 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  --ink: #143e34;
+  --green: #105747;
+  --paper: #faf7ec;
+  --line: #d9dbcd;
+  --muted: #52655d;
+  --rust: #994521;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font:
+    16px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+header,
+main {
+  max-width: 1240px;
+  width: 92%;
+  margin: auto;
+}
+header,
+.line,
+.actions,
+nav,
+.brand,
+.tools,
+.row,
+.button,
+button {
+  display: flex;
+  align-items: center;
+}
+header,
+.line {
+  justify-content: space-between;
+}
+header {
+  height: 82px;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  font:
+    bold 23px Georgia,
+    serif;
+  gap: 10px;
+  letter-spacing: -0.7px;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+nav a,
+.brand,
+.button {
+  text-decoration: none;
+}
+nav {
+  gap: 34px;
+  font-size: 15px;
+  font-weight: 550;
+}
+nav a:hover,
+.link:hover {
+  text-decoration: underline;
+}
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(38px, 5vw, 75px) 0 40px;
+}
+.art {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 69%;
+  z-index: -1;
+  border-radius: 0 0 22px 0;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font:
+    normal 44px/1.08 Georgia,
+    serif;
+  letter-spacing: -0.04em;
+}
+h1 {
+  font-size: clamp(55px, 6.1vw, 85px);
+  line-height: 0.99;
+}
+p {
+  margin: 19px 0 24px;
+  color: #40564c;
+  max-width: 650px;
+}
+.actions,
+.tools {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+button,
+.button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #b2bdb0;
+  border-radius: 10px;
+  padding: 0 15px;
+  min-height: 48px;
+  min-width: 0;
+  cursor: pointer;
+}
+button,
+.button {
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+  justify-content: center;
+}
+button,
+.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+button:hover,
+.button:hover {
+  background: #173e35;
+  color: white;
+}
+svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+small {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hero small {
+  margin-top: 14px;
+}
+main > section:not(.hero) {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--line);
+}
+#dates {
+  max-width: 1060px;
+  margin: auto;
+}
+.tools {
+  margin: 24px 0 6px;
+}
+select,
+input {
+  background: #fffdf7;
+  flex: 1;
+}
+input {
+  cursor: text;
+  flex: 1.5;
+}
+.line select {
+  flex: none;
+}
+.link,
+.close {
+  background: none;
+  color: var(--green);
+  border: none;
+  padding: 0;
+}
+.link:hover,
+.close:hover {
+  background: none;
+  color: var(--rust);
+}
+.row {
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 17px 5px;
+}
+.row time {
+  width: 62px;
+  text-align: center;
+  flex: none;
+  font:
+    30px/1 Georgia,
+    serif;
+}
+time small {
+  font: 14px/1.6 sans-serif;
+}
+.row strong {
+  display: block;
+  font-weight: 600;
+  font-size: 18px;
+}
+.row div {
+  flex: 1;
+}
+.row a {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  height: 46px;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.row a:hover {
+  background: var(--green);
+  color: white;
+}
+.warn {
+  color: var(--rust);
+  font-weight: 600;
+}
+#breaks {
+  background: #e9eee1;
+  padding: 36px;
+  border-radius: 22px;
+}
+#ideas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+  gap: 15px;
+  margin: 25px 0;
+}
+article {
+  padding: 15px;
+  border-top: 1px solid #becbb8;
+}
+article b {
+  float: right;
+  color: var(--green);
+}
+#source .actions {
+  gap: 24px;
+  font-weight: 600;
+}
+dialog {
+  width: min(94%, 510px);
+  padding: 32px;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 20px;
+}
+dialog::backdrop {
+  background: #092d29a6;
+}
+dialog h2 {
+  font-size: 34px;
+  margin-right: 32px;
+}
+.close {
+  float: right;
+  font-size: 30px;
+  width: 44px;
+  margin: -9px -12px;
+}
+dialog .button,
+dialog button:not(.close),
+dialog input,
+dialog select {
+  width: 100%;
+  margin: 6px 0;
+}
+dialog small {
+  margin: 12px 0;
+}
+details {
+  border-top: 1px solid var(--line);
+  padding: 12px 0;
+}
+summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid #cb651c;
+  outline-offset: 3px;
+}
+@media (max-width: 1000px) {
+  .art {
+    width: 65%;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .hero {
+    padding-bottom: 70px;
+  }
+  .hero .button,
+  .hero button {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .hero button {
+    background: var(--green);
+    color: white;
+  }
+}
+@media (max-width: 800px) {
+  header {
+    height: 65px;
+  }
+  nav a:not([href="#breaks"]) {
+    display: none;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .brand img {
+    width: 30px;
+    height: 30px;
+  }
+  nav {
+    font-size: 14px;
+  }
+  .hero {
+    padding: 32px 0 0;
+  }
+  .hero p {
+    margin: 14px 0 18px;
+  }
+  .art {
+    display: block;
+    position: relative;
+    width: 126%;
+    margin: -2% 0 0 -26%;
+    border-radius: 0 0 16px 16px;
+  }
+  h1 {
+    font-size: clamp(43px, 11vw, 65px);
+  }
+  h1 br {
+    display: none;
+  }
+  h1 span:before {
+    content: " ";
+  }
+  h2 {
+    font-size: 32px;
+  }
+  .tools {
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .tools input {
+    flex-basis: 100%;
+  }
+  .tools select:first-child {
+    flex: 1.4;
+  }
+  select,
+  input {
+    padding: 0 7px;
+  }
+  #breaks select {
+    flex-basis: 100%;
+  }
+  #breaks {
+    padding: 24px 16px;
+  }
+  main > section:not(.hero) {
+    padding: 32px 0;
+  }
+  .hero .actions {
+    gap: 7px;
+  }
+  .hero .actions > * {
+    flex: auto;
+    font-size: 14px;
+    padding: 0 7px;
+    gap: 5px;
+  }
+  .row {
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .row time {
+    width: 45px;
+  }
+  .row strong {
+    font-size: 16px;
+  }
+  .row small {
+    font-size: 13px;
+  }
+  dialog {
+    padding: 23px;
+  }
+  .line select {
+    width: 88px;
+  }
+}
+@media (max-width: 390px) {
+  .hero svg {
+    display: none;
+  }
+  .hero p {
+    font-size: 14px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+  .brand {
+    font-size: 18px;
+  }
+}

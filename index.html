@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kerala Holidays · Calendar &amp; leave planner</title>
+    <meta
+      name="description"
+      content="Download Kerala government holidays for 2027 or subscribe to all published years. Explore Onam, restricted holidays, office closures and long weekends."
+    />
+    <meta name="theme-color" content="#faf7ec" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" href="icon.svg" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./"
+        ><img src="icon.svg" width="36" height="36" alt="" />Kerala Holidays</a
+      >
+      <nav>
+        <a href="#dates">Holidays</a><a href="#breaks">Leave planner</a
+        ><a href="#source">Source</a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>Kerala holidays<br /><span id="edition">2027</span></h1>
+          <p>
+            Plan around Kerala government holidays.<br />Keep future years in
+            sync or save just this year.
+          </p>
+          <div class="actions">
+            <button id="subscribe">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16m-8 3v6m-3-3h6"
+                /></svg
+              >Add to calendar
+            </button>
+            <a class="button" id="download" href="2027/holidays.ics" download
+              ><svg viewBox="0 0 24 24">
+                <path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5" /></svg
+              ><span>Download 2027</span></a
+            >
+          </div>
+          <small id="scope">28 named holidays · All-day events</small>
+        </div>
+        <img src="backwaters.svg" alt="" class="art" />
+      </section>
+      <section id="dates">
+        <div class="line">
+          <h2>Holiday calendar</h2>
+          <select id="year" aria-label="Year">
+            <option>2027</option>
+          </select>
+        </div>
+        <div class="tools">
+          <select id="type" aria-label="Calendar type">
+            <option value="holidays">Named holidays</option>
+            <option value="office">Office closures</option>
+            <option value="restricted">Restricted holidays</option>
+            <option value="delhi">New Delhi only</option>
+            <option value="complete">Complete Gazette</option>
+          </select>
+          <select id="month" aria-label="Month">
+            <option value="">All months</option>
+          </select>
+          <input
+            id="search"
+            type="search"
+            placeholder="Search holidays"
+            aria-label="Search holidays"
+          />
+        </div>
+        <div class="line">
+          <small id="count" role="status">Loading holidays…</small
+          ><button class="link" id="addSet">Add this calendar +</button>
+        </div>
+        <div id="list"></div>
+      </section>
+      <section id="breaks">
+        <h2>Leave planner</h2>
+        <p>
+          Find breaks of three days or more. Choose your days off and see where
+          one day of leave extends a break.
+        </p>
+        <div class="tools">
+          <select id="weekend" aria-label="Weekly days off">
+            <option>Saturdays and Sundays</option>
+            <option>Sundays and second Saturdays</option>
+            <option>Sundays only</option></select
+          ><select id="budget" aria-label="Leave allowance">
+            <option>Up to one leave day</option>
+            <option>No leave</option>
+          </select>
+        </div>
+        <div id="ideas"></div>
+        <small
+          >Based on the 28 named dates for 2027 and your selected weekend. Check
+          your employer’s schedule before booking.</small
+        >
+      </section>
+      <section id="source">
+        <h2>Source &amp; downloads</h2>
+        <p id="citation"></p>
+        <p>
+          Independent calendar for Kerala government offices. Banks, schools and
+          private employers may follow different schedules. Moon-dependent dates
+          can change.
+        </p>
+        <div class="actions">
+          <a id="gazette">Gazette portal ↗</a
+          ><a id="pdf" href="output/pdf/kerala-2027.pdf">Print planner</a
+          ><a id="csv" download>CSV</a><a id="json" download>JSON</a
+          ><a href="https://github.com/arsxd/kerala-holidays">GitHub ↗</a>
+        </div>
+      </section>
+    </main>
+    <dialog aria-labelledby="heading">
+      <form method="dialog">
+        <button class="close" aria-label="Close">×</button>
+      </form>
+      <h2 id="heading"></h2>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>

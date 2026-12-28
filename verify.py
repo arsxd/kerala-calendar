@@ -44,3 +44,17 @@ assert feeds["office"] == regular | feeds["holidays"]
 assert feeds["complete"] == feeds["office"] | feeds["restricted"] | feeds["delhi"]
 assert feeds["delhi"] == {date(2027, 3, 23)}
 assert feeds["restricted"] == {date(2027, m, d) for m, d in [(3,4), (8,17), (9,17)]}
+
+# Each rolling calendar must contain exactly the union of its annual editions.
+years = json.loads(Path("data/years.json").read_text(encoding="utf8"))
+for key in feeds:
+    def components(path):
+        parsed = Calendar.from_ical(path.read_bytes())
+        return [e.to_ical() for e in parsed.walk("VEVENT")]
+
+    annual = [event for y in sorted(years) for event in components(Path(y, key+".ics"))]
+    rolling = components(Path("feeds", key+".ics"))
+    assert annual == rolling
+    ids = [line for event in rolling for line in event.splitlines() if line.startswith(b"UID:")]
+    assert len(ids) == len(set(ids)) == len(rolling)
+print("Rolling feeds match all published years")
