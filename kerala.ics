@@ -1,0 +1,552 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//arsxd//Kerala Holidays//EN
+CALSCALE:GREGORIAN
+COLOR:red
+X-APPLE-CALENDAR-COLOR:#FF0000
+NAME:Kerala · Holidays
+X-WR-CALNAME:Kerala · Holidays
+X-WR-CALDESC:Kerala government holidays · All published years · 2028 fixe
+ d dates only
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:2027-P01@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+COLOR:red
+SUMMARY:Mannam Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമന്നത്ത
+ ് പത്മനാഭന്റെ ജന്മദിനം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P02@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+COLOR:red
+SUMMARY:Republic Day
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nറിപ്പബ്
+ ലിക് ദിനം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P03@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+COLOR:red
+SUMMARY:Maha Sivarathri
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമഹാശിവര
+ ാത്രി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P04@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270310
+DTEND;VALUE=DATE:20270311
+COLOR:red
+SUMMARY:Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഈദ്-ഉൽ-ഫ
+ ിത്തർ (റംസാൻ)\nRamzan\nDate may change with moon sight
+ ing.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P05@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270326
+COLOR:red
+SUMMARY:Maundy Thursday (പെസഹാ വ്യാഴാഴ്ച)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nപെസഹാ വ
+ ്യാഴാഴ്ച
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P06@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+COLOR:red
+SUMMARY:Good Friday (ദുഃഖവെള്ളി)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nദുഃഖ വെ
+ ള്ളിയാഴ്ച
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W01@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+COLOR:red
+SUMMARY:Easter
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഈസ്റ്റർ
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P07@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+COLOR:red
+SUMMARY:Dr. B.R. Ambedkar Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഡോ. ബി. ആ
+ ർ. അംബേദ്കർ ജയന്തി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P08@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270415
+DTEND;VALUE=DATE:20270416
+COLOR:red
+SUMMARY:Vishu
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nവിഷു
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P09@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+COLOR:red
+SUMMARY:May Day
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമേയ് ദി
+ നം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P10@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+COLOR:red
+SUMMARY:Bakrid (വലിയ പെരുന്നാൾ)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nEid-ul-Adha · ഈദ
+ ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nDate may change with moon
+  sighting.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P11@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270615
+DTEND;VALUE=DATE:20270616
+COLOR:red
+SUMMARY:Muharram
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമുഹറം\nDate
+  may change with moon sighting.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:TENTATIVE
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P12@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+COLOR:red
+SUMMARY:Karkadaka Vavu
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nകർക്കടക
+ വാവ്
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W02@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270814
+DTEND;VALUE=DATE:20270815
+COLOR:red
+SUMMARY:Milad-i-Sherif (നബിദിനം)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമിലാദി-
+ ഷെരീഫ് (നബിദിനം)\nBirthday of Prophet Muhammed
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W03@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270815
+DTEND;VALUE=DATE:20270816
+COLOR:red
+SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nസ്വാതന്
+ ത്ര്യദിനം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P13@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+COLOR:red
+SUMMARY:Sreekrishna Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nശ്രീകൃഷ
+ ്ണജയന്തി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P14@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270828
+DTEND;VALUE=DATE:20270829
+COLOR:red
+SUMMARY:Ayyan Kali Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഅയ്യൻ ക
+ ാളി ജന്മദിനം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W04@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+COLOR:red
+SUMMARY:First Onam
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഒന്നാം 
+ ഓണം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W05@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270912
+DTEND;VALUE=DATE:20270913
+COLOR:red
+SUMMARY:Thiruvonam
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nതിരുവോണ
+ ം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P15@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+COLOR:red
+SUMMARY:Third Onam
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമൂന്നാം
+  ഓണം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P16@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+COLOR:red
+SUMMARY:Fourth Onam
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nനാലാം ഓ
+ ണം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P17@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+COLOR:red
+SUMMARY:Sree Narayana Guru Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nശ്രീനാര
+ ായണഗുരു ജയന്തി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P18@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270923
+COLOR:red
+SUMMARY:Sree Narayana Guru Samadhi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nശ്രീനാര
+ ായണഗുരു സമാധി ദിനം
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P19@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20271002
+DTEND;VALUE=DATE:20271003
+COLOR:red
+SUMMARY:Gandhi Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഗാന്ധി 
+ ജയന്തി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W06@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+COLOR:red
+SUMMARY:Mahanavami
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമഹാനവമി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-W07@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+COLOR:red
+SUMMARY:Vijayadasami
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nവിജയദശമ
+ ി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Weekend occasion
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P20@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+COLOR:red
+SUMMARY:Deepavali
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nദീപാവലി
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-P21@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+COLOR:red
+SUMMARY:Christmas
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nക്രിസ്ത
+ ുമസ്
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0102@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20280102
+DTEND;VALUE=DATE:20280103
+COLOR:red
+SUMMARY:Mannam Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമന്നത്ത
+ ് പത്മനാഭന്റെ ജന്മദിനം\nOffice clo
+ sure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0126@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+COLOR:red
+SUMMARY:Republic Day
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nറിപ്പബ്
+ ലിക് ദിനം\nOffice closure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0414@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+COLOR:red
+SUMMARY:Dr. B.R. Ambedkar Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഡോ. ബി. ആ
+ ർ. അംബേദ്കർ ജയന്തി\nOffice closure not yet v
+ erified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0501@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+COLOR:red
+SUMMARY:May Day
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമേയ് ദി
+ നം\nOffice closure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0815@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20280815
+DTEND;VALUE=DATE:20280816
+COLOR:red
+SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nസ്വാതന്
+ ത്ര്യദിനം\nOffice closure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0828@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20280828
+DTEND;VALUE=DATE:20280829
+COLOR:red
+SUMMARY:Ayyan Kali Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഅയ്യൻ ക
+ ാളി ജന്മദിനം\nOffice closure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F1002@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+COLOR:red
+SUMMARY:Gandhi Jayanthi
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഗാന്ധി 
+ ജയന്തി\nOffice closure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F1225@arsxd.github.io
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+COLOR:red
+SUMMARY:Christmas
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nക്രിസ്ത
+ ുമസ്\nOffice closure not yet verified.
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

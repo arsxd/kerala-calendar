@@ -10,17 +10,15 @@ X-WR-CALDESC:Kerala government holidays · All published years
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-D01@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 COLOR:red
 SUMMARY:Holi · New Delhi only
-DESCRIPTION:ഹോളി\nNew Delhi only · All Kerala State Government off
- ices including public sector undertakings functioning in New Delhi only.\n
- Tuesday\, 23 March 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 Octo
- ber 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 3\n\nShare thi
- s calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഹോളി\nAll Ker
+ ala State Government offices including public sector undertakings function
+ ing in New Delhi only.
 LOCATION:New Delhi\, India
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,New Delhi only

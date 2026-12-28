@@ -1,6 +1,6 @@
 # Kerala Holidays
 
-**[Open the website](https://arsxd.github.io/kerala-holidays/)** · [Subscribe to all published years](https://arsxd.github.io/kerala-holidays/feeds/holidays.ics) · [2027 Gazette PDF](https://kppha.in/uploads/downloads/Govt%20of%20Keralam%20-%20Public%20Holidays%20-2027.pdf) · [Add another year](#add-another-year)
+**[Open the website](https://arsxd.github.io/kerala-holidays/)** · [Subscribe to all published years](https://arsxd.github.io/kerala-holidays/kerala.ics) · [2027 Gazette PDF](https://kppha.in/uploads/downloads/Govt%20of%20Keralam%20-%20Public%20Holidays%20-2027.pdf) · [Add another year](#add-another-year)
 
 Use the website to search by name, filter by month, download individual events and plan breaks with or without a day of leave. Choose the calendar type before selecting **Add to calendar**. Month and search filters affect the list only.
 
@@ -39,7 +39,7 @@ For a one-time copy, download an ICS file and import it into a separate calendar
 For a rolling subscription, copy the URL below. The table above contains single-year snapshots.
 
 ```text
-https://arsxd.github.io/kerala-holidays/feeds/holidays.ics
+https://arsxd.github.io/kerala-holidays/kerala.ics
 ```
 
 - [Apple Calendar on Mac](https://support.apple.com/guide/calendar/share-calendars-icl32362/mac) — File → New Calendar Subscription. Paste the URL and choose a refresh interval.
@@ -47,9 +47,11 @@ https://arsxd.github.io/kerala-holidays/feeds/holidays.ics
 
 The ICS files request red for the calendar and its events. Apps can ignore this preference. In [Google Calendar on desktop](https://support.google.com/calendar/answer/37095?hl=en), use the ⋮ menu beside the holiday calendar and choose red or add `#FF0000`. For a file import, choose a separate calendar so you only recolour the holidays.
 
+The original `feeds/holidays.ics` URL carries the same events as `kerala.ics`. Subscribe to only one of them.
+
 Subscriptions can pick up edits published here. There is no automatic monitoring of government orders. Client refresh timing and support for GitHub raw links may vary.
 
-ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. Each description cites the Gazette page and includes Malayalam and Saka dates where supplied. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
+ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. Event notes start with the GitHub link. The JSON file retains Gazette references and the website shows Malayalam and Saka dates in expanded details. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
 
 ![Year planner with monthly lists of Kerala holidays](2027/planner.svg)
 

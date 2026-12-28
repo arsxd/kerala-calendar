@@ -44,8 +44,7 @@ def fixed_records(year):
             continue
         day = date.fromisoformat(f"{year}-{FIXED[name]}")
         assert original["date"][5:] == FIXED[name]
-        notes = [original["malayalam_name"], f"{day:%A, %d %B %Y}",
-                 YEARS[str(year)]["source"], f"\nShare this calendar\n{REPOSITORY}"]
+        notes = [REPOSITORY, original["malayalam_name"], "Office closure not yet verified."]
         yield dict(original, id=f"F{day:%m%d}", date=str(day), weekday=day.strftime("%A"),
                    category="Fixed-date observance", regular_closure=None,
                    malayalam=None, saka=None, reference=None, description="\n".join(notes))
@@ -92,29 +91,18 @@ def records(year=2027):
             title += " · " + ("Restricted" if kind == "R" else "New Delhi only")
         if kind == "C":
             title += " · Kerala offices closed"
-        notes = [ml] if ml else []
-        if short:
-            notes.append(f"{alias} · {r['name']}" if alias else r["name"])
-            if translation and translation["title_suffix"] not in ml:
-                notes.append(translation["title_suffix"])
+        notes = [REPOSITORY]
+        if ml:
+            notes.append(f"{alias} · {ml}" if alias else ml)
+        if short and not alias and " (" in r["name"]:
+            notes.append(r["name"].split(" (", 1)[1].rstrip(")"))
         if r.get("moon"):
-            notes.append("Date subject to change depending on the appearance of the Moon.")
+            notes.append("Date may change with moon sighting.")
         if kind in "RD":
-            notes.append(KINDS[kind] + " · " + r["eligibility"])
-        elif closure:
-            notes.append(f"Kerala government offices closed · {closure}.")
-            if kind == "W":
-                notes.append("Already a closed day under the regular schedule.")
-        else:
-            notes.append("Public holiday for Kerala government offices.")
-        notes.append(f"{day:%A, %d %B %Y}")
-        if r.get("malayalam"):
-            notes.append(f"Malayalam {r['malayalam']}  ·  Saka {r['saka']}\n(day–month–year)")
+            notes.append(r["eligibility"])
         ref = "p. 2" if kind in "PC" else "p. 3"
         if kind in "PWR":
             ref += f", {KINDS[kind].lower()} #{int(r['id'][1:])}"
-        notes.append(f"\n{meta['source']} · {ref}")
-        notes.append(f"\nShare this calendar or view the Gazette\n{REPOSITORY}")
         yield dict(id=r["id"], date=str(day), weekday=day.strftime("%A"), name=r["name"],
                    **({"short_name": short, "local_name": translation["title_suffix"]} if short else {}),
                    **({"alias": alias} if alias else {}),
@@ -160,7 +148,7 @@ def export(key, label, events, year=None):
         for r in events:
             d = date.fromisoformat(r["date"])
             meta = YEARS[str(d.year)]
-            location = "New Delhi, India" if r["id"][0] == "D" else "Kerala, India"
+            location = "New Delhi, India" if r["id"][0] == "D" else ""
             writer.writerow([r["title"], d.strftime("%m/%d/%Y"), d.strftime("%m/%d/%Y"),
                              "True", r["description"], location])
             uid = r["id"]
@@ -171,7 +159,8 @@ def export(key, label, events, year=None):
                           f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                           f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
                           "COLOR:red", "SUMMARY:" + escape(r["title"]), "DESCRIPTION:" + escape(r["description"]),
-                          "LOCATION:" + escape(location), "URL:" + REPOSITORY,
+                          *(["LOCATION:" + escape(location)] if location else []),
+                          "URL:" + REPOSITORY,
                           "CATEGORIES:Kerala," + r["category"], "TRANSP:TRANSPARENT",
                           "STATUS:" + ("TENTATIVE" if r["moon_dependent"] else "CONFIRMED"),
                           "END:VEVENT"])
@@ -200,3 +189,5 @@ if __name__ == "__main__":
         (Path(year) / "calendar.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
         all_rows.extend(rows)
     publish(all_rows)
+    # Keep the original feed current for existing subscriptions.
+    Path("kerala.ics").write_bytes(Path("feeds/holidays.ics").read_bytes())

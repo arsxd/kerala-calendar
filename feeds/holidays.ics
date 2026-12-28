@@ -11,20 +11,14 @@ X-WR-CALDESC:Kerala government holidays · All published years · 2028 fixe
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-P01@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 COLOR:red
 SUMMARY:Mannam Jayanthi
-DESCRIPTION:മന്നത്ത് പത്മനാഭന്റെ ജ
- ന്മദിനം\nPublic holiday for Kerala government offices.\nSatu
- rday\, 02 January 2027\nMalayalam 18-5-1202  ·  Saka 12-10-1948\n(day–m
- onth–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 ·
-  G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #1\n\n
- Share this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-h
- olidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമന്നത്ത
+ ് പത്മനാഭന്റെ ജന്മദിനം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -32,19 +26,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P02@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 COLOR:red
 SUMMARY:Republic Day
-DESCRIPTION:റിപ്പബ്ലിക് ദിനം\nPublic holiday 
- for Kerala government offices.\nTuesday\, 26 January 2027\nMalayalam 12-6-
- 1202  ·  Saka 6-11-1948\n(day–month–year)\n\nKerala Gazette Extraordi
- nary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 20
- 26 · p. 2\, public holiday #2\n\nShare this calendar or view the Gazette\
- nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nറിപ്പബ്
+ ലിക് ദിനം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -52,19 +41,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P03@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 COLOR:red
 SUMMARY:Maha Sivarathri
-DESCRIPTION:മഹാശിവരാത്രി\nPublic holiday for Kerala
-  government offices.\nSaturday\, 06 March 2027\nMalayalam 22-7-1202  ·  S
- aka 15-12-1948\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2
- 800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
- \, public holiday #3\n\nShare this calendar or view the Gazette\nhttps://g
- ithub.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമഹാശിവര
+ ാത്രി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -72,21 +56,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P04@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 COLOR:red
 SUMMARY:Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)
-DESCRIPTION:ഈദ്-ഉൽ-ഫിത്തർ (റംസാൻ)\nId-ul-Fi
- tr (Ramzan)\nചെറിയ പെരുന്നാൾ\nDate subject to 
- change depending on the appearance of the Moon.\nPublic holiday for Kerala
-  government offices.\nWednesday\, 10 March 2027\nMalayalam 26-7-1202  ·  
- Saka 19-12-1948\n(day–month–year)\n\nKerala Gazette Extraordinary No. 
- 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 
- 2\, public holiday #4\n\nShare this calendar or view the Gazette\nhttps://
- github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഈദ്-ഉൽ-ഫ
+ ിത്തർ (റംസാൻ)\nRamzan\nDate may change with moon sight
+ ing.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -94,19 +72,14 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P05@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 COLOR:red
 SUMMARY:Maundy Thursday (പെസഹാ വ്യാഴാഴ്ച)
-DESCRIPTION:പെസഹാ വ്യാഴാഴ്ച\nPublic holiday for
-  Kerala government offices.\nThursday\, 25 March 2027\nMalayalam 11-8-1202
-   ·  Saka 4-1-1949\n(day–month–year)\n\nKerala Gazette Extraordinary 
- No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 ·
-  p. 2\, public holiday #5\n\nShare this calendar or view the Gazette\nhttp
- s://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nപെസഹാ വ
+ ്യാഴാഴ്ച
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -114,19 +87,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P06@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 COLOR:red
 SUMMARY:Good Friday (ദുഃഖവെള്ളി)
-DESCRIPTION:ദുഃഖ വെള്ളിയാഴ്ച\nPublic holiday 
- for Kerala government offices.\nFriday\, 26 March 2027\nMalayalam 12-8-120
- 2  ·  Saka 5-1-1949\n(day–month–year)\n\nKerala Gazette Extraordinary
-  No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 
- · p. 2\, public holiday #6\n\nShare this calendar or view the Gazette\nht
- tps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nദുഃഖ വെ
+ ള്ളിയാഴ്ച
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -134,19 +102,13 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W01@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 COLOR:red
 SUMMARY:Easter
-DESCRIPTION:ഈസ്റ്റർ\nKerala government offices closed · Sund
- ay.\nAlready a closed day under the regular schedule.\nSunday\, 28 March 2
- 027\nMalayalam 14-8-1202  ·  Saka 7-1-1949\n(day–month–year)\n\nKeral
- a Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026
- /GAD\, 1 October 2026 · p. 3\, weekend occasion #1\n\nShare this calendar
-  or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഈസ്റ്റർ
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -154,19 +116,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P07@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 COLOR:red
 SUMMARY:Dr. B.R. Ambedkar Jayanthi
-DESCRIPTION:ഡോ. ബി. ആർ. അംബേദ്കർ ജയന്
- തി\nPublic holiday for Kerala government offices.\nWednesday\, 14 Apri
- l 2027\nMalayalam 31-8-1202  ·  Saka 24-1-1949\n(day–month–year)\n\nK
- erala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/
- 2026/GAD\, 1 October 2026 · p. 2\, public holiday #7\n\nShare this calend
- ar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഡോ. ബി. ആ
+ ർ. അംബേദ്കർ ജയന്തി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -174,19 +131,13 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P08@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 COLOR:red
 SUMMARY:Vishu
-DESCRIPTION:വിഷു\nPublic holiday for Kerala government offices.\nTh
- ursday\, 15 April 2027\nMalayalam 1-9-1202  ·  Saka 25-1-1949\n(day–mon
- th–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G
- .O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #8\n\nSh
- are this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-hol
- idays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nവിഷു
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -194,19 +145,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P09@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 COLOR:red
 SUMMARY:May Day
-DESCRIPTION:മേയ് ദിനം\nPublic holiday for Kerala government
-  offices.\nSaturday\, 01 May 2027\nMalayalam 17-9-1202  ·  Saka 11-2-1949
- \n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 Octob
- er 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holi
- day #9\n\nShare this calendar or view the Gazette\nhttps://github.com/arsx
- d/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമേയ് ദി
+ നം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -214,21 +160,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P10@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
 COLOR:red
 SUMMARY:Bakrid (വലിയ പെരുന്നാൾ)
-DESCRIPTION:ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nEid-ul-A
- dha · Id-ul-Ad’ha (Bakrid)\nവലിയ പെരുന്നാൾ\nD
- ate subject to change depending on the appearance of the Moon.\nPublic hol
- iday for Kerala government offices.\nMonday\, 17 May 2027\nMalayalam 3-10-
- 1202  ·  Saka 27-2-1949\n(day–month–year)\n\nKerala Gazette Extraordi
- nary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 20
- 26 · p. 2\, public holiday #10\n\nShare this calendar or view the Gazette
- \nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nEid-ul-Adha · ഈദ
+ ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nDate may change with moon
+  sighting.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -236,19 +176,14 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P11@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 COLOR:red
 SUMMARY:Muharram
-DESCRIPTION:മുഹറം\nDate subject to change depending on the appear
- ance of the Moon.\nPublic holiday for Kerala government offices.\nTuesday\
- , 15 June 2027\nMalayalam 32-10-1202  ·  Saka 25-3-1949\n(day–month–y
- ear)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #11\n\nShare t
- his calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമുഹറം\nDate
+  may change with moon sighting.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -256,19 +191,14 @@ STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P12@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 COLOR:red
 SUMMARY:Karkadaka Vavu
-DESCRIPTION:കർക്കടകവാവ്\nPublic holiday for Kerala go
- vernment offices.\nMonday\, 02 August 2027\nMalayalam 17-12-1202  ·  Saka
-  11-5-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800\
- , 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, p
- ublic holiday #12\n\nShare this calendar or view the Gazette\nhttps://gith
- ub.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nകർക്കടക
+ വാവ്
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -276,21 +206,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W02@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
 COLOR:red
 SUMMARY:Milad-i-Sherif (നബിദിനം)
-DESCRIPTION:മിലാദി-ഷെരീഫ് (നബിദിനം)\n
- Milad-i-Sherif (Birthday of Prophet Muhammed)\nKerala government offices c
- losed · Second Saturday.\nAlready a closed day under the regular schedule
- .\nSaturday\, 14 August 2027\nMalayalam 29-12-1202  ·  Saka 23-5-1949\n(d
- ay–month–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2
- 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 3\, weekend occasio
- n #2\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/
- kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമിലാദി-
+ ഷെരീഫ് (നബിദിനം)\nBirthday of Prophet Muhammed
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -298,20 +221,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W03@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 COLOR:red
 SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
-DESCRIPTION:സ്വാതന്ത്ര്യദിനം\nKerala govern
- ment offices closed · Sunday.\nAlready a closed day under the regular sch
- edule.\nSunday\, 15 August 2027\nMalayalam 30-12-1202  ·  Saka 24-5-1949\
- n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 Octobe
- r 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 3\, weekend occa
- sion #3\n\nShare this calendar or view the Gazette\nhttps://github.com/ars
- xd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nസ്വാതന്
+ ത്ര്യദിനം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -319,19 +236,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P13@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270825
 COLOR:red
 SUMMARY:Sreekrishna Jayanthi
-DESCRIPTION:ശ്രീകൃഷ്ണജയന്തി\nPublic holiday f
- or Kerala government offices.\nTuesday\, 24 August 2027\nMalayalam 7-1-120
- 3  ·  Saka 2-6-1949\n(day–month–year)\n\nKerala Gazette Extraordinary
-  No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 
- · p. 2\, public holiday #13\n\nShare this calendar or view the Gazette\nh
- ttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nശ്രീകൃഷ
+ ്ണജയന്തി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -339,19 +251,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P14@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 COLOR:red
 SUMMARY:Ayyan Kali Jayanthi
-DESCRIPTION:അയ്യൻ കാളി ജന്മദിനം\nPublic h
- oliday for Kerala government offices.\nSaturday\, 28 August 2027\nMalayala
- m 11-1-1203  ·  Saka 6-6-1949\n(day–month–year)\n\nKerala Gazette Ext
- raordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 Octo
- ber 2026 · p. 2\, public holiday #14\n\nShare this calendar or view the G
- azette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഅയ്യൻ ക
+ ാളി ജന്മദിനം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -359,20 +266,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W04@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
 COLOR:red
 SUMMARY:First Onam
-DESCRIPTION:ഒന്നാം ഓണം\nKerala government offices closed 
- · Second Saturday.\nAlready a closed day under the regular schedule.\nSat
- urday\, 11 September 2027\nMalayalam 25-1-1203  ·  Saka 20-6-1949\n(day
- –month–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 202
- 6 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 3\, weekend occasion 
- #4\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/ke
- rala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഒന്നാം 
+ ഓണം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -380,19 +281,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W05@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 COLOR:red
 SUMMARY:Thiruvonam
-DESCRIPTION:തിരുവോണം\nKerala government offices closed · S
- unday.\nAlready a closed day under the regular schedule.\nSunday\, 12 Sept
- ember 2027\nMalayalam 26-1-1203  ·  Saka 21-6-1949\n(day–month–year)\
- n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No.
-  22/2026/GAD\, 1 October 2026 · p. 3\, weekend occasion #5\n\nShare this 
- calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nതിരുവോണ
+ ം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -400,19 +296,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P15@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
 COLOR:red
 SUMMARY:Third Onam
-DESCRIPTION:മൂന്നാം ഓണം\nPublic holiday for Kerala gove
- rnment offices.\nMonday\, 13 September 2027\nMalayalam 27-1-1203  ·  Saka
-  22-6-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800\
- , 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, p
- ublic holiday #15\n\nShare this calendar or view the Gazette\nhttps://gith
- ub.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമൂന്നാം
+  ഓണം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -420,19 +311,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P16@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
 COLOR:red
 SUMMARY:Fourth Onam
-DESCRIPTION:നാലാം ഓണം\nPublic holiday for Kerala government
-  offices.\nTuesday\, 14 September 2027\nMalayalam 28-1-1203  ·  Saka 23-6
- -1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 
- October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, public
-  holiday #16\n\nShare this calendar or view the Gazette\nhttps://github.co
- m/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nനാലാം ഓ
+ ണം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -440,19 +326,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P17@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 COLOR:red
 SUMMARY:Sree Narayana Guru Jayanthi
-DESCRIPTION:ശ്രീനാരായണഗുരു ജയന്തി\n
- Public holiday for Kerala government offices.\nWednesday\, 15 September 20
- 27\nMalayalam 29-1-1203  ·  Saka 24-6-1949\n(day–month–year)\n\nKeral
- a Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026
- /GAD\, 1 October 2026 · p. 2\, public holiday #17\n\nShare this calendar 
- or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nശ്രീനാര
+ ായണഗുരു ജയന്തി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -460,19 +341,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P18@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270923
 COLOR:red
 SUMMARY:Sree Narayana Guru Samadhi
-DESCRIPTION:ശ്രീനാരായണഗുരു സമാധി ദ
- ിനം\nPublic holiday for Kerala government offices.\nWednesday\, 22 S
- eptember 2027\nMalayalam 5-2-1203  ·  Saka 31-6-1949\n(day–month–year
- )\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) N
- o. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #18\n\nShare this
-  calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nശ്രീനാര
+ ായണഗുരു സമാധി ദിനം
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -480,19 +356,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P19@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 COLOR:red
 SUMMARY:Gandhi Jayanthi
-DESCRIPTION:ഗാന്ധി ജയന്തി\nPublic holiday for Keral
- a government offices.\nSaturday\, 02 October 2027\nMalayalam 15-2-1203  ·
-   Saka 10-7-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No.
-  2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p.
-  2\, public holiday #19\n\nShare this calendar or view the Gazette\nhttps:
- //github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഗാന്ധി 
+ ജയന്തി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -500,20 +371,13 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W06@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
 COLOR:red
 SUMMARY:Mahanavami
-DESCRIPTION:മഹാനവമി\nKerala government offices closed · Seco
- nd Saturday.\nAlready a closed day under the regular schedule.\nSaturday\,
-  09 October 2027\nMalayalam 22-2-1203  ·  Saka 17-7-1949\n(day–month–
- year)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (
- P) No. 22/2026/GAD\, 1 October 2026 · p. 3\, weekend occasion #6\n\nShare
-  this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holida
- ys
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമഹാനവമി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -521,19 +385,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W07@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 COLOR:red
 SUMMARY:Vijayadasami
-DESCRIPTION:വിജയദശമി\nKerala government offices closed · S
- unday.\nAlready a closed day under the regular schedule.\nSunday\, 10 Octo
- ber 2027\nMalayalam 23-2-1203  ·  Saka 18-7-1949\n(day–month–year)\n\
- nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 2
- 2/2026/GAD\, 1 October 2026 · p. 3\, weekend occasion #7\n\nShare this ca
- lendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nവിജയദശമ
+ ി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
@@ -541,19 +400,13 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P20@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271029
 COLOR:red
 SUMMARY:Deepavali
-DESCRIPTION:ദീപാവലി\nPublic holiday for Kerala government off
- ices.\nThursday\, 28 October 2027\nMalayalam 11-3-1203  ·  Saka 6-8-1949\
- n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800\, 18 Octobe
- r 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holid
- ay #20\n\nShare this calendar or view the Gazette\nhttps://github.com/arsx
- d/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nദീപാവലി
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -561,19 +414,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P21@arsxd.github.io
-DTSTAMP:20261228T090122Z
-SEQUENCE:5
+DTSTAMP:20261228T090756Z
+SEQUENCE:6
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 COLOR:red
 SUMMARY:Christmas
-DESCRIPTION:ക്രിസ്തുമസ്\nPublic holiday for Kerala go
- vernment offices.\nSaturday\, 25 December 2027\nMalayalam 9-5-1203  ·  Sa
- ka 4-10-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 280
- 0\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\,
-  public holiday #21\n\nShare this calendar or view the Gazette\nhttps://gi
- thub.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nക്രിസ്ത
+ ുമസ്
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
@@ -581,17 +429,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0102@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20280102
 DTEND;VALUE=DATE:20280103
 COLOR:red
 SUMMARY:Mannam Jayanthi
-DESCRIPTION:മന്നത്ത് പത്മനാഭന്റെ ജ
- ന്മദിനം\nSunday\, 02 January 2028\n2028 fixed-date observanc
- es only. Kerala government office closures have not been verified for 2028
- .\n\nShare this calendar\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമന്നത്ത
+ ് പത്മനാഭന്റെ ജന്മദിനം\nOffice clo
+ sure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -599,17 +445,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0126@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20280126
 DTEND;VALUE=DATE:20280127
 COLOR:red
 SUMMARY:Republic Day
-DESCRIPTION:റിപ്പബ്ലിക് ദിനം\nWednesday\, 26 
- January 2028\n2028 fixed-date observances only. Kerala government office c
- losures have not been verified for 2028.\n\nShare this calendar\nhttps://g
- ithub.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nറിപ്പബ്
+ ലിക് ദിനം\nOffice closure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -617,17 +460,15 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0414@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20280414
 DTEND;VALUE=DATE:20280415
 COLOR:red
 SUMMARY:Dr. B.R. Ambedkar Jayanthi
-DESCRIPTION:ഡോ. ബി. ആർ. അംബേദ്കർ ജയന്
- തി\nFriday\, 14 April 2028\n2028 fixed-date observances only. Kerala g
- overnment office closures have not been verified for 2028.\n\nShare this c
- alendar\nhttps://github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഡോ. ബി. ആ
+ ർ. അംബേദ്കർ ജയന്തി\nOffice closure not yet v
+ erified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -635,17 +476,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0501@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20280501
 DTEND;VALUE=DATE:20280502
 COLOR:red
 SUMMARY:May Day
-DESCRIPTION:മേയ് ദിനം\nMonday\, 01 May 2028\n2028 fixed-dat
- e observances only. Kerala government office closures have not been verifi
- ed for 2028.\n\nShare this calendar\nhttps://github.com/arsxd/kerala-holid
- ays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nമേയ് ദി
+ നം\nOffice closure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -653,17 +491,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0815@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20280815
 DTEND;VALUE=DATE:20280816
 COLOR:red
 SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
-DESCRIPTION:സ്വാതന്ത്ര്യദിനം\nTuesday\, 15 
- August 2028\n2028 fixed-date observances only. Kerala government office cl
- osures have not been verified for 2028.\n\nShare this calendar\nhttps://gi
- thub.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nസ്വാതന്
+ ത്ര്യദിനം\nOffice closure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -671,17 +506,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0828@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20280828
 DTEND;VALUE=DATE:20280829
 COLOR:red
 SUMMARY:Ayyan Kali Jayanthi
-DESCRIPTION:അയ്യൻ കാളി ജന്മദിനം\nMonday\,
-  28 August 2028\n2028 fixed-date observances only. Kerala government offic
- e closures have not been verified for 2028.\n\nShare this calendar\nhttps:
- //github.com/arsxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഅയ്യൻ ക
+ ാളി ജന്മദിനം\nOffice closure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -689,17 +521,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F1002@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 COLOR:red
 SUMMARY:Gandhi Jayanthi
-DESCRIPTION:ഗാന്ധി ജയന്തി\nMonday\, 02 October 2028
- \n2028 fixed-date observances only. Kerala government office closures have
-  not been verified for 2028.\n\nShare this calendar\nhttps://github.com/ar
- sxd/kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nഗാന്ധി 
+ ജയന്തി\nOffice closure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
@@ -707,17 +536,14 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F1225@arsxd.github.io
-DTSTAMP:20261228T083452Z
-SEQUENCE:0
+DTSTAMP:20261228T090756Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20281225
 DTEND;VALUE=DATE:20281226
 COLOR:red
 SUMMARY:Christmas
-DESCRIPTION:ക്രിസ്തുമസ്\nMonday\, 25 December 2028\n2
- 028 fixed-date observances only. Kerala government office closures have no
- t been verified for 2028.\n\nShare this calendar\nhttps://github.com/arsxd
- /kerala-holidays
-LOCATION:Kerala\, India
+DESCRIPTION:https://github.com/arsxd/kerala-holidays\nക്രിസ്ത
+ ുമസ്\nOffice closure not yet verified.
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT

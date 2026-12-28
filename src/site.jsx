@@ -208,7 +208,7 @@ function render() {
 function subscribe() {
   $("heading").textContent = "Add to calendar";
   const key = $("type").value;
-  const url = base + "feeds/" + key + ".ics";
+  const url = base + (key === "holidays" ? "kerala.ics" : "feeds/" + key + ".ics");
   $("body").innerHTML =
     "<p>" +
     safe(label()) +
