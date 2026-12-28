@@ -34,6 +34,7 @@ function page(path, { title, description, body, kind = "", data: extra = "", mon
 <link rel="stylesheet" href="${root}assets/app.css${version("assets/app.css")}">
 <link rel="stylesheet" href="${root}assets/pages.css${version("assets/pages.css")}">
 ${kind ? `<script defer src="${root}assets/pages.js${version("assets/pages.js")}"></script>` : ""}
+<script data-goatcounter="https://keralacal.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body class="page" data-root="${root}" data-page="${kind}"${extra}>
 <div class="app">
