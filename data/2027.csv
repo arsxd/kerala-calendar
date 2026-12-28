@@ -1,0 +1,33 @@
+id,date,day,name,malayalam,saka,moon,eligibility
+P01,2027-01-02,Sat,Mannam Jayanthi,18-5-1202,12-10-1948,,
+P02,2027-01-26,Tue,Republic Day,12-6-1202,6-11-1948,,
+P03,2027-03-06,Sat,Maha Sivarathri,22-7-1202,15-12-1948,,
+P04,2027-03-10,Wed,Id-ul-Fitr (Ramzan),26-7-1202,19-12-1948,yes,
+P05,2027-03-25,Thu,Maundy Thursday,11-8-1202,4-1-1949,,
+P06,2027-03-26,Fri,Good Friday,12-8-1202,5-1-1949,,
+P07,2027-04-14,Wed,Dr. B.R. Ambedkar Jayanthi,31-8-1202,24-1-1949,,
+P08,2027-04-15,Thu,Vishu,1-9-1202,25-1-1949,,
+P09,2027-05-01,Sat,May Day,17-9-1202,11-2-1949,,
+P10,2027-05-17,Mon,Id-ul-Ad’ha (Bakrid),3-10-1202,27-2-1949,yes,
+P11,2027-06-15,Tue,Muharram,32-10-1202,25-3-1949,yes,
+P12,2027-08-02,Mon,Karkadaka Vavu,17-12-1202,11-5-1949,,
+P13,2027-08-24,Tue,Sreekrishna Jayanthi,7-1-1203,2-6-1949,,
+P14,2027-08-28,Sat,Ayyan Kali Jayanthi,11-1-1203,6-6-1949,,
+P15,2027-09-13,Mon,Third Onam,27-1-1203,22-6-1949,,
+P16,2027-09-14,Tue,Fourth Onam,28-1-1203,23-6-1949,,
+P17,2027-09-15,Wed,Sree Narayana Guru Jayanthi,29-1-1203,24-6-1949,,
+P18,2027-09-22,Wed,Sree Narayana Guru Samadhi,5-2-1203,31-6-1949,,
+P19,2027-10-02,Sat,Gandhi Jayanthi,15-2-1203,10-7-1949,,
+P20,2027-10-28,Thu,Deepavali,11-3-1203,6-8-1949,,
+P21,2027-12-25,Sat,Christmas,9-5-1203,4-10-1949,,
+W01,2027-03-28,Sun,Easter,14-8-1202,7-1-1949,,
+W02,2027-08-14,Sat,Milad-i-Sherif (Birthday of Prophet Muhammed),29-12-1202,23-5-1949,,
+W03,2027-08-15,Sun,Independence Day,30-12-1202,24-5-1949,,
+W04,2027-09-11,Sat,First Onam,25-1-1203,20-6-1949,,
+W05,2027-09-12,Sun,Thiruvonam,26-1-1203,21-6-1949,,
+W06,2027-10-09,Sat,Mahanavami,22-2-1203,17-7-1949,,
+W07,2027-10-10,Sun,Vijayadasami,23-2-1203,18-7-1949,,
+R01,2027-03-04,Thu,Ayya Vaikunda Swami Jayanthi,,,,Employees of government and quasi-government bodies and public sector undertakings and teachers belonging to the Nadar community.
+R02,2027-08-17,Tue,Avani Avittam,,,,Government employees belonging to the Brahmin community.
+R03,2027-09-17,Fri,Vishwakarma Day,,,,Employees of government and quasi-government bodies and public sector undertakings and teachers belonging to the Vishwakarma community.
+D01,2027-03-23,Tue,Holi,,,,All Kerala State Government offices including public sector undertakings functioning in New Delhi only.

@@ -1,0 +1,28 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//arsxd//Kerala Holidays 2027//EN
+CALSCALE:GREGORIAN
+NAME:Kerala · New Delhi offices 2027
+X-WR-CALNAME:Kerala · New Delhi offices 2027
+X-WR-CALDESC:Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
+ . (P) No. 22/2026/GAD\, 1 October 2026
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:2027-D01@arsxd.github.io
+DTSTAMP:20261228T074711Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270323
+DTEND;VALUE=DATE:20270324
+SUMMARY:Holi · New Delhi only
+DESCRIPTION:New Delhi only · All Kerala State Government offices including
+  public sector undertakings functioning in New Delhi only.\nTuesday\, 23 M
+ arch 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.
+ O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 3
+LOCATION:New Delhi\, India
+URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
+ r=2026&req=3
+CATEGORIES:Kerala,New Delhi only
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

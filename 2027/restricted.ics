@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//arsxd//Kerala Holidays 2027//EN
+CALSCALE:GREGORIAN
+NAME:Kerala · Restricted holidays 2027
+X-WR-CALNAME:Kerala · Restricted holidays 2027
+X-WR-CALDESC:Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
+ . (P) No. 22/2026/GAD\, 1 October 2026
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:2027-R01@arsxd.github.io
+DTSTAMP:20261228T074711Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Ayya Vaikunda Swami Jayanthi · Restricted
+DESCRIPTION:Restricted holiday · Employees of government and quasi-governm
+ ent bodies and public sector undertakings and teachers belonging to the Na
+ dar community.\nThursday\, 04 March 2027\n\nKerala Gazette Extraordinary N
+ o. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · 
+ p. 3\, restricted holiday #1
+LOCATION:Kerala\, India
+URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
+ r=2026&req=3
+CATEGORIES:Kerala,Restricted holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-R02@arsxd.github.io
+DTSTAMP:20261228T074711Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Avani Avittam · Restricted
+DESCRIPTION:Restricted holiday · Government employees belonging to the Bra
+ hmin community.\nTuesday\, 17 August 2027\n\nKerala Gazette Extraordinary 
+ No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 ·
+  p. 3\, restricted holiday #2
+LOCATION:Kerala\, India
+URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
+ r=2026&req=3
+CATEGORIES:Kerala,Restricted holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2027-R03@arsxd.github.io
+DTSTAMP:20261228T074711Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:Vishwakarma Day · Restricted
+DESCRIPTION:Restricted holiday · Employees of government and quasi-governm
+ ent bodies and public sector undertakings and teachers belonging to the Vi
+ shwakarma community.\nFriday\, 17 September 2027\n\nKerala Gazette Extraor
+ dinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 
+ 2026 · p. 3\, restricted holiday #3
+LOCATION:Kerala\, India
+URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
+ r=2026&req=3
+CATEGORIES:Kerala,Restricted holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

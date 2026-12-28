@@ -1,0 +1,46 @@
+"""Run with uv run --with icalendar==7.3.3 verify.py."""
+from datetime import date, timedelta
+import csv
+import json
+from pathlib import Path
+
+from icalendar import Calendar
+
+root = Path("2027")
+events = json.loads((root / "calendar.json").read_text(encoding="utf8"))["events"]
+by_day = {date.fromisoformat(e["date"]): e for e in events}
+assert len(by_day) == len(events) == 89
+assert sum(bool(e["malayalam"] and e["saka"]) for e in events) == 28
+moon = {date(2027, m, d) for m, d in [(3, 10), (5, 17), (6, 15)]}
+uids = {}
+feeds = {}
+for key, count in dict(holidays=28, office=85, restricted=3, delhi=1, complete=89).items():
+    raw = (root / f"{key}.ics").read_bytes()
+    assert raw.endswith(b"\r\n") and raw.count(b"\r\n") == raw.count(b"\n")
+    assert all(len(line) <= 75 and line.decode() for line in raw.splitlines())
+    cal = Calendar.from_ical(raw)
+    items = cal.walk("VEVENT")
+    with (root / f"{key}.csv").open(encoding="utf8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(items) == len(rows) == count and not cal.walk("VALARM")
+    days = feeds[key] = set()
+    for item, row in zip(items, rows):
+        day = item.decoded("DTSTART")
+        assert type(day) is date and day.year == 2027 and day not in days
+        days.add(day)
+        assert not item.errors and item.decoded("DTEND") == day + timedelta(days=1)
+        assert item["TRANSP"] == "TRANSPARENT"
+        assert item["STATUS"] == ("TENTATIVE" if day in moon else "CONFIRMED")
+        assert uids.setdefault(day, str(item["UID"])) == str(item["UID"])
+        assert str(item["SUMMARY"]) == row["Subject"] == by_day[day]["title"]
+        assert str(item["DESCRIPTION"]) == by_day[day]["description"]
+        assert row["Start Date"] == row["End Date"] == day.strftime("%m/%d/%Y")
+        assert row["All Day Event"] == "True"
+    print(key, count)
+assert len(set(uids.values())) == 89
+regular = {date(2027, 1, 3) + timedelta(weeks=i) for i in range(52)}
+regular.update(date(2027, m, d) for m, d in enumerate([9,13,13,10,8,12,10,14,11,9,13,11], 1))
+assert feeds["office"] == regular | feeds["holidays"]
+assert feeds["complete"] == feeds["office"] | feeds["restricted"] | feeds["delhi"]
+assert feeds["delhi"] == {date(2027, 3, 23)}
+assert feeds["restricted"] == {date(2027, m, d) for m, d in [(3,4), (8,17), (9,17)]}
