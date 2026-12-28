@@ -21,7 +21,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", open: "തുറക്കുക →", shareDay: "ഈ ദിവസം പങ്കുവെക്കാം", shareMonth: "ഈ മാസം പങ്കുവെക്കാം", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -38,7 +38,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", open: "Open →", shareDay: "Share this day", shareMonth: "Share this month", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -79,6 +79,10 @@ function render(anim) {
     .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
   $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub, search: find }[S.tab]();
   $("#find").innerHTML = P.icon("search");
+  // The Android app's web view cannot share files yet.
+  $("#share").innerHTML = P.icon("share");
+  $("#share").hidden = native || S.tab === "sub";
+  $("#share").setAttribute("aria-label", t().share);
   $("#find").setAttribute("aria-label", t().find);
   rememberQuery();
   // The Subscribe screen already carries the card.
@@ -123,7 +127,6 @@ function month() {
     <ul class="notes">${notes}</ul>
     ${y === 2028 ? `<p class="pending">${t().pending}</p>` : ""}
     <p class="legend">${t().legend}</p>
-    ${shareButton("month", t().shareMonth)}
     ${cta()}
   </section>`;
 }
@@ -191,7 +194,6 @@ function today() {
       <button class="now" data-goto="${P.today}" ${S.sel === P.today ? "disabled" : ""}>${t().backToday}</button>
       <button data-step="1" ${P.inRange(P.shift(S.sel, 1)) ? "" : "disabled"}>${t().tomorrow}${P.icon("right")}</button>
     </div>
-    ${shareButton("day", t().shareDay)}
     ${reportLink(S.sel)}
     ${nh ? `<button class="next" data-goto="${nh.date}"><span><small>${t().nextHol}</small><strong>${P.esc(P.holName(nh, S.lang))}</strong></span><em>${P.short(nh.date, S.lang)} · ${t().inDays(n)}</em></button>` : ""}
   </section>`;
@@ -284,9 +286,29 @@ function reportLink(iso) {
   return `<p class="report"><a href="${REPORT}?${P.esc(q.toString())}" target="_blank" rel="noopener">${t().report}</a></p>`;
 }
 
-// The Android app's web view cannot share files yet.
-function shareButton(kind, label) {
-  return native ? "" : `<button class="share" data-share="${kind}">${P.icon("share", 20)}${label}</button>`;
+// What the current screen shows, as a picture.
+function currentView() {
+  if (S.tab === "today") return { type: "day", iso: S.sel };
+  if (S.tab === "month") return { type: "month", ym: S.ym };
+  const item = (iso, text, strong = true) => {
+    const m = P.alt(iso, "malayalam", S.lang);
+    return { day: String(P.dom(iso)), month: S.lang === "ml" ? shortMl[P.mon(iso)] : M(P.mon(iso)).slice(0, 3), text, strong, sub: `${W(P.wd(iso))} · ${m.month} ${m.day}` };
+  };
+  if (S.tab === "hol") {
+    const list = P.holidays.filter((h) => h.date.startsWith("2027") && h.date >= P.today);
+    return { type: "list", title: t().listTitle, subtitle: t().listSub(list.length), rows: list.map((h) => item(h.date, P.holName(h, S.lang))) };
+  }
+  const { answer, results: found } = S.q.trim() ? ask(P, data, S.q) : { answer: null, results: data.holidays.filter((h) => h.date >= P.today).slice(0, 6).map((h) => ({ iso: h.date, en: h.en, ml: h.ml || h.en })) };
+  const rows = answer ? [{ text: answer.head[S.lang] }, ...answer.lines.map((l) => ({ text: l[S.lang] }))] : [];
+  rows.push(...found.slice(0, 8).map((r) => item(r.iso, r[S.lang] || r.en, r.kind !== "date")));
+  return { type: "list", title: S.q.trim() || t().upcoming, rows };
+}
+
+function toast(message) {
+  const el = Object.assign(document.createElement("p"), { className: "toast", textContent: message });
+  el.setAttribute("role", "status");
+  document.body.append(el);
+  setTimeout(() => el.remove(), 5000);
 }
 
 function cta() {
@@ -410,7 +432,7 @@ function onClick(e) {
   else if (d.ask) { S.q = d.ask; $("#q").value = S.q; $("#results").innerHTML = results(); rememberQuery(); }
   else if (d.share) {
     const options = { lang: S.lang, cal: S.cal, words: { ...t(), app: S.lang === "ml" ? "കേരള കലണ്ടർ" : "Kerala Calendar" } };
-    shareImage(P, d.share === "day" ? S.sel : S.ym, options).catch(() => {});
+    shareImage(P, currentView(), options).then((paste) => paste && toast(t().pasteCaption), () => toast(t().shareFail));
   }
   else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); if (d.tab === "search") $("#q").focus(); }
   else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }

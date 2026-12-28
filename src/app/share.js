@@ -144,26 +144,56 @@ function monthImage(P, [y, m], { lang, cal, words, icon }) {
   return g.canvas;
 }
 
-/** what: an ISO date, or [year, month] */
-export async function shareImage(P, what, options) {
+/** A titled list: the holiday page or a search answer. */
+function listImage({ title, subtitle, rows }, { words, icon }) {
+  const line = 92, top = subtitle ? 330 : 280;
+  const end = top + rows.length * line + 10;
+  const H = Math.max(end + 180, 1350);
+  const g = pen(H);
+  sheet(g, 60, H - 194);
+  g.text(title, W / 2, 232, 70, { weight: 800, color: RED, max: 900 });
+  if (subtitle) g.text(subtitle, W / 2, 292, 34, { color: INK2, max: 900 });
+  rows.forEach((r, i) => {
+    const y = top + i * line;
+    if (r.day) {
+      g.box(90, y, 104, 76, r.strong ? RED : SOFT, 14);
+      g.text(r.day, 142, y + 42, 40, { weight: 800, color: r.strong ? LEAF : RED, narrow: true });
+      g.text(r.month, 142, y + 68, 22, { color: r.strong ? CREAM : INK2, max: 96 });
+    }
+    const x = r.day ? 216 : 90;
+    g.text(r.text, x, y + 36, 36, { weight: 700, align: "left", max: W - 90 - x });
+    if (r.sub) g.text(r.sub, x, y + 70, 26, { color: INK2, align: "left", max: W - 90 - x });
+  });
+  kasavu(g, H - 190);
+  brand(g, H - 62, words.app, icon);
+  return g.canvas;
+}
+
+export const caption = (words) => `${words.sharedBy}: https://${SITE}/`;
+
+/** view: { type: "day", iso } | { type: "month", ym } | { type: "list", title, subtitle, rows }. Returns true when a caption still needs pasting. */
+export async function shareImage(P, view, options) {
+  const text = caption(options.words);
+  // WhatsApp on Apple devices can drop the picture when text comes with it: send the picture alone and keep the caption on the clipboard.
+  const apple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+  if (apple) navigator.clipboard?.writeText(text).catch(() => {});
   const icon = new Image();
   icon.src = document.querySelector('link[rel="icon"]').getAttribute("href");
   await Promise.all([document.fonts.load(`700 40px ${SANS}`, "കA1"), document.fonts.load(`700 40px ${SERIF}`, "കA1"), icon.decode().catch(() => {})]);
-  options = { ...options, icon: icon.naturalWidth ? icon : null };
-  const day = typeof what === "string";
-  const canvas = day ? dayImage(P, what, options) : monthImage(P, what, options);
+  const all = { ...options, icon: icon.naturalWidth ? icon : null };
+  const canvas = view.type === "day" ? dayImage(P, view.iso, all) : view.type === "month" ? monthImage(P, view.ym, all) : listImage(view, all);
   const blob = await new Promise((done) => canvas.toBlob(done, "image/png"));
-  const name = `kerala-calendar-${day ? what : `${what[0]}-${String(what[1] + 1).padStart(2, "0")}`}.png`;
-  const file = new File([blob], name, { type: "image/png" });
+  const file = new File([blob], `kerala-calendar-${view.type}.png`, { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], text: `https://${SITE}/` });
-      return;
+      await navigator.share(apple ? { files: [file] } : { files: [file], text });
+      return apple;
     } catch (e) {
-      if (e.name === "AbortError") return; // closed the share menu
+      if (e.name === "AbortError") return false; // closed the share menu
     }
   }
-  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name });
+  const link = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: file.name });
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  return false;
 }
