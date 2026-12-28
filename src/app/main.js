@@ -212,13 +212,14 @@ function hol() {
   </section>`;
 }
 
+const shortMl = ["ജനു", "ഫെബ്രു", "മാർ", "ഏപ്രി", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗ", "സെപ്", "ഒക്ടോ", "നവം", "ഡിസം"];
 function result(r) {
   const n = P.daysUntil(P.today, r.iso), m = P.alt(r.iso, "malayalam", S.lang);
   const when = n === 0 ? t().todayW : n > 0 ? t().inDays(n) : t().daysAgo(-n);
   const name = r[S.lang] || r.en;
   const tag = (label, closed) => `<span class="tag ${closed ? "shut" : ""}">${label} ${closed ? t().isClosed : t().isOpen}</span>`;
   return `<button class="hit" data-goto="${r.iso}">
-    <span class="d"><b>${P.dom(r.iso)}</b><small>${S.lang === "ml" ? M(P.mon(r.iso)) : M(P.mon(r.iso)).slice(0, 3)}</small></span>
+    <span class="d"><b>${P.dom(r.iso)}</b><small>${S.lang === "ml" ? shortMl[P.mon(r.iso)] : M(P.mon(r.iso)).slice(0, 3)}</small></span>
     <span class="n"><strong>${P.esc(name)}</strong><small>${W(P.wd(r.iso))} · ${m.month} ${m.day} · ${when}</small>
     <span class="tags">${r.kind === "bank" ? `<span class="tag shut">${t().bankOnly}</span>` : ""}${tag(t().office, P.officeClosed(r.iso))}${tag(t().bankS2, P.bankClosed(r.iso))}</span></span></button>`;
 }
