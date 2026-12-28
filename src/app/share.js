@@ -1,7 +1,9 @@
 // Turns the screen the visitor is looking at into an image and hands it to the share menu.
 import { domToBlob } from "modern-screenshot";
 
-const SITE = "arsxd.github.io/kerala-calendar";
+import { SITE } from "./site.js";
+
+const ADDRESS = SITE.replace(/^https:\/\/|\/$/g, "");
 // Things you can tap but cannot use in a picture.
 const CONTROLS = ".calsw, .cta, .tips, .share, .report, .leafnav, .hint, .leaf.under, .box, .chips, .answer-card em, .approx, .pending, .sr";
 
@@ -22,7 +24,7 @@ export function poster(view, { name, title }) {
   main.querySelectorAll(".nav").forEach((el) => (el.style.visibility = "hidden"));
   main.querySelectorAll("select").forEach((el) => el.replaceWith(Object.assign(document.createElement("span"), { textContent: el.selectedOptions[0]?.textContent || el.options[0].textContent })));
   main.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
-  const footer = Object.assign(document.createElement("p"), { className: "shot-foot", textContent: name + " · " + SITE });
+  const footer = Object.assign(document.createElement("p"), { className: "shot-foot", textContent: name + " · " + ADDRESS });
   shot.append(header, main, footer);
   return shot;
 }
@@ -45,7 +47,7 @@ async function render(view, words) {
   }
 }
 
-export const caption = (sharedBy) => `${sharedBy}: https://${SITE}/`;
+export const caption = (sharedBy) => `${sharedBy}: ${SITE}`;
 
 /** Returns "paste" when the caption still needs pasting, "again" when the picture is ready but needs another tap. */
 export async function shareView(view, words, ready) {

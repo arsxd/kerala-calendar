@@ -1,7 +1,8 @@
 // HTML for the search pages. Pure functions, used at build time and in the browser.
 import { shift, towns, mlMonthEn, starMl, starNames } from "../app/core.js";
 
-export const SITE = "https://arsxd.github.io/kerala-calendar/";
+import { SITE } from "../app/site.js";
+export { SITE };
 export const slug = (s) => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 export const MONTH_SLUGS = "january february march april may june july august september october november december".split(" ");
 

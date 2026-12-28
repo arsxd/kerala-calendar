@@ -312,3 +312,9 @@ header #share:not([hidden]) + .find { margin-left: 6px; }
 .shot .leaf.top { box-shadow: none; }
 .shot-title { font: 700 24px/1.3 var(--serif); margin-top: 12px; }
 .shot-foot { margin: 0; padding: 14px 18px; background: var(--ink); color: var(--paper); font-weight: 600; font-size: 14px; text-align: center; }
+
+/* Tools and project links on the More screen */
+.links h2 { font: 700 16px/1.2 var(--serif); margin: 28px 0 4px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+.links p { color: var(--ink-2); font-size: 15px; margin: 8px 0 2px; }
+.links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-weight: 600; }
+.links a:hover { background: var(--paper-2); }

@@ -4,6 +4,7 @@ import { Capacitor } from "@capacitor/core";
 import { createCalendar, fromPublished, towns, FIRST, LAST } from "./core.js";
 import "./app.css";
 import { ask } from "./smart.js";
+import { SITE, SOURCE, SUPPORT } from "./site.js";
 import { shareView } from "./share.js";
 
 const L = {
@@ -14,14 +15,14 @@ const L = {
     listTitle: "2027 പൊതു അവധികൾ", listSub: (n) => `സർക്കാർ ഓഫീസുകൾക്ക് · ${n} ദിവസം`, tipsTitle: "ലീവ് എടുത്താൽ നീണ്ട അവധി",
     tipsSub: "ഞായറും രണ്ടാം ശനിയും ചേർത്ത്. ഓഫീസിൽ ചോദിച്ച് ഉറപ്പാക്കുക.", days: "ദിവസം", leave: "ലീവ്", noLeave: "ലീവ് വേണ്ട",
     moon: "* ചന്ദ്രദർശനം അനുസരിച്ച് തീയതി മാറാം.", out: "ഈ തീയതിയുടെ വിവരം ലഭ്യമല്ല", closed: "അവധി",
-    sub: "സബ്സ്ക്രൈബ്", second: "രണ്ടാം കലണ്ടർ", town: "സ്ഥലം", approx: "കേരളത്തിലെ ഖാസിമാർ മാസപ്പിറവി പ്രഖ്യാപിക്കുമ്പോൾ തീയതി ഉറപ്പാകും. അതുവരെ ഒരു ദിവസം മാറാം.", approxShort: "ഏകദേശം",
+    sub: "കൂടുതൽ", second: "രണ്ടാം കലണ്ടർ", town: "സ്ഥലം", approx: "കേരളത്തിലെ ഖാസിമാർ മാസപ്പിറവി പ്രഖ്യാപിക്കുമ്പോൾ തീയതി ഉറപ്പാകും. അതുവരെ ഒരു ദിവസം മാറാം.", approxShort: "ഏകദേശം",
     srcQazi: "കേരളത്തിലെ ഖാസിമാർ പ്രഖ്യാപിച്ചത്", srcGovt: "കേരള സർക്കാർ അവധി പട്ടികയുമായി ഒത്തുനോക്കിയത്", srcCalc: "ഏകദേശം · മാസപ്പിറവി കണ്ടാൽ ഉറപ്പാകും",
     fromMaghrib: (tm, d) => `മഗ്‌രിബ് (${tm}) മുതൽ ${d}`,
     yama: "യമഗണ്ഡം", gulika: "ഗുളികകാലം", prayer: "നമസ്കാര സമയം",
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", tapAgain: "ചിത്രം തയ്യാർ. പങ്കുവെക്കാൻ ഒന്നുകൂടി അമർത്തൂ.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", tools: "ഉപകരണങ്ങൾ", longW: "നീണ്ട അവധികൾ", bankH: "ബാങ്ക് അവധികൾ", convert: "മലയാളം തീയതി കൺവെർട്ടർ", birth: "ജന്മനക്ഷത്രം കണ്ടെത്താം", about: "ഞങ്ങളെക്കുറിച്ച്", aboutText: "സൗജന്യം, പരസ്യമില്ല, അക്കൗണ്ട് വേണ്ട.", source: "GitHub-ൽ സോഴ്സ് കോഡ്", reportShort: "തെറ്റ് അറിയിക്കുക", coffee: "ഒരു കാപ്പി വാങ്ങിത്തരൂ", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", tapAgain: "ചിത്രം തയ്യാർ. പങ്കുവെക്കാൻ ഒന്നുകൂടി അമർത്തൂ.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -31,14 +32,14 @@ const L = {
     listTitle: "2027 public holidays", listSub: (n) => `Government offices · ${n} days`, tipsTitle: "Long breaks for a little leave",
     tipsSub: "Counts Sundays and second Saturdays. Check with your office.", days: "days", leave: "Leave", noLeave: "No leave needed",
     moon: "* Depends on the moon; the date may change.", out: "No data for this date", closed: "Holiday",
-    sub: "Subscribe", second: "Second calendar", town: "Town", approx: "Dates are confirmed when Kerala's Qazis announce the crescent. Until then they can move by a day.", approxShort: "estimate",
+    sub: "More", second: "Second calendar", town: "Town", approx: "Dates are confirmed when Kerala's Qazis announce the crescent. Until then they can move by a day.", approxShort: "estimate",
     srcQazi: "As announced by Kerala Qazis", srcGovt: "Checked against the Kerala holiday list", srcCalc: "Estimate until the moon is sighted",
     fromMaghrib: (tm, d) => `From Maghrib (${tm}): ${d}`,
     yama: "Yamagandam", gulika: "Gulika", prayer: "Prayer times",
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", tapAgain: "Picture ready. Tap share once more.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", tools: "Tools", longW: "Long weekends", bankH: "Bank holidays", convert: "Malayalam date converter", birth: "Birth star finder", about: "About", aboutText: "Free, with no ads and no account.", source: "Source code on GitHub", reportShort: "Report a mistake", coffee: "Buy me a coffee", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", tapAgain: "Picture ready. Tap share once more.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -75,7 +76,7 @@ function render(anim) {
   document.title = S.lang === "ml" ? "കേരള കലണ്ടർ" : "Kerala Calendar";
   $("#mark").innerHTML = t().mark;
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
-  $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "plus"]]
+  $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "more"]]
     .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
   $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub, search: find }[S.tab]();
   $("#find").innerHTML = P.icon("search");
@@ -254,7 +255,7 @@ const examples = {
 function answerCard(a) {
   const lines = a.lines.map((l) => `<span>${P.esc(l[S.lang])}</span>`).join("");
   const body = `<strong>${P.esc(a.head[S.lang])}</strong>${lines}`;
-  if (a.href) return `<a class="answer-card" href="${BASE}${a.href}" target="_blank" rel="noopener">${body}<em>${t().open}</em></a>`;
+  if (a.href) return `<a class="answer-card" href="${SITE}${a.href}" target="_blank" rel="noopener">${body}<em>${t().open}</em></a>`;
   return a.iso ? `<button class="answer-card" data-goto="${a.iso}">${body}<em>${t().open}</em></button>` : `<div class="answer-card">${body}</div>`;
 }
 
@@ -315,6 +316,21 @@ function cta() {
 }
 
 // Chrome offers a real install prompt; iPhone and the rest need the menu steps.
+// Tools, project links and support, below the subscription steps.
+function moreLinks() {
+  const root = native ? SITE : "";
+  const link = (href, name, outside) => `<a href="${href}" ${outside ? 'target="_blank" rel="noopener"' : ""}><span>${name}</span>${P.icon("right", 18)}</a>`;
+  return `<section class="links">
+    <h2>${t().tools}</h2>
+    ${[["today/", t().today], ["2027/long-weekends/", t().longW], ["2027/bank-holidays/", t().bankH], ["malayalam-date-converter/", t().convert], ["nakshatra-finder/", t().birth], ["prayer-times/kozhikode/", t().prayer]].map(([p, n]) => link(root + p, n)).join("")}
+    <h2>${t().about}</h2>
+    <p>${t().aboutText}</p>
+    ${link(SOURCE, t().source, true)}
+    ${link(REPORT, t().reportShort, true)}
+    ${native ? "" : link(SUPPORT, t().coffee, true)}
+  </section>`;
+}
+
 function installCard() {
   if (installed()) return "";
   if (!installPrompt && S.plat === "desktop") return "";
@@ -356,6 +372,7 @@ function sub() {
       <div class="feeds" role="radiogroup" aria-label="${t().more}">${FEEDS.map((x) => `<button class="feed" role="radio" data-feed="${x.key}" aria-checked="${x.key === S.feed}"><b>${x[S.lang][0]}</b><span>${x[S.lang][1]}</span></button>`).join("")}</div>
     </details>
     ${installCard()}
+    ${moreLinks()}
   </section>`;
 }
 

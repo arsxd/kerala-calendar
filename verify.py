@@ -136,7 +136,7 @@ for event in Calendar.from_ical(Path("feeds/complete.ics").read_bytes()).walk("V
     assert event.decoded("DTSTART").strftime("%d %B %Y") not in notes
 
 # Every listed year must be readable without the interactive calendar.
-site = "https://arsxd.github.io/kerala-calendar/"
+site = "https://keralacal.vercel.app/"
 years = json.loads(Path("data/years.json").read_text())
 # Check public links even inside provider URLs and folded iCalendar lines.
 public = [Path(name) for name in ("README.md", "index.html", "apple.html", "assets/app.js", "kerala.ics")]

@@ -7,7 +7,7 @@ from pathlib import Path
 from html import escape as html
 from string import Template
 
-SITE = "https://arsxd.github.io/kerala-calendar/"
+SITE = "https://keralacal.vercel.app/"
 
 REPOSITORY = "https://github.com/arsxd/kerala-calendar"
 YEARS = json.loads(Path("data/years.json").read_text(encoding="utf8"))
