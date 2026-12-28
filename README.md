@@ -8,14 +8,14 @@ See all 28 Kerala holidays for 2027, including Onam and other celebrations that 
 
 Choose your app and confirm the subscription. New dates appear when your calendar refreshes.
 
-[![Google Calendar on a computer](docs/buttons/google-d90d759f92.svg)](https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple-2545b51c91.svg)](https://arsxd.github.io/kerala-holidays/apple.html)<br>[![Outlook.com for personal accounts](docs/buttons/outlook-699521a1c7.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Microsoft 365 for work or school](docs/buttons/office-f11be47246.svg)](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
+[![Google Calendar — Desktop preferred](docs/buttons/google-8dadffc5b7.svg)](https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple-2545b51c91.svg)](https://arsxd.github.io/kerala-holidays/apple.html)<br>[![Outlook.com for personal accounts](docs/buttons/outlook-699521a1c7.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Microsoft 365 for work or school](docs/buttons/office-f11be47246.svg)](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
 
 <details>
 <summary>Calendar didn’t open or kept redirecting? Set it up manually</summary>
 
 ### Google Calendar
 
-Start on a **computer**. Sign in with the Google account you use on your phone.
+Try the Google Calendar button in your phone’s browser. If the subscription prompt doesn’t appear, follow these steps on a computer using the same Google account.
 
 1. Copy this link using the copy icon on the right.
 

@@ -230,7 +230,7 @@ function subscribe() {
     `<p class="coverage">${safe(label())} · ${coverage}</p>
      <p>Choose your app and confirm to get updates.</p>
      <div class="providers">
-       ${provider("google", "Google Calendar", "https://calendar.google.com/calendar/r?cid=" + feed, "Desktop")}
+       ${provider("google", "Google Calendar", "https://calendar.google.com/calendar/r?cid=" + feed, "Desktop preferred")}
        ${provider("apple", "Apple Calendar", apple)}
        ${provider("outlook", "Outlook.com", "https://outlook.live.com" + outlook, "Personal")}
        ${provider("office", "Microsoft 365", "https://outlook.office.com" + outlook, "Work or school")}
@@ -239,7 +239,7 @@ function subscribe() {
     '<input aria-label="Subscription URL" readonly value="' +
     url +
     '"><button id="copy">Copy subscription link</button>' +
-    '<details><summary>Google Calendar</summary>Copy the link. On a computer, open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar → From URL</a>. Paste the link and select <b>Add calendar</b>. If you see your calendar instead, choose Other calendars → + → From URL. <p>For red holidays, find the new calendar under Other calendars and select ⋮ → red. You can also add the custom colour <b>#FF0000</b>.</p></details>' +
+    '<details><summary>Google Calendar</summary>Copy the link. Open <a href="https://calendar.google.com/calendar/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar → From URL</a>. Paste the link and select <b>Add calendar</b>. If the setup page doesn’t open, try a computer and choose Other calendars → + → From URL. <p>For red holidays, find the new calendar under Other calendars and select ⋮ → red. You can also add the custom colour <b>#FF0000</b>.</p></details>' +
     '<details><summary>Outlook</summary>Copy the link. In <a href="https://outlook.live.com/calendar/">Outlook on the web</a>, choose Add calendar → Subscribe from web. Paste the address, name the calendar and select Import.</details>' +
     "<details><summary>Apple Calendar manual setup</summary>On iPhone, open Calendars → Add Calendar → Add Subscription Calendar. On Mac, use File → New Calendar Subscription. Paste the link.</details></details>" +
     '<a class="button" download href="' +
