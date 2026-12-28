@@ -189,6 +189,10 @@ python3 -m http.server
 
 Edit that month in `data/hijri.json`: set `start`, set `source` to `qazi` and add the report as `ref`. Run `npm test`. The website and the installed Android app pick it up after you publish.
 
+## License
+
+The code is under the [MIT License](LICENSE). Fonts and libraries keep their own licenses, listed in [third-party notices](assets/third-party-notices.txt). Holiday and calendar information comes from Government of Kerala publications, which this license does not cover.
+
 ## Malayalam names
 
 The [name index](data/malayalam.csv) records the source page for each of the 32 named occasions in the [Kerala General Administration Department’s 2022 calendar](https://gad.kerala.gov.in/sites/default/files/inline-files/cal2022.pdf). The [2026 edition](https://gad.kerala.gov.in/sites/default/files/inline-files/calender2026.pdf) was also consulted. These editions supply terminology only. The 2027 Gazette determines dates, scope and eligibility.
