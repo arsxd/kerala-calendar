@@ -1,3 +1,5 @@
+import { Daily } from "./daily";
+import { todayIST } from "./almanac.mjs";
 import { createRoot } from "react-dom/client";
 import { GlassButton } from "./glass/glass-button";
 import { GlassTabs } from "./glass/glass-tabs";
@@ -6,6 +8,7 @@ const dialog = document.querySelector("dialog");
 const base = "https://arsxd.github.io/kerala-holidays/";
 const kinds = {
   holidays: "PWF",
+  bank: "B",
   office: "PWC",
   restricted: "R",
 };
@@ -43,17 +46,32 @@ async function read(url) {
   if (!result.ok) throw Error(url);
   return result.json();
 }
-async function load(targetMonth) {
-  const chosen = $("year").value;
+const editions = new Map();
+let dailyDate = todayIST();
+const dailyRoot = createRoot($("daily"));
+async function edition(chosen) {
+  if (editions.has(chosen)) return editions.get(chosen);
   const next = await read(chosen + "/calendar.json");
-  const raw = await (await fetch(chosen + "/complete.ics")).text();
-  const blocks = raw.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g);
-  if (blocks?.length !== next.events.length) throw Error("Calendar mismatch");
+  const files = ["complete"];
+  if (chosen === "2027") {
+    const bank = await read("2027/bank.json");
+    next.bank = bank.events;
+    next.bankSource = bank.source;
+    files.push("bank");
+  }
+  const blocks = new Map();
+  for (const file of files) {
+    const raw = await (await fetch(chosen + "/" + file + ".ics")).text();
+    for (const block of raw.match(/BEGIN:VEVENT[\s\S]*?END:VEVENT/g) || []) {
+      const id = block.match(/UID:\d{4}-(\w+)@/)[1];
+      blocks.set(id, block);
+    }
+  }
+  const events = next.events.concat(next.bank || []);
+  if (blocks.size !== events.length) throw Error("Calendar mismatch");
   next.single = {};
-  for (const event of next.events) {
-    const block = blocks.find((b) =>
-      b.includes("DTSTART;VALUE=DATE:" + event.date.replaceAll("-", "")),
-    );
+  for (const event of events) {
+    const block = blocks.get(event.id);
     if (!block) throw Error(event.id);
     next.single[event.id] = [
       "BEGIN:VCALENDAR",
@@ -66,6 +84,12 @@ async function load(targetMonth) {
       "",
     ].join("\r\n");
   }
+  editions.set(chosen, next);
+  return next;
+}
+async function load(targetMonth) {
+  const chosen = $("year").value;
+  const next = await edition(chosen);
   if (chosen !== $("year").value) return;
   year = chosen;
   data = next;
@@ -89,19 +113,27 @@ async function load(targetMonth) {
   $("partial").textContent =
     year + " · Fixed dates only. Office closures are unverified.";
   $("gazette").hidden = Boolean(partial);
-  if (partial) $("type").value = "holidays";
+  $("type").querySelector('[value="bank"]').disabled = !data.bank;
+  if (partial || (!data.bank && $("type").value === "bank"))
+    $("type").value = "holidays";
   $("type").hidden = !!partial;
   $("delhi").hidden = $("complete").hidden = year !== "2027";
   $("pdf").hidden = year !== "2027";
-  $("citation").textContent = data.source;
-  const pdf = years[year].pdf_url;
-  $("gazette").href = pdf || data.qr_url;
-  $("gazette").textContent = pdf ? "Gazette PDF ↗" : "Gazette portal ↗";
-  $("json").href = year + "/calendar.json";
   $("month").value = $("search").value = "";
   render();
   plan();
 }
+let useMalayalam = false;
+try {
+  useMalayalam = localStorage.getItem("kerala.names") === "ml";
+} catch {}
+$("lang").onclick = () => {
+  useMalayalam = !useMalayalam;
+  try {
+    localStorage.setItem("kerala.names", useMalayalam ? "ml" : "en");
+  } catch {}
+  render();
+};
 const mobile = matchMedia("(max-width: 800px)");
 mobile.addEventListener("change", render);
 
@@ -115,32 +147,77 @@ function searchKey(value) {
 function render() {
   if (!data) return;
   const key = $("type").value;
+  $("lang").textContent = useMalayalam ? "English names" : "മലയാളം";
+  $("lang").lang = useMalayalam ? "en" : "ml";
+  $("lang").title = useMalayalam
+    ? "Show English holiday names"
+    : "Show Malayalam holiday names";
+  $("lang").hidden = !["month", "list"].includes(view);
+  $("week").innerHTML = (
+    useMalayalam ? "ഞാ തി ചൊ ബു വ്യാ വെ ശ" : "Sun Mon Tue Wed Thu Fri Sat"
+  )
+    .split(" ")
+    .map((d) => "<span>" + d + "</span>")
+    .join("");
+  $("year").hidden = view === "today";
+  $("partial").hidden = view === "today" || !years[year].fixed_only;
+  $("daily").hidden = view !== "today";
+  if (view !== "today") dailyRoot.render(null);
   const note = {
-    office: "Includes Sundays and second Saturdays when Kerala government offices are closed.",
-    restricted: "Only eligible groups can take these holidays. Select a date to check eligibility.",
+    bank: "Includes Sundays and second and fourth Saturdays. Check local branch notices.",
+    office:
+      "Includes Sundays and second Saturdays when Kerala government offices are closed.",
+    restricted:
+      "Only eligible groups can take these holidays. Select a date to check eligibility.",
   }[key];
   $("scopeNote").hidden = !note;
   $("scopeNote").textContent = note || "";
-  selected = data.events.filter((e) => kinds[key].includes(e.id[0]));
+  if (key === "bank") {
+    $("citation").textContent =
+      "Kerala Government Diary 2027 · NI Act holidays, page 183";
+    $("gazette").href = data.bankSource;
+    $("gazette").textContent = "Bank holiday list ↗";
+  } else {
+    $("citation").textContent = data.source;
+    $("gazette").href = years[year].pdf_url || data.qr_url;
+    $("gazette").textContent = years[year].pdf_url
+      ? "Gazette PDF ↗"
+      : "Gazette portal ↗";
+  }
+  $("json").href = year + (key === "bank" ? "/bank.json" : "/calendar.json");
+  selected =
+    key === "bank"
+      ? data.bank
+      : data.events.filter((e) => kinds[key].includes(e.id[0]));
   controls();
   const monthly = view === "month";
   const compact = monthly && mobile.matches;
   $("search").placeholder = monthly ? "Search month" : "Search holidays";
-  $("dates").hidden = view === "breaks";
+  $("dates").hidden = view === "breaks" || view === "today";
   $("breaks").hidden = view !== "breaks";
   $("dates").classList.toggle("listView", !monthly);
   $("month").hidden = monthly;
   $("calendar").hidden = !monthly;
   $("arrows").hidden = !monthly;
-  $("title").textContent = monthly
-    ? $("month").options[month].text
-    : view === "list"
-      ? "Holidays"
-      : "Leave planner";
+  $("title").textContent =
+    view === "today"
+      ? dailyDate === todayIST()
+        ? "Today"
+        : "Day view"
+      : monthly
+        ? $("month").options[month].text
+        : view === "list"
+          ? "Holidays"
+          : "Leave planner";
   $("dates").classList.toggle(
     "busy",
-    monthly && selected.filter((e) => e.date.slice(5, 7) === pad(month)).length >= 3,
+    monthly &&
+      selected.filter((e) => e.date.slice(5, 7) === pad(month)).length >= 3,
   );
+  if (view === "today")
+    showDaily().catch(() =>
+      dailyRoot.render(<p>Could not load daily details. Please reload.</p>),
+    );
   if (monthly) drawMonth();
   $("csv").href = year + "/" + key + ".csv";
   const query = searchKey($("search").value);
@@ -172,17 +249,18 @@ function render() {
     row.className = "row";
     row.id = "day-" + e.date;
     const d = date(e.date);
+    const translated = useMalayalam && e.malayalam_name;
     row.innerHTML = `
       <details>
         <summary>
           <time datetime="${e.date}">${format(d)}</time>
           <span class="weekday">${e.weekday.slice(0, 3)}</span>
-          <span class="eventName">${safe(e.short_name || e.name)}</span>
+          <span class="eventName" lang="${translated ? "ml" : "en"}">${safe(translated || e.short_name || e.name)}</span>
           ${e.moon_dependent ? '<span class="warn" title="Moon-dependent" aria-label="Moon-dependent">☾</span>' : ""}
         </summary>
         <div>
-          ${e.malayalam_name ? `<small lang="ml">${safe(e.malayalam_name)}${e.local_name && !e.malayalam_name.includes(e.local_name) ? " · " + safe(e.local_name) : ""}</small>` : ""}
-          ${e.short_name ? `<small>${safe(e.alias || e.name)}</small>` : ""}
+          ${translated ? `<small>${safe(e.name)}</small>` : e.malayalam_name ? `<small lang="ml">${safe(e.malayalam_name)}${e.local_name && !e.malayalam_name.includes(e.local_name) ? " · " + safe(e.local_name) : ""}</small>` : ""}
+          ${!translated && e.short_name ? `<small>${safe(e.alias || e.name)}</small>` : ""}
           ${e.moon_dependent ? '<small class="warn">Date may change with moon sighting.</small>' : ""}
           ${e.eligibility ? `<small>${safe(e.eligibility)}</small>` : ""}
           ${e.malayalam ? `<small>Malayalam ${eraDate(e.malayalam)} · Saka ${eraDate(e.saka)}</small>` : ""}
@@ -210,17 +288,27 @@ function render() {
 function subscribe() {
   $("heading").textContent = "Add to calendar";
   const key = $("type").value;
-  const url = base + (key === "holidays" ? "kerala.ics" : "feeds/" + key + ".ics");
+  const url =
+    base + (key === "holidays" ? "kerala.ics" : "feeds/" + key + ".ics");
   const apple = url.replace("https:", "webcal:");
   const feed = encodeURIComponent(apple);
-  const outlook = "/calendar/0/addfromweb?name=" +
-    encodeURIComponent("Kerala · " + label()) + "&amp;url=" + feed;
+  const outlook =
+    "/calendar/0/addfromweb?name=" +
+    encodeURIComponent("Kerala · " + label()) +
+    "&amp;url=" +
+    feed;
   const coverage = Object.keys(years)
-    .filter((y) => !years[y].fixed_only || kinds[key].includes("F"))
+    .filter((y) =>
+      key === "bank"
+        ? y === "2027"
+        : !years[y].fixed_only || kinds[key].includes("F"),
+    )
     .map((y) => {
       const scope = years[y].fixed_only
         ? "Fixed dates only"
-        : key === "holidays" ? "Full holiday list" : label();
+        : key === "holidays"
+          ? "Full holiday list"
+          : label();
       return safe(y) + " · " + safe(scope);
     })
     .join("<br>");
@@ -261,10 +349,13 @@ function subscribe() {
     $("google-help").open = app === "google";
     $("apple-help").open = app === "apple";
     manual.querySelector("summary").textContent =
-      app === "apple" ? "Apple Calendar didn’t open?" : "Google didn’t open? Add by URL";
+      app === "apple"
+        ? "Apple Calendar didn’t open?"
+        : "Google didn’t open? Add by URL";
     manual.scrollIntoView({ block: "nearest" });
   }
-  dialog.querySelector('a[href^="https://calendar.google.com/"]').onclick = () => showSetup("google");
+  dialog.querySelector('a[href^="https://calendar.google.com/"]').onclick =
+    () => showSetup("google");
   dialog.querySelector('a[href^="webcal:"]').onclick = () => showSetup("apple");
   $("copy").onclick = async () => {
     try {
@@ -312,6 +403,27 @@ function plan() {
     const holidays = days.slice(i, j).filter((day) => day.event);
     if (j - i >= 3 && holidays.length) options.push({ i, j, leave, holidays });
   }
+  const partial = years[year].fixed_only;
+  $("calculator").hidden = partial;
+  const first = year + "-01-01",
+    last = year + "-12-31";
+  for (const id of ["from", "through"]) {
+    const el = $(id);
+    el.min = first;
+    el.max = last;
+    if (el.dataset.year !== year) el.value = id === "from" ? first : last;
+    el.dataset.year = year;
+  }
+  const from = $("from").value,
+    through = $("through").value;
+  const range = days.filter(({ d }) => d >= date(from) && d <= date(through));
+  $("working").textContent =
+    from >= first && through <= last && range.length
+      ? range.filter((day) => !day.off).length +
+        " working days · " +
+        range.length +
+        " calendar days"
+      : "Choose a valid date range in " + year + ".";
   $("ideas").innerHTML =
     options
       .filter((o) => !options.some((p) => p.i < o.i && p.j >= o.j))
@@ -352,6 +464,9 @@ async function init() {
   const params = new URLSearchParams(location.search);
   const requested = params.get("year");
   if (params.get("view") === "list") view = "list";
+  if (params.get("view") === "planner") view = "breaks";
+  if (params.get("type") === "bank" && view !== "breaks")
+    $("type").value = "bank";
   $("year").value = Object.hasOwn(years, requested)
     ? requested
     : Object.keys(years)
@@ -359,7 +474,45 @@ async function init() {
         .sort()
         .at(-1);
   await load();
-  if (params.get("subscribe") === "1") subscribe();
+  const shared = params.get("date");
+  if (validDate(shared)) await goDay(shared);
+  else if (params.get("view") === "today") await goDay(todayIST());
+  let touch;
+  $("grid").addEventListener(
+    "touchstart",
+    (e) => {
+      touch = e.touches.length === 1 ? e.touches[0] : null;
+    },
+    { passive: true },
+  );
+  $("grid").addEventListener(
+    "touchend",
+    (e) => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX - touch.clientX,
+        dy = e.changedTouches[0].clientY - touch.clientY;
+      touch = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy))
+        changeMonth(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
+  $("from").onchange = $("through").onchange = plan;
+  let current = todayIST();
+  setInterval(() => {
+    if (current !== todayIST()) {
+      const follow = view === "today" && dailyDate === current;
+      current = todayIST();
+      if (follow) goDay(current);
+      else if (view === "month") drawMonth();
+    }
+  }, 30000);
+  if (params.get("subscribe") === "1") {
+    subscribe();
+    const url = new URL(location.href);
+    url.searchParams.delete("subscribe");
+    history.replaceState(null, "", url);
+  }
   $("year").onchange = () => load(month).catch(failed);
   $("filterToggle").onclick = () => {
     const toggle = $("filterToggle");
@@ -372,6 +525,10 @@ async function init() {
   };
   $("search").oninput = render;
   $("type").onchange = () => {
+    const url = new URL(location.href);
+    if ($("type").value === "bank") url.searchParams.set("type", "bank");
+    else url.searchParams.delete("type");
+    history.replaceState(null, "", url);
     $("search").value = "";
     render();
   };
@@ -455,29 +612,98 @@ function controls() {
       aria-label="Calendar view"
       value={view}
       onValueChange={(v) => {
+        if (v === "today") return goDay(todayIST());
         if (v === view) return;
         if (v === "month" && $("month").value) month = Number($("month").value);
         $("month").value = $("search").value = "";
         if (v === "breaks") $("type").value = "holidays";
         view = v;
         const url = new URL(location.href);
-        if (v === "list") url.searchParams.set("view", "list");
+        url.searchParams.delete("date");
+        if ($("type").value === "bank") url.searchParams.set("type", "bank");
+        else url.searchParams.delete("type");
+        url.searchParams.delete("subscribe");
+        if (v === "breaks") url.searchParams.set("view", "planner");
+        else if (v === "list") url.searchParams.set("view", "list");
         else url.searchParams.delete("view");
         history.replaceState(null, "", url);
         render();
       }}
       options={[
+        {
+          value: "today",
+          label: view === "today" && dailyDate !== todayIST() ? "Day" : "Today",
+        },
         { value: "month", label: "Month" },
-        { value: "list", label: "List" },
-        { value: "breaks", label: "Leave planner" },
+        { value: "list", label: "Holidays" },
+        { value: "breaks", label: "Planner" },
       ]}
     />,
   );
 }
-$("week").innerHTML = "Sun Mon Tue Wed Thu Fri Sat"
-  .split(" ")
-  .map((s) => "<span>" + s + "</span>")
-  .join("");
+function validDate(iso) {
+  return (
+    /^202[678]-\d{2}-\d{2}$/.test(iso) &&
+    iso >= "2026-12-01" &&
+    Number.isFinite(Date.parse(iso)) &&
+    date(iso).toISOString().startsWith(iso)
+  );
+}
+async function goDay(iso) {
+  if (!validDate(iso)) return;
+  dailyDate = iso;
+  const y = iso.slice(0, 4);
+  if (view !== "today") window.scrollTo(0, 0);
+  view = "today";
+  const url = new URL(location.href);
+  url.search = iso === todayIST() ? "?view=today" : "?date=" + iso;
+  history.replaceState(null, "", url);
+  if (years[y] && year !== y) {
+    $("year").value = y;
+    await load(Number(iso.slice(5, 7)));
+  } else {
+    if (years[y]) month = Number(iso.slice(5, 7));
+    render();
+  }
+}
+async function showDaily() {
+  const loaded = await Promise.all(Object.keys(years).sort().map(edition));
+  if (view !== "today") return;
+  const all = loaded.flatMap((d) => d.events),
+    banks = loaded.flatMap((d) => d.bank || []);
+  const y = dailyDate.slice(0, 4);
+  dailyRoot.render(
+    <Daily
+      iso={dailyDate}
+      go={goDay}
+      all={all}
+      banks={banks}
+      available={(iso, bank) =>
+        bank
+          ? !!editions.get(iso.slice(0, 4))?.bank
+          : years[iso.slice(0, 4)]?.regular
+      }
+      returnToMonth={
+        years[y]
+          ? () => {
+              view = "month";
+              history.replaceState(null, "", "?year=" + year);
+              render();
+            }
+          : null
+      }
+      download={(e) => {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([editions.get(y).single[e.id]], { type: "text/calendar" }),
+        );
+        a.download = e.date + ".ics";
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      }}
+    />,
+  );
+}
 function drawMonth() {
   const first = new Date(Date.UTC(year, month - 1, 1));
   const total = new Date(Date.UTC(year, month, 0)).getUTCDate();
@@ -486,30 +712,35 @@ function drawMonth() {
   for (let n = 1; n <= total; n++) {
     const iso = year + "-" + pad(month) + "-" + pad(n);
     const holiday = selected.find((e) => e.date === iso);
-    const regular = data.events.some(
-      (e) => e.date === iso && e.regular_closure,
-    );
-    const named = holiday && holiday.id[0] !== "C";
-    const cell = document.createElement(holiday ? "button" : "span");
+    const keyBank = $("type").value === "bank";
+    const regular = keyBank
+      ? holiday?.regular_closure
+      : data.events.some((e) => e.date === iso && e.regular_closure);
+    const named =
+      holiday &&
+      holiday.id[0] !== "C" &&
+      !(keyBank && holiday.name === holiday.regular_closure);
+    const cell = document.createElement("button");
     cell.textContent = n;
     if (n === 1) cell.style.gridColumnStart = first.getUTCDay() + 1;
-    if (regular) cell.classList.add("regular");
     if (named) cell.classList.add("named");
-    if (holiday) {
-      cell.title = holiday.title;
-      cell.setAttribute("aria-label", format(date(iso)) + " " + holiday.title);
-      cell.onclick = () => {
-        $("search").value = "";
-        render();
-        const row = $("day-" + iso);
-        row.classList.add("chosen");
-        const details = row.querySelector("details");
-        if (details) details.open = true;
-        row.querySelector("a").focus({ preventScroll: true });
-        row.scrollIntoView({ block: "nearest" });
-      };
-    }
+    else if (regular) cell.classList.add("regular");
+    if (iso === todayIST()) cell.setAttribute("aria-current", "date");
+    if (holiday) cell.title = holiday.title;
+    cell.setAttribute(
+      "aria-label",
+      format(date(iso)) + (holiday ? " " + holiday.title : ""),
+    );
+    cell.onclick = () => goDay(iso);
     grid.append(cell);
   }
 }
+function connectionStatus() {
+  $("offline").hidden = navigator.onLine;
+}
+window.addEventListener("online", connectionStatus);
+window.addEventListener("offline", connectionStatus);
+connectionStatus();
+if ("serviceWorker" in navigator)
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
 init().catch(failed);

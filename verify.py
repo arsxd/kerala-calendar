@@ -153,3 +153,18 @@ for url in urls:
         if row["malayalam_name"]:
             assert escape(row["malayalam_name"]) in page
     assert page.count("Date subject to moon sighting.") == sum(r["moon_dependent"] for r in listed)
+
+# Government Diary 2027, p.183: 18 NI Act dates plus regular bank closures.
+bank = Calendar.from_ical((root / "bank.ics").read_bytes()).walk("VEVENT")
+bank_days = {e.decoded("DTSTART") for e in bank}
+weekly = {date(2027,1,1) + timedelta(days=i) for i in range(365)}
+weekly = {d for d in weekly if d.weekday() == 6 or (d.weekday() == 5 and (8<=d.day<=14 or 22<=d.day<=28))}
+ni = {date.fromisoformat("2027-"+md) for md in
+      "01-02 01-26 03-06 03-10 03-25 03-26 04-01 04-14 04-15 05-01 05-17 08-24 08-28 09-15 09-22 10-02 10-28 12-25".split()}
+assert bank_days == weekly | ni and len(bank) == len(bank_days) == 92
+assert {e.decoded("DTSTART") for e in bank if e["STATUS"] == "TENTATIVE"} == ni & moon
+assert all(e["UID"].startswith("2027-B") for e in bank)
+subscription = Calendar.from_ical(Path("feeds/bank.ics").read_bytes())
+assert [e.to_ical() for e in subscription.walk("VEVENT")] == [e.to_ical() for e in bank]
+assert {date.fromisoformat(e["date"]) for e in json.loads((root/"bank.json").read_text())["events"]} == bank_days
+print("Separate 2027 bank calendar checked")

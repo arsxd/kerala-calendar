@@ -11,3 +11,7 @@ const versioned = html.replace(
   },
 );
 if (html !== versioned) writeFileSync("index.html", versioned);
+
+// Preserve bundled license notices without generator-specific trailing whitespace.
+const notices = "assets/site.js.LEGAL.txt";
+writeFileSync(notices, readFileSync(notices,"utf8").replace(/[ \t]+$/gm,""));

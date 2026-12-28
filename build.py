@@ -145,6 +145,8 @@ def export(key, label, events, year=None):
         for y, meta in YEARS.items():
             if meta.get("fixed_only"):
                 source += f" · {y} fixed dates only"
+    if key == "bank":
+        source = "Kerala bank holidays · Government Diary 2027, page 183"
     name = f"Kerala · {label}" + (f" {year}" if year else "")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//arsxd//Kerala Holidays//EN",
              "CALSCALE:GREGORIAN", "COLOR:red", "X-APPLE-CALENDAR-COLOR:#FF0000",
@@ -187,6 +189,35 @@ def publish(events, year=None):
         if year == 2027:
             assert len(selected) == count
         export(key, label, selected, year)
+
+
+BANK_SOURCE = "https://gad.kerala.gov.in/sites/default/files/inline-files/diary27.pdf#page=183"
+
+
+def publish_banks(rows):
+    """Independent NI Act list (Kerala Government Diary 2027, page 183)."""
+    dates = "0102 0126 0306 0310 0325 0326 0401 0414 0415 0501 0517 0824 0828 0915 0922 1002 1028 1225".split()
+    by_day = {r["date"]: r for r in rows if r["id"][0] in "PW"}
+    banks = []
+    for i in range(365):
+        d = date(2027, 1, 1) + timedelta(days=i)
+        md = d.strftime("%m%d")
+        weekly = {6: "Sunday", 5: {1: "Second Saturday", 3: "Fourth Saturday"}.get((d.day-1)//7)}.get(d.weekday())
+        if not weekly and md not in dates:
+            continue
+        original = by_day.get(str(d), {})
+        if md in dates and md != "0401":
+            assert original["id"].startswith("P")
+        name = original.get("name", "Annual closing of bank accounts" if md == "0401" else weekly)
+        moon = md in ("0310", "0517")
+        notes = ["Date may change with moon sighting."] if moon else []
+        banks.append(dict(original, id="B"+md, date=str(d), weekday=d.strftime("%A"), name=name,
+                          title=name+" · Kerala banks closed", category="Bank holiday", regular_closure=weekly,
+                          moon_dependent=moon, description=event_description(notes)))
+    assert len(banks) == 92
+    (OUT / "bank.json").write_text(json.dumps(dict(source=BANK_SOURCE, events=banks), ensure_ascii=False, indent=2)+"\n")
+    for year in (2027, None):
+        export("bank", "Bank holidays", banks, year)
 
 
 def year_page(year, meta, rows):
@@ -243,6 +274,8 @@ if __name__ == "__main__":
     for year, meta in sorted(YEARS.items()):
         rows = list(records(int(year)))
         publish(rows, int(year))
+        if year == "2027":
+            publish_banks(rows)
         data = dict(source=meta["source"], qr_url=meta.get("url"), era_date_format="day-month-year", events=rows)
         (Path(year) / "calendar.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
         if not meta.get("fixed_only"):

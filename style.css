@@ -343,12 +343,24 @@ dialog {
   padding: 28px;
 }
 @media (max-height: 620px) {
-  body dialog { padding: 14px; }
-  dialog .providers { margin-block: 8px 0; }
-  dialog .providers .provider { min-height: 48px; }
-  dialog p { margin-block: 6px; }
-  dialog #body > details { padding-block: 6px; }
-  dialog small { font-size: 12px; }
+  body dialog {
+    padding: 14px;
+  }
+  dialog .providers {
+    margin-block: 8px 0;
+  }
+  dialog .providers .provider {
+    min-height: 48px;
+  }
+  dialog p {
+    margin-block: 6px;
+  }
+  dialog #body > details {
+    padding-block: 6px;
+  }
+  dialog small {
+    font-size: 12px;
+  }
 }
 dialog::backdrop {
   background: #101b1866;
@@ -390,7 +402,9 @@ dialog .coverage {
   margin: 18px 0 6px;
   border-radius: 18px;
   background: white;
-  box-shadow: 0 4px 18px #203b3010, 0 0 0 1px #203b300d;
+  box-shadow:
+    0 4px 18px #203b3010,
+    0 0 0 1px #203b300d;
 }
 dialog .provider {
   display: flex;
@@ -404,7 +418,8 @@ dialog .provider {
 .provider + .provider {
   border-top: 1px solid var(--line);
 }
-.provider img, .provider svg {
+.provider img,
+.provider svg {
   flex: none;
 }
 .provider svg {
@@ -416,7 +431,9 @@ dialog .provider {
 }
 .provider .hint {
   color: var(--dim);
-  font: 400 12px/1.25 system-ui, sans-serif;
+  font:
+    400 12px/1.25 system-ui,
+    sans-serif;
   text-align: right;
 }
 .provider:hover {
@@ -433,7 +450,8 @@ dialog summary {
   padding: 4px 0;
   font-weight: 500;
 }
-dialog [download], #copy {
+dialog [download],
+#copy {
   display: grid;
   place-items: center;
   border-radius: 24px;
@@ -838,7 +856,8 @@ summary {
 
 /* Keep the native picker and position the indicator independently. */
 @media (forced-colors: none) {
-  .tools select, #year {
+  .tools select,
+  #year {
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23565f59' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
@@ -856,5 +875,466 @@ summary {
       background-position: right 8px center;
       padding-right: 28px;
     }
+  }
+}
+
+/* Daily calendar */
+.day-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  margin: auto;
+  line-height: 1.45;
+}
+.day-layout section {
+  min-width: 0;
+}
+.day-nav,
+.place,
+.pair,
+.day-links,
+.sun {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.day-nav label {
+  position: relative;
+  font-weight: 580;
+  font-size: clamp(16px, 2vw, 21px);
+  letter-spacing: -0.025em;
+}
+.day-nav input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.day-nav input::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.day-nav label:focus-within {
+  outline: 2px solid #3381ef;
+}
+.day-nav button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: #eff4f1;
+  border-radius: 50%;
+  font-size: 25px;
+}
+.day-meta {
+  text-align: center;
+  margin: 8px 0 16px;
+  color: #175b42;
+}
+.day-meta strong {
+  font-size: 18px;
+  font-weight: 550;
+}
+.day-meta small {
+  margin-top: 5px;
+}
+.day-layout table {
+  width: 100%;
+  font-size: 15px;
+  text-align: center;
+  margin: 12px 0 6px;
+  font-variant-numeric: tabular-nums;
+}
+.day-layout caption {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.day-layout th,
+.day-layout td {
+  font-weight: 500;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.day-layout tbody th {
+  text-align: left;
+}
+.day-layout thead th,
+.day-layout [data-status="Unverified"] {
+  color: var(--dim);
+  font-size: 14px;
+}
+.day-layout [data-status="Closed"],
+.day-layout [data-status="Tentative"],
+.day-event strong {
+  color: var(--red);
+}
+.day-layout small {
+  font-size: 13px;
+}
+.day-event {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  text-align: center;
+}
+.day-event button,
+.day-links button,
+.day-layout a {
+  color: #0e6249;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.upcoming {
+  background: linear-gradient(115deg, #e4f3ea, #f2f7ef);
+  text-align: left;
+  border-radius: 16px;
+  padding: 15px 18px;
+  width: 100%;
+  margin: 16px 0 4px;
+  color: #114e38;
+}
+.upcoming small {
+  color: #365f4e;
+  margin-bottom: 3px;
+}
+.day-layout strong {
+  font-weight: 600;
+}
+.day-links {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  font-size: 14px;
+}
+.day-links button,
+.place select,
+.pair select {
+  min-height: 44px;
+}
+.day-links small {
+  overflow-wrap: anywhere;
+}
+.day-links small:empty {
+  display: none;
+}
+.place {
+  font-size: 14px;
+  color: var(--dim);
+}
+.place select,
+.pair select {
+  padding: 0 10px;
+  border-radius: 12px;
+  background: #eff4f1;
+  font-weight: 500;
+  color: #14392b;
+  max-width: 60%;
+}
+.sun {
+  padding: 18px 12px;
+  margin: 10px 0 16px;
+  background: linear-gradient(120deg, #fff0d3, #f7f5ec 50%, #e5f0fb);
+  border-radius: 16px;
+  text-align: center;
+  color: #594f45;
+  font-size: 13px;
+}
+.sun span {
+  flex: 1;
+}
+.sun strong {
+  display: block;
+  font-size: 15px;
+  color: #20261f;
+  margin-top: 4px;
+}
+.day-layout summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 36px;
+  font-weight: 550;
+}
+.day-layout summary::-webkit-details-marker {
+  display: none;
+}
+.day-layout summary span {
+  margin-left: auto;
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 400;
+}
+.day-layout summary:after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border: solid var(--dim);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  margin: 0 5px 4px;
+}
+.day-layout details[open] summary:after {
+  transform: rotate(225deg);
+  margin-top: 6px;
+}
+.day-layout details p,
+.pair {
+  font-size: 15px;
+  margin: 9px 0;
+}
+.pair strong {
+  font-weight: 500;
+  text-align: right;
+}
+.pair span {
+  color: var(--dim);
+}
+#calculator {
+  margin: 14px 0;
+}
+#calculator .tools {
+  margin: 12px 0;
+}
+#calculator label {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+#calculator input {
+  display: block;
+  width: 100%;
+  font-size: 15px;
+}
+#working {
+  font-weight: 550;
+  color: #165841;
+}
+#grid button[aria-current] {
+  outline: 2px solid #167354;
+  outline-offset: 1px;
+}
+@media (max-width: 950px) {
+  #tabs [role="radio"] {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 800px) {
+  .day-layout {
+    max-width: 540px;
+    display: block;
+  }
+  .day-layout section + section {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  header:has(+ main #daily:not([hidden])) .wrap {
+    min-height: 180px;
+    padding-block: 10px;
+  }
+  header:has(+ main #daily:not([hidden])) .bottom {
+    gap: 10px;
+  }
+  .day-layout table,
+  .sun strong {
+    font-size: 14px;
+  }
+  .day-layout th,
+  .day-layout td {
+    padding: 7px 0;
+  }
+  .sun {
+    padding: 12px 6px;
+  }
+  .day-layout details {
+    padding: 6px 0;
+  }
+  .day-layout summary {
+    min-height: 42px;
+  }
+  #tabs [role="radio"] {
+    padding-inline: 10px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 430px) {
+  h1 {
+    font-size: 15px;
+  }
+  .day-meta small {
+    font-size: 12px;
+  }
+  .place select {
+    padding: 0 5px;
+  }
+  #agenda .tools {
+    flex-wrap: wrap;
+  }
+  #agenda .tools input {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 370px) {
+  #tabs [role="radio"] {
+    padding-inline: 7px;
+  }
+  h1 {
+    font-size: 13px;
+  }
+  #actions {
+    gap: 4px;
+  }
+  #actions #subscribe svg {
+    display: none;
+  }
+  #actions #subscribe {
+    gap: 0;
+  }
+}
+.day-nav button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+#lang {
+  min-height: 40px;
+  color: #145b44;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.row summary .eventName:lang(ml) {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+#daily a,
+#daily button,
+#daily label {
+  cursor: pointer;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    background: #111715;
+    color: #f1f5f1;
+    --line: #33403a;
+    --dim: #b3c2bb;
+    --red: #ff8392;
+  }
+  .named {
+    background: #b71833;
+  }
+  .actions {
+    color: inherit;
+  }
+  .row a,
+  .row a:hover,
+  .day-nav button,
+  .tools select,
+  input,
+  .place select,
+  .pair select {
+    background-color: #26342e;
+    color: #f3f6f4;
+  }
+  .tools select {
+    border-color: #48554e;
+  }
+  #lang,
+  #working,
+  .day-meta,
+  .day-event button,
+  .day-layout a,
+  .day-links button {
+    color: #9ee3c4;
+  }
+  .upcoming {
+    background: linear-gradient(110deg, #163f35, #1d352c);
+    color: #d1f8e6;
+  }
+  .upcoming small {
+    color: #a9d3bd;
+  }
+  .sun {
+    background: linear-gradient(120deg, #483720, #252e33, #1d3148);
+    color: #f2e7d3;
+  }
+  .sun strong {
+    color: white;
+  }
+  #partial {
+    color: #ffd39d;
+  }
+  dialog {
+    color-scheme: light;
+    color: #18211e;
+    --dim: #526058;
+    --line: #dae4de;
+  }
+  #year option {
+    background: #fff;
+  }
+  #grid button[aria-current] {
+    outline-color: #9ee3c4;
+  }
+}
+.timetable {
+  margin-top: 12px;
+  overflow: auto;
+}
+.timetable button {
+  color: inherit;
+  text-decoration: underline;
+  min-height: 44px;
+}
+.day-layout .timetable :is(th, td) {
+  font-size: 12px;
+  padding: 5px 1px;
+  white-space: nowrap;
+}
+@media print {
+  body:has(.timetable[open])
+    :is(
+      header,
+      footer,
+      #offline,
+      .day-layout > section:first-child,
+      .place,
+      .sun,
+      .day-layout details:not(:has(.timetable)):not(.timetable),
+      .day-layout summary,
+      .day-layout .pair,
+      .day-layout details > small,
+      .timetable button
+    ) {
+    display: none !important;
+  }
+  body:has(.timetable[open]) .day-layout {
+    display: block;
+    max-width: none;
+    color: black;
+  }
+  body:has(.timetable[open]) :is(.day-layout section, details) {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .day-layout .timetable :is(th, td) {
+    font-size: 10pt;
+    padding: 2pt;
+    color: black;
+  }
+}
+@media(max-width:360px){
+  #agenda .tools select {flex-basis:100%}
+  .day-layout .place select {font-size:13px}
+}
+@media (prefers-color-scheme: dark) and (forced-colors: none) {
+  .tools select {
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 }

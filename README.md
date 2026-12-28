@@ -63,7 +63,7 @@ The calendar requests red, but some apps pick their own colour. In [Google Calen
 
 </details>
 
-[Print the 2027 planner](https://arsxd.github.io/kerala-holidays/output/pdf/kerala-2027.pdf) · [See 2028 dates](#2028-fixed-dates) · [Original Gazette](#source-and-scope) · [Add another year](#add-another-year)
+[Today in Kerala](https://arsxd.github.io/kerala-holidays/?view=today) · [Print the 2027 planner](https://arsxd.github.io/kerala-holidays/output/pdf/kerala-2027.pdf) · [See 2028 dates](#2028-fixed-dates) · [Original Gazette](#source-and-scope) · [Add another year](#add-another-year)
 
 ## Kerala public holidays 2027
 
@@ -72,6 +72,18 @@ The calendar requests red, but some apps pick their own colour. In [Google Calen
 For personal planning, choose **Holidays**. It includes the 21 public holidays and all seven occasions that fall on a Sunday or second Saturday, including First Onam and Thiruvonam.
 
 **11–15 September** gives Kerala government offices five consecutive closed days, from First Onam through Sree Narayana Guru Jayanthi.
+
+## Daily calendar
+
+[Today in Kerala](https://arsxd.github.io/kerala-holidays/?view=today) · [Working days and leave planner](https://arsxd.github.io/kerala-holidays/?view=planner) · [Bank closures](https://arsxd.github.io/kerala-holidays/?year=2027&view=list&type=bank)
+
+Tap any date to compare the state office and bank schedules for that day and the next. Tap the date heading to jump to another day. Share a date with its own link. Use **മലയാളം** below the calendar for Malayalam holiday names. Your preferences stay in this browser.
+
+- **Coverage.** The day view starts in December 2026 ([government diary](https://gad.kerala.gov.in/sites/default/files/inline-files/diary2026.pdf#page=181)) and runs through 2028. The [2027 diary, page 183](https://gad.kerala.gov.in/sites/default/files/inline-files/diary27.pdf#page=183) lists 18 NI Act dates. Counting Sundays and [second and fourth Saturdays](https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=34844) once gives 92 statewide bank closure dates. Check local notices before travelling. 2028 closures are unverified.
+- **Date conversion.** Malayalam month boundaries for [2026](https://keralacalendar.in/calendar/2026/) and [2027](https://keralacalendar.in/calendar/2027/) use civil dates. The tests compare all 28 published 2027 dates with the Gazette. [Kollavarsham](https://github.com/kollavarsham/kollavarsham-js) supplies estimates for 2028. The browser formats Indian national and civil Hijri dates. Local moon sightings may differ.
+- **Panchangam.** [Astronomy Engine](https://github.com/cosinekitty/astronomy) supplies lunar longitude and phase at sunrise. The star uses an approximate Lahiri offset and Tithi uses 12° intervals of lunar elongation. Rahu Kalam uses one eighth of local daylight. These estimates may differ from local almanacs.
+- **Prayer times.** Choose one of 14 towns and Shafi or Hanafi Asr. [Adhan](https://github.com/batoulapps/adhan-js) calculates times in IST using the Karachi method. Check your mosque for local prayer and fasting announcements. Expand **Monthly timetable** to print or save a PDF.
+- **Offline.** After the calendar has loaded online and finished caching, supported browsers can reopen it offline. Reconnect and reload for corrections. External links and adding a live subscription require a connection.
 
 ## 2028 fixed dates
 
@@ -87,6 +99,7 @@ Pick one main calendar to avoid duplicates. Add restricted or New Delhi dates se
 | --- | ---: | --- | --- |
 | Holidays | 28 | Public holidays and celebrations on weekends | [ICS](https://arsxd.github.io/kerala-holidays/2027/holidays.ics) · [CSV](2027/holidays.csv) |
 | Office closures | 85 | Holidays plus every Sunday and second Saturday, counted once | [ICS](https://arsxd.github.io/kerala-holidays/2027/office.ics) · [CSV](2027/office.csv) |
+| [Bank holidays](https://arsxd.github.io/kerala-holidays/?view=list&type=bank&year=2027) | 92 | Separate [bank subscription](https://arsxd.github.io/kerala-holidays/feeds/bank.ics) including regular closures | [ICS](https://arsxd.github.io/kerala-holidays/2027/bank.ics) · [CSV](2027/bank.csv) |
 | Restricted | 3 | Eligibility in each event description | [ICS](https://arsxd.github.io/kerala-holidays/2027/restricted.ics) · [CSV](2027/restricted.csv) |
 | New Delhi | 1 | Holi on 23 March for Kerala government offices including PSUs in New Delhi | [ICS](https://arsxd.github.io/kerala-holidays/2027/delhi.ics) · [CSV](2027/delhi.csv) |
 | Complete Gazette | 89 | All entries, including conditional and location-specific dates. Use alone. | [ICS](https://arsxd.github.io/kerala-holidays/2027/complete.ics) · [CSV](2027/complete.csv) |
@@ -150,13 +163,13 @@ The source rows use P for page 2 public holidays, W for page 3 weekend occasions
 
 - [Apple](https://support.apple.com/guide/iphone/iph3d1110d4/ios), [Google](https://support.google.com/calendar/answer/37100?hl=en) and [Microsoft](https://support.microsoft.com/en-gb/outlook/import-or-subscribe-to-a-calendar-in-outlook-com-or-outlook-on-the-web) document different subscription paths. The website offers app-specific help and a copyable HTTPS URL.
 - [India’s holiday calendar](https://www.india.gov.in/calendar/kerala) distinguishes holiday categories and supports month navigation. This site uses the state Gazette as its own source and keeps restricted eligibility visible.
-- Suggested next additions are a dated corrections log linking each amendment, Malayalam search with reviewed spellings, and a separate bank feed only after checking the applicable [RBI holiday matrix](https://www.rbi.org.in/Scripts/HolidayMatrixDisplay.aspx).
+- Suggested next additions are a dated corrections log linking each amendment, Malayalam search with reviewed spellings, and verified district-specific closure notices.
 
 ## Website development
 
 The site uses [Liquid Glass UI](https://liquidglass.onemorethink.dev/) for its buttons and segmented view selector. The required component sources are vendored in [src/glass](src/glass) under the [MIT license](src/glass/LICENSE). The calendar uses the annual JSON and ICS directly. A data-only update does not require a JavaScript rebuild.
 
-For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Commit the rebuilt files under `assets/` and the updated `index.html`. The build adds content hashes to script and stylesheet URLs so returning visitors receive matching versions. GitHub Pages serves these files directly.
+For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci`, `node src/almanac.test.mjs` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Commit the rebuilt files under `assets/` and the updated `index.html`. The build adds content hashes to script and stylesheet URLs so returning visitors receive matching versions. GitHub Pages serves these files directly.
 
 [Panorama of Munnar Tea Gardens](https://commons.wikimedia.org/wiki/File:Panorama_of_Munnar_Tea_Gardens.jpg) by IM3847 was resized, converted to WebP and cropped in the layout. The photograph and its adaptation are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 

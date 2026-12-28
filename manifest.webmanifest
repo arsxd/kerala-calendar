@@ -1,0 +1,14 @@
+{
+  "id": "./",
+  "name": "Kerala Calendar",
+  "short_name": "Kerala Calendar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#15251d",
+  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}],
+  "shortcuts": [
+    {"name":"Today in Kerala","url":"./?view=today"},
+    {"name":"Holidays","url":"./?view=list"}
+  ]
+}
