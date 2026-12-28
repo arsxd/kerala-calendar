@@ -4,7 +4,8 @@ import { Capacitor } from "@capacitor/core";
 import { createCalendar, fromPublished, towns, FIRST, LAST } from "./core.js";
 import "./app.css";
 import { ask } from "./smart.js";
-import { SITE, SOURCE, SUPPORT } from "./site.js";
+import { SITE, SOURCE, SUPPORT, FEEDBACK_KEY } from "./site.js";
+import { sendFeedback } from "./feedback.js";
 import { shareView } from "./share.js";
 
 const L = {
@@ -22,7 +23,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", tools: "ഉപകരണങ്ങൾ", longW: "നീണ്ട അവധികൾ", bankH: "ബാങ്ക് അവധികൾ", convert: "മലയാളം തീയതി കൺവെർട്ടർ", birth: "ജന്മനക്ഷത്രം കണ്ടെത്താം", about: "ഞങ്ങളെക്കുറിച്ച്", aboutText: "സൗജന്യം, പരസ്യമില്ല, അക്കൗണ്ട് വേണ്ട.", source: "ഓപ്പൺ സോഴ്സ് (MIT) · GitHub", reportShort: "തെറ്റ് അറിയിക്കുക", coffee: "ഒരു കാപ്പി വാങ്ങിത്തരൂ", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", tapAgain: "ചിത്രം തയ്യാർ. പങ്കുവെക്കാൻ ഒന്നുകൂടി അമർത്തൂ.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", tools: "ഉപകരണങ്ങൾ", longW: "നീണ്ട അവധികൾ", bankH: "ബാങ്ക് അവധികൾ", convert: "മലയാളം തീയതി കൺവെർട്ടർ", birth: "ജന്മനക്ഷത്രം കണ്ടെത്താം", about: "ഞങ്ങളെക്കുറിച്ച്", aboutText: "സൗജന്യം, പരസ്യമില്ല, അക്കൗണ്ട് വേണ്ട.", source: "ഓപ്പൺ സോഴ്സ് (MIT) · GitHub", reportShort: "തെറ്റ് അറിയിക്കുക", coffee: "ഒരു കാപ്പി വാങ്ങിത്തരൂ", fbTitle: "അഭിപ്രായം / തെറ്റ് അറിയിക്കുക", fbMessage: "എന്താണ് പറയാനുള്ളത്?", fbEmail: "ഇമെയിൽ (മറുപടി വേണമെങ്കിൽ)", fbSend: "അയയ്ക്കുക", fbSending: "അയയ്ക്കുന്നു…", fbThanks: "കിട്ടി. നന്ദി!", fbFail: "അയയ്ക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.", fbNote: "സന്ദേശം Web3Forms വഴി ഇമെയിലായി അയയ്ക്കും.", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", tapAgain: "ചിത്രം തയ്യാർ. പങ്കുവെക്കാൻ ഒന്നുകൂടി അമർത്തൂ.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -39,7 +40,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", tools: "Tools", longW: "Long weekends", bankH: "Bank holidays", convert: "Malayalam date converter", birth: "Birth star finder", about: "About", aboutText: "Free, with no ads and no account.", source: "Open source (MIT) · GitHub", reportShort: "Report a mistake", coffee: "Buy me a coffee", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", tapAgain: "Picture ready. Tap share once more.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", tools: "Tools", longW: "Long weekends", bankH: "Bank holidays", convert: "Malayalam date converter", birth: "Birth star finder", about: "About", aboutText: "Free, with no ads and no account.", source: "Open source (MIT) · GitHub", reportShort: "Report a mistake", coffee: "Buy me a coffee", fbTitle: "Feedback or a mistake", fbMessage: "What would you like to tell us?", fbEmail: "Email (only if you want a reply)", fbSend: "Send", fbSending: "Sending…", fbThanks: "Got it. Thank you!", fbFail: "Could not send. Check your connection and try again.", fbNote: "Your message is emailed to us through Web3Forms.", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", tapAgain: "Picture ready. Tap share once more.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -284,7 +285,9 @@ function find() {
 
 function reportLink(iso) {
   const q = new URLSearchParams({ title: `Wrong date${iso ? ": " + iso : ""}`, body: "What is shown:\n\nWhat it should be:\n\nSource (if any):\n" });
-  return `<p class="report"><a href="${REPORT}?${P.esc(q.toString())}" target="_blank" rel="noopener">${t().report}</a></p>`;
+  return FEEDBACK_KEY
+    ? `<p class="report"><button data-report="${iso || ""}">${t().report}</button></p>`
+    : `<p class="report"><a href="${REPORT}?${P.esc(q.toString())}" target="_blank" rel="noopener">${t().report}</a></p>`;
 }
 
 let readyPicture; // kept when the browser asks for a second tap
@@ -325,10 +328,41 @@ function moreLinks() {
     ${[["today/", t().today], ["2027/long-weekends/", t().longW], ["2027/bank-holidays/", t().bankH], ["malayalam-date-converter/", t().convert], ["nakshatra-finder/", t().birth], ["prayer-times/kozhikode/", t().prayer]].map(([p, n]) => link(root + p, n)).join("")}
     <h2>${t().about}</h2>
     <p>${t().aboutText}</p>
-    ${link(SOURCE, t().source, true)}
-    ${link(REPORT, t().reportShort, true)}
-    ${native ? "" : link(SUPPORT, t().coffee, true)}
+    <div class="project">
+      <a href="${SOURCE}" target="_blank" rel="noopener">${GITHUB_MARK}<span>GitHub</span></a>
+      ${native ? "" : `<a href="${SUPPORT}" target="_blank" rel="noopener">${CUP}<span>${t().coffee}</span></a>`}
+    </div>
+    ${FEEDBACK_KEY ? feedbackForm() : link(REPORT, t().reportShort, true)}
   </section>`;
+}
+
+const GITHUB_MARK = `<svg viewBox="0 0 16 16" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>`;
+const CUP = `<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>`;
+
+function feedbackForm() {
+  if (S.sent) return `<h2 id="feedback">${t().fbTitle}</h2><p class="pending" role="status">${t().fbThanks}</p>`;
+  return `<h2 id="feedback">${t().fbTitle}</h2>
+    <form class="feedback">
+      <label for="fb-message">${t().fbMessage}</label>
+      <textarea id="fb-message" name="message" rows="4" required maxlength="2000">${P.esc(S.draft.message)}</textarea>
+      <label for="fb-email">${t().fbEmail}</label>
+      <input id="fb-email" name="email" type="email" autocomplete="email" value="${P.esc(S.draft.email)}" />
+      <input type="checkbox" name="trap" tabindex="-1" autocomplete="off" hidden />
+      ${S.fbError ? `<p class="pending" role="alert">${t().fbFail}</p>` : ""}
+      <button type="submit" ${S.sending ? "disabled" : ""}>${S.sending ? t().fbSending : t().fbSend}</button>
+      <p>${t().fbNote}</p>
+    </form>`;
+}
+
+async function onFeedback(e) {
+  if (!e.target.matches(".feedback")) return;
+  e.preventDefault();
+  const form = new FormData(e.target);
+  S.sending = true; S.fbError = false; render();
+  const sent = await sendFeedback({ message: form.get("message"), email: form.get("email"), trap: form.get("trap"), about: S.draft.about }).catch(() => false);
+  S.sending = false; S.sent = sent; S.fbError = !sent;
+  if (sent) S.draft = { message: "", email: "", about: "" };
+  render();
 }
 
 function installCard() {
@@ -447,6 +481,11 @@ function onClick(e) {
   else if ("dismiss" in d) { store.set("install", "dismissed"); render(); }
   else if (d.ask) { S.q = d.ask; $("#q").value = S.q; $("#results").innerHTML = results(); rememberQuery(); }
   else if (d.share) share();
+  else if ("report" in d) {
+    S.sent = false;
+    S.draft.about = d.report || "holiday list";
+    go("sub"); render(); $("#feedback")?.scrollIntoView(); $("#fb-message")?.focus();
+  }
   else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); if (d.tab === "search") $("#q").focus(); }
   else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }
   else if (d.day || d.goto) {
@@ -493,7 +532,7 @@ async function start() {
   S = {
     tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
     sel: P.inRange(P.today) ? P.today : FIRST,
-    q: "",
+    q: "", draft: { message: "", email: "", about: "" },
     ym: null, feed: "holidays", plat: platform(), copied: false,
     cal: P.calendars[store.get("cal")] ? store.get("cal") : "malayalam",
   };
@@ -501,6 +540,8 @@ async function start() {
   const view = fromLink();
   history.replaceState({ tab: S.tab }, "");
   document.addEventListener("click", onClick);
+  document.addEventListener("submit", onFeedback);
+  document.addEventListener("input", (e) => { if (e.target.closest(".feedback")) S.draft[e.target.name] = e.target.value; });
   // Typing only redraws the results, so the keyboard stays up.
   document.addEventListener("input", (e) => {
     if (e.target.id !== "q") return;
@@ -531,7 +572,7 @@ async function start() {
   // Keep "today" and the next prayer current.
   let current = P.today;
   const tick = () => {
-    if (document.querySelector(".tearing") || document.activeElement?.matches("select, input")) return;
+    if (document.querySelector(".tearing") || document.activeElement?.matches("select, input, textarea")) return;
     if (current !== P.today) {
       if (S.sel === current && P.inRange(P.today)) { S.sel = P.today; S.ym = clampMonth(S.sel); }
       current = P.today;

@@ -318,3 +318,14 @@ header #share:not([hidden]) + .find { margin-left: 6px; }
 .links p { color: var(--ink-2); font-size: 15px; margin: 8px 0 2px; }
 .links a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid var(--rule); color: var(--ink); text-decoration: none; font-weight: 600; }
 .links a:hover { background: var(--paper-2); }
+
+/* Source and support buttons, feedback form */
+.project { display: flex; gap: 12px; margin-top: 12px; }
+.links .project a { flex: 1; flex-direction: column; justify-content: center; gap: 6px; min-height: 84px; padding: 12px 8px; text-align: center; border: 1.5px solid var(--ink); border-radius: 14px; background: var(--leaf); font-size: 14.5px; }
+.feedback { display: grid; gap: 6px; margin-top: 12px; }
+.feedback label { font-size: 14.5px; font-weight: 600; margin-top: 6px; }
+.feedback textarea, .feedback input[type="email"] { width: 100%; min-height: 48px; padding: 10px 12px; font: 500 16px var(--sans); color: var(--ink); background: var(--leaf); border: 1.5px solid var(--ink); border-radius: 10px; }
+.feedback textarea { resize: vertical; }
+.feedback button { min-height: 50px; margin-top: 8px; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 700; }
+.feedback button:disabled { opacity: .6; }
+.report button { color: var(--ink-2); font-weight: 600; text-decoration: underline; padding: 10px; min-height: 44px; }

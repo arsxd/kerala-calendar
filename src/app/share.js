@@ -5,7 +5,7 @@ import { SITE } from "./site.js";
 
 const ADDRESS = SITE.replace(/^https:\/\/|\/$/g, "");
 // Things you can tap but cannot use in a picture.
-const CONTROLS = ".calsw, .cta, .tips, .share, .report, .leafnav, .hint, .leaf.under, .box, .chips, .answer-card em, .approx, .pending, .sr";
+const CONTROLS = ".calsw, .cta, .tips, .share, .report, .leafnav, .hint, .leaf.under, .box, .chips, .answer-card em, .approx, .pending, .sr, .links, .install";
 
 /** A copy of the current screen with the app header, without its controls. */
 export function poster(view, { name, title }) {
