@@ -88,3 +88,9 @@ The site uses [Liquid Glass UI](https://liquidglass.onemorethink.dev/) for its b
 For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Commit the rebuilt files under `assets/` and the updated `index.html`. The build adds content hashes to script and stylesheet URLs so returning visitors receive matching versions. GitHub Pages serves these files directly.
 
 [Panorama of Munnar Tea Gardens](https://commons.wikimedia.org/wiki/File:Panorama_of_Munnar_Tea_Gardens.jpg) by IM3847 was resized, converted to WebP and cropped in the layout. The photograph and its adaptation are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Malayalam names
+
+The [name index](data/malayalam.csv) records the source page for each of the 32 named occasions in the [Kerala General Administration Department’s 2022 calendar](https://gad.kerala.gov.in/sites/default/files/inline-files/cal2022.pdf). The [2026 edition](https://gad.kerala.gov.in/sites/default/files/inline-files/calender2026.pdf) was also consulted. These editions supply terminology only. The 2027 Gazette determines dates, scope and eligibility.
+
+Search in English or Malayalam. In mobile Month view, tap a name to see the Malayalam wording. Event titles include Malayalam for Maundy Thursday, Good Friday and Independence Day. The Good Friday title uses the short form ദുഃഖവെള്ളി and its description uses the calendar's longer ദുഃഖ വെള്ളിയാഴ്ച. Spacing and punctuation are normalized. The print planner stays in English.

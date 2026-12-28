@@ -10,18 +10,19 @@ X-WR-CALDESC:Kerala government holidays · All published years
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-R01@arsxd.github.io
-DTSTAMP:20261228T082133Z
-SEQUENCE:2
+DTSTAMP:20261228T083228Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 COLOR:red
 SUMMARY:Ayya Vaikunda Swami Jayanthi · Restricted
-DESCRIPTION:Restricted holiday · Employees of government and quasi-governm
- ent bodies and public sector undertakings and teachers belonging to the Na
- dar community.\nThursday\, 04 March 2027\n\nKerala Gazette Extraordinary N
- o. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · 
- p. 3\, restricted holiday #1\n\nShare this calendar or view the Gazette\nh
- ttps://github.com/arsxd/kerala-holidays
+DESCRIPTION:അയ്യാ വൈകുണ്ഠ സ്വാമികള
+ ുടെ ജന്മദിനം\nRestricted holiday · Employees of gov
+ ernment and quasi-government bodies and public sector undertakings and tea
+ chers belonging to the Nadar community.\nThursday\, 04 March 2027\n\nKeral
+ a Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026
+ /GAD\, 1 October 2026 · p. 3\, restricted holiday #1\n\nShare this calend
+ ar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Restricted holiday
@@ -30,17 +31,18 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R02@arsxd.github.io
-DTSTAMP:20261228T082133Z
-SEQUENCE:2
+DTSTAMP:20261228T083228Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 COLOR:red
 SUMMARY:Avani Avittam · Restricted
-DESCRIPTION:Restricted holiday · Government employees belonging to the Bra
- hmin community.\nTuesday\, 17 August 2027\n\nKerala Gazette Extraordinary 
- No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 ·
-  p. 3\, restricted holiday #2\n\nShare this calendar or view the Gazette\n
- https://github.com/arsxd/kerala-holidays
+DESCRIPTION:ആവണി അവിട്ടം\nRestricted holiday · Gover
+ nment employees belonging to the Brahmin community.\nTuesday\, 17 August 2
+ 027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
+  No. 22/2026/GAD\, 1 October 2026 · p. 3\, restricted holiday #2\n\nShare
+  this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holida
+ ys
 LOCATION:Kerala\, India
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Restricted holiday
@@ -49,18 +51,19 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R03@arsxd.github.io
-DTSTAMP:20261228T082133Z
-SEQUENCE:2
+DTSTAMP:20261228T083228Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 COLOR:red
 SUMMARY:Vishwakarma Day · Restricted
-DESCRIPTION:Restricted holiday · Employees of government and quasi-governm
- ent bodies and public sector undertakings and teachers belonging to the Vi
- shwakarma community.\nFriday\, 17 September 2027\n\nKerala Gazette Extraor
- dinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 
- 2026 · p. 3\, restricted holiday #3\n\nShare this calendar or view the Ga
- zette\nhttps://github.com/arsxd/kerala-holidays
+DESCRIPTION:വിശ്വകർമ്മദിനം\nRestricted holiday 
+ · Employees of government and quasi-government bodies and public sector u
+ ndertakings and teachers belonging to the Vishwakarma community.\nFriday\,
+  17 September 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2
+ 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 3\, restricted holi
+ day #3\n\nShare this calendar or view the Gazette\nhttps://github.com/arsx
+ d/kerala-holidays
 LOCATION:Kerala\, India
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Restricted holiday

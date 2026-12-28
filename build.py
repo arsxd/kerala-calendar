@@ -25,6 +25,8 @@ def records(year=2027):
         raise ValueError("Review weekly rules before publishing this year")
     with open(f"data/{year}.csv", encoding="utf8") as f:
         rows = list(csv.DictReader(f))
+    with open("data/malayalam.csv", encoding="utf8") as f:
+        names = {entry["name"]: entry for entry in csv.DictReader(f)}
     by_date = {r["date"]: r for r in rows}
     assert rows and len(rows) == len(by_date) == len({r["id"] for r in rows})
     for r in rows:
@@ -45,13 +47,17 @@ def records(year=2027):
             r = dict(id=f"C{day:%m%d}", name=closure, date=str(day))
         kind = r["id"][0]
         title = r["name"]
+        translation = names.get(title) if kind != "C" else None
+        ml = translation["malayalam_name"] if translation else None
+        if translation and translation["title_suffix"]:
+            title += f" ({translation['title_suffix']})"
         if kind in "RD":
             title += " · " + ("Restricted" if kind == "R" else "New Delhi only")
         if r.get("moon"):
             title += " (moon-dependent)"
         if kind == "C":
             title += " · Kerala offices closed"
-        notes = []
+        notes = [ml] if ml else []
         if r.get("moon"):
             notes.append("Date subject to change depending on the appearance of the Moon.")
         if kind in "RD":
@@ -71,7 +77,7 @@ def records(year=2027):
         notes.append(f"\n{meta['source']} · {ref}")
         notes.append(f"\nShare this calendar or view the Gazette\n{REPOSITORY}")
         yield dict(id=r["id"], date=str(day), weekday=day.strftime("%A"), name=r["name"],
-                   title=title, category=KINDS[kind], regular_closure=closure or None,
+                   malayalam_name=ml, title=title, category=KINDS[kind], regular_closure=closure or None,
                    moon_dependent=bool(r.get("moon")), eligibility=r.get("eligibility") or None,
                    malayalam=r.get("malayalam") or None, saka=r.get("saka") or None,
                    reference=ref, description="\n".join(notes))

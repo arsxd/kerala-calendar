@@ -79,3 +79,13 @@ for i, t in enumerate(cells):
     assert ((x, y) in dots) == (d in feeds["holidays"])
     assert (t.get("fill") == "#bc1826" or (x, y) in dots) == (d in feeds["office"])
 print("All 365 planner dates and 85 red closures checked")
+
+named = {e["name"]: e for e in events if not e["id"].startswith("C")}
+assert len(named) == 32
+assert all(e["malayalam_name"] and e["description"].startswith(e["malayalam_name"] + "\n") for e in named.values())
+assert named["Republic Day"]["title"] == "Republic Day"
+assert named["Good Friday"]["title"] == "Good Friday (ദുഃഖവെള്ളി)"
+assert {n for n,e in named.items() if any("\u0d00" <= c <= "\u0d7f" for c in e["title"])} == {
+    "Good Friday", "Maundy Thursday", "Independence Day"
+}
+print("All 32 Malayalam descriptions and selective title rules checked")

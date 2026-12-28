@@ -93,6 +93,10 @@ async function load() {
 const mobile = matchMedia("(max-width: 800px)");
 mobile.addEventListener("change", render);
 
+function searchKey(value) {
+  return value.normalize("NFC").toLowerCase().replace(/[\s.\-\u200c\u200d]/g, "");
+}
+
 function render() {
   if (!data) return;
   const key = $("type").value;
@@ -114,21 +118,21 @@ function render() {
       : "Leave planner";
   if (monthly) drawMonth();
   $("csv").href = year + "/" + key + ".csv";
-  const query = $("search").value.trim().toLowerCase();
+  const query = searchKey($("search").value);
   const matches = selected.filter(
     (e) =>
       e.date.slice(5, 7).startsWith(monthly ? pad(month) : $("month").value) &&
       [
         e.name,
+        e.malayalam_name,
+        e.title,
         e.weekday,
         e.category,
         e.eligibility,
         e.date,
         format(date(e.date)),
       ]
-        .join(" ")
-        .toLowerCase()
-        .includes(query),
+        .some((field) => field && searchKey(field).includes(query)),
   );
   $("count").textContent = compact
     ? label() + " (" + matches.length + ")"
@@ -155,6 +159,12 @@ function render() {
       (e.moon_dependent ? ' · <span class="warn">Moon-dependent</span>' : "") +
       '</small></div><a><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM8 2v6m8-6v6M4 10h16m-8 3v6m-3-3h6"/></svg></a>';
     row.querySelector("time").dateTime = e.date;
+    if (e.malayalam_name) {
+      const name = document.createElement("small");
+      name.lang = "ml";
+      name.textContent = e.malayalam_name;
+      row.querySelector("strong").after(name);
+    }
     const more = document.createElement("small");
     more.textContent =
       e.eligibility ||
