@@ -2,13 +2,13 @@
 
 See all 28 Kerala holidays for 2027, including Onam and other celebrations that fall on weekends.
 
-[![View holidays](docs/buttons/browse.svg)](https://arsxd.github.io/kerala-holidays/) [![Download 2027 as a one-time copy](docs/buttons/download.svg)](https://arsxd.github.io/kerala-holidays/2027/holidays.ics)
+[![View holidays](docs/buttons/browse-863de9ae33.svg)](https://arsxd.github.io/kerala-holidays/) [![Download 2027 as a one-time copy](docs/buttons/download-3266ac74e2.svg)](https://arsxd.github.io/kerala-holidays/2027/holidays.ics)
 
 ## Add holidays to your calendar
 
 Choose your app and confirm the subscription. New dates appear when your calendar refreshes.
 
-[![Google Calendar on a computer](docs/buttons/google.svg)](https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple.svg)](https://arsxd.github.io/kerala-holidays/apple.html)<br>[![Outlook.com for personal accounts](docs/buttons/outlook.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Microsoft 365 for work or school](docs/buttons/office.svg)](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
+[![Google Calendar on a computer](docs/buttons/google-d90d759f92.svg)](https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple-2545b51c91.svg)](https://arsxd.github.io/kerala-holidays/apple.html)<br>[![Outlook.com for personal accounts](docs/buttons/outlook-699521a1c7.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Microsoft 365 for work or school](docs/buttons/office-f11be47246.svg)](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
 
 <details>
 <summary>Calendar didn’t open? Set it up manually</summary>
