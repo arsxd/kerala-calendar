@@ -10,7 +10,7 @@ YEARS = json.loads(Path("data/years.json").read_text(encoding="utf8"))
 OUT = Path("2027")  # Original print edition
 SHORT_NAMES = {
     "Id-ul-Fitr (Ramzan)": "Eid-ul-Fitr",
-    "Id-ul-Ad’ha (Bakrid)": "Eid-ul-Adha",
+    "Id-ul-Ad’ha (Bakrid)": "Bakrid",
     "Milad-i-Sherif (Birthday of Prophet Muhammed)": "Milad-i-Sherif",
 }
 KINDS = dict(P="Public holiday", W="Weekend occasion", R="Restricted holiday",
@@ -82,6 +82,7 @@ def records(year=2027):
             r = dict(id=f"C{day:%m%d}", name=closure, date=str(day))
         kind = r["id"][0]
         short = SHORT_NAMES.get(r["name"])
+        alias = "Eid-ul-Adha" if short == "Bakrid" else None
         title = short or r["name"]
         translation = names.get(r["name"]) if kind != "C" else None
         ml = translation["malayalam_name"] if translation else None
@@ -93,7 +94,7 @@ def records(year=2027):
             title += " · Kerala offices closed"
         notes = [ml] if ml else []
         if short:
-            notes.append(r["name"])
+            notes.append(f"{alias} · {r['name']}" if alias else r["name"])
             if translation and translation["title_suffix"] not in ml:
                 notes.append(translation["title_suffix"])
         if r.get("moon"):
@@ -116,6 +117,7 @@ def records(year=2027):
         notes.append(f"\nShare this calendar or view the Gazette\n{REPOSITORY}")
         yield dict(id=r["id"], date=str(day), weekday=day.strftime("%A"), name=r["name"],
                    **({"short_name": short, "local_name": translation["title_suffix"]} if short else {}),
+                   **({"alias": alias} if alias else {}),
                    malayalam_name=ml, title=title, category=KINDS[kind], regular_closure=closure or None,
                    moon_dependent=bool(r.get("moon")), eligibility=r.get("eligibility") or None,
                    malayalam=r.get("malayalam") or None, saka=r.get("saka") or None,

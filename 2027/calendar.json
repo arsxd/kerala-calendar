@@ -586,10 +586,11 @@
       "date": "2027-05-17",
       "weekday": "Monday",
       "name": "Id-ul-Ad’ha (Bakrid)",
-      "short_name": "Eid-ul-Adha",
+      "short_name": "Bakrid",
       "local_name": "വലിയ പെരുന്നാൾ",
+      "alias": "Eid-ul-Adha",
       "malayalam_name": "ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)",
-      "title": "Eid-ul-Adha (വലിയ പെരുന്നാൾ)",
+      "title": "Bakrid (വലിയ പെരുന്നാൾ)",
       "category": "Public holiday",
       "regular_closure": null,
       "moon_dependent": true,
@@ -597,7 +598,7 @@
       "malayalam": "3-10-1202",
       "saka": "27-2-1949",
       "reference": "p. 2, public holiday #10",
-      "description": "ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nId-ul-Ad’ha (Bakrid)\nവലിയ പെരുന്നാൾ\nDate subject to change depending on the appearance of the Moon.\nPublic holiday for Kerala government offices.\nMonday, 17 May 2027\nMalayalam 3-10-1202  ·  Saka 27-2-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 2, public holiday #10\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
+      "description": "ഈദ്-ഉൽ-അദ്ഹ (ബക്രീദ്)\nEid-ul-Adha · Id-ul-Ad’ha (Bakrid)\nവലിയ പെരുന്നാൾ\nDate subject to change depending on the appearance of the Moon.\nPublic holiday for Kerala government offices.\nMonday, 17 May 2027\nMalayalam 3-10-1202  ·  Saka 27-2-1949\n(day–month–year)\n\nKerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026 · p. 2, public holiday #10\n\nShare this calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays"
     },
     {
       "id": "C0523",

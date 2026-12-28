@@ -139,6 +139,7 @@ function render() {
       e.date.slice(5, 7).startsWith(monthly ? pad(month) : $("month").value) &&
       [
         e.name,
+        e.alias,
         e.malayalam_name,
         e.title,
         e.weekday,
@@ -180,7 +181,7 @@ function render() {
       name.textContent = e.malayalam_name;
       if (e.short_name) {
         const original = document.createElement("small");
-        original.textContent = e.name;
+        original.textContent = e.alias || e.name;
         row.querySelector("strong").after(original);
         const local = e.local_name;
         if (local && !e.malayalam_name.includes(local))

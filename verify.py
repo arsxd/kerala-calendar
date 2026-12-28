@@ -93,12 +93,14 @@ assert {n for n,e in named.items() if any("\u0d00" <= c <= "\u0d7f" for c in e["
 }
 for eid, title in {
     "P04": "Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)",
-    "P10": "Eid-ul-Adha (വലിയ പെരുന്നാൾ)",
+    "P10": "Bakrid (വലിയ പെരുന്നാൾ)",
     "W02": "Milad-i-Sherif (നബിദിനം)",
     "P11": "Muharram",
 }.items():
     event = next(e for e in events if e["id"] == eid)
     assert event["title"] == title
+    if eid == "P10":
+        assert event["alias"] == "Eid-ul-Adha" and event["alias"] in event["description"]
     if eid != "P11":
         assert event["name"] in event["description"]
     if event["moon_dependent"]:
