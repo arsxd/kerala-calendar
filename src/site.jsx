@@ -211,6 +211,10 @@ function subscribe() {
   $("heading").textContent = "Add to calendar";
   const key = $("type").value;
   const url = base + (key === "holidays" ? "kerala.ics" : "feeds/" + key + ".ics");
+  const apple = url.replace("https:", "webcal:");
+  const feed = encodeURIComponent(apple);
+  const outlook = "/calendar/0/addfromweb?name=" +
+    encodeURIComponent("Kerala · " + label()) + "&amp;url=" + feed;
   $("body").innerHTML =
     "<p>" +
     safe(label()) +
@@ -225,15 +229,17 @@ function subscribe() {
       .map((y) => (years[y].fixed_only ? y + " (fixed dates only)" : y))
       .join(", ") +
     ". New dates sync when your app refreshes.</small>" +
-    '<a class="button primary" href="' +
-    url.replace("https:", "webcal:") +
-    '">Subscribe in Apple Calendar</a>' +
+    `<a class="button primary" href="https://calendar.google.com/calendar/render?cid=${feed}" target="_blank" rel="noopener">Google Calendar · computer</a>
+     <a class="button primary" href="${apple}">Apple Calendar</a>
+     <a class="button primary" href="https://outlook.live.com${outlook}" target="_blank" rel="noopener">Outlook.com</a>
+     <a class="button" href="https://outlook.office.com${outlook}" target="_blank" rel="noopener">Microsoft 365 · work or school</a>
+     <details><summary>Calendar didn’t open? Set up manually</summary>` +
     '<input aria-label="Subscription URL" readonly value="' +
     url +
     '"><button id="copy">Copy subscription link</button>' +
     '<details><summary>Google Calendar</summary>Copy the link. On a computer, open <a href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener">Google Calendar</a> → Other calendars → + → From URL. Paste the address and select Add calendar. <p>For red holidays, find the new calendar under Other calendars and select ⋮ → red. You can also add the custom colour <b>#FF0000</b>.</p></details>' +
     '<details><summary>Outlook</summary>Copy the link. In <a href="https://outlook.live.com/calendar/">Outlook on the web</a>, choose Add calendar → Subscribe from web. Paste the address, name the calendar and select Import.</details>' +
-    "<details><summary>Apple Calendar manual setup</summary>On iPhone, open Calendars → Add Calendar → Add Subscription Calendar. On Mac, use File → New Calendar Subscription. Paste the link.</details>" +
+    "<details><summary>Apple Calendar manual setup</summary>On iPhone, open Calendars → Add Calendar → Add Subscription Calendar. On Mac, use File → New Calendar Subscription. Paste the link.</details></details>" +
     '<a class="button" download href="' +
     year +
     "/" +

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subscribe in Apple Calendar · Kerala Holidays</title>
+  <style>
+    body { margin: 12vh auto; padding: 0 1.25rem; max-width: 26rem; font: 1rem/1.5 system-ui, sans-serif; color: #181d19 }
+    h1 { letter-spacing: -.04em; margin-bottom: 0 }
+    a { color: #116148 }
+    #open { display: block; text-align: center; background: #181d19; color: white; padding: .8rem; border-radius: 2rem; text-decoration: none }
+    input { width: 100%; box-sizing: border-box; font: inherit; padding: .5rem; margin-top: .5rem }
+  </style>
+  <main>
+    <h1>Kerala Holidays</h1>
+    <p>Confirm the subscription in Apple Calendar. If Calendar didn’t open, tap below.</p>
+    <a id="open" href="webcal://arsxd.github.io/kerala-holidays/kerala.ics">Open Apple Calendar</a>
+    <p>If prompted, allow your browser to open Calendar.</p>
+    <details>
+      <summary>Add the calendar manually</summary>
+      <p>On iPhone or iPad, choose Calendars → Add Calendar → Add Subscription Calendar. On Mac, choose File → New Calendar Subscription.</p>
+      <label>Copy and paste this link
+        <input readonly value="https://arsxd.github.io/kerala-holidays/kerala.ics" onclick="this.select()">
+      </label>
+    </details>
+    <p><a href="./">View holidays and other calendar apps</a></p>
+  </main>
+  <script>location.replace(document.getElementById("open").href);</script>
+</html>

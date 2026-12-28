@@ -6,9 +6,14 @@ See all 28 Kerala holidays for 2027, including Onam and other celebrations that 
 
 ## Add holidays to your calendar
 
-**Pick your app** to jump to its setup steps. Subscribe once and new dates will appear as we publish them and your app refreshes. There’s no need to download a file.
+**Choose your app, then confirm the subscription.** Use a computer for Google Calendar. New dates will appear when your app refreshes.
 
-[![Google Calendar](docs/buttons/google.svg)](#google-calendar) [![Apple Calendar](docs/buttons/apple.svg)](#apple-calendar) [![Outlook](docs/buttons/outlook.svg)](#outlook)
+[![Google Calendar](docs/buttons/google.svg)](https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple.svg)](https://arsxd.github.io/kerala-holidays/apple.html) [![Outlook](docs/buttons/outlook.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
+
+Using a work or school account? [Open Microsoft 365](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics).
+
+<details>
+<summary>Calendar didn’t open? Set it up manually</summary>
 
 ### Google Calendar
 
@@ -39,6 +44,8 @@ Start on a **computer**. Sign in with the Google account you use on your phone.
 
 2. Open [Outlook Calendar](https://outlook.live.com/calendar/) in a browser. Choose **Add calendar** → **Subscribe from web**.
 3. Paste the link, name it **Kerala Holidays** and select **Import**.
+
+</details>
 
 **Check it worked** by opening **26 January 2027**. You should see **Republic Day**. If it appears twice, check whether you also imported the file or have another holiday calendar turned on.
 
