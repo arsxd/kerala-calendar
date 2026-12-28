@@ -82,3 +82,19 @@ test("stars and Malayalam days match the government calendar for December 2026",
     assert.equal(P.alt(iso, "malayalam", "ml").day, i < 15 ? 15 + i : i - 14, iso);
   });
 });
+
+test("2028 shows only the fixed-date holidays", () => {
+  const next = createCalendar(fromPublished({
+    calendar: json("2027/calendar.json"), bank: json("2027/bank.json"), hijri: data.hijri,
+    extra: [], next: json("2028/calendar.json"),
+  }));
+  const fixed = next.holidays.filter((h) => h.date.startsWith("2028"));
+  assert.equal(fixed.length, 8);
+  assert.ok(fixed.every((h) => h.fixed && h.ml));
+  assert.equal(next.alt("2028-06-01", "malayalam", "en").approx, true);
+  assert.ok(next.alt("2028-12-31", "hijri", "en").day <= 30);
+});
+
+test("English mode has an English name for every Malayalam month", () => {
+  for (const iso of year("2026-12-01", "2028-12-31")) assert.match(P.alt(iso, "malayalam", "en").month, /^[A-Za-z]+$/, iso);
+});

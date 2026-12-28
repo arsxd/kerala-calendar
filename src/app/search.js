@@ -57,7 +57,7 @@ export function parseDate(query, P) {
   const month = /^\d+$/.test(b) ? Number(b) - 1 : monthIndex(b, P);
   if (!(day >= 1 && day <= 31) || !(month >= 0 && month <= 11)) return null;
   if (c && !/^\d{4}$/.test(c)) return null;
-  const years = c ? [Number(c)] : [2026, 2027];
+  const years = c ? [Number(c)] : [2026, 2027, 2028];
   const found = years
     .map((y) => `${y}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`)
     .filter((iso) => P.inRange(iso) && P.dom(iso) === day && P.mon(iso) === month);

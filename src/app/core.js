@@ -4,7 +4,7 @@ import { almanac, malayalam, shift, time, todayIST, towns } from "../almanac.mjs
 export { shift, towns };
 
 export const FIRST = "2026-12-01";
-export const LAST = "2027-12-31";
+export const LAST = "2028-12-31";
 
 export const monthEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 export const monthMl = ["ജനുവരി", "ഫെബ്രുവരി", "മാർച്ച്", "ഏപ്രിൽ", "മേയ്", "ജൂൺ", "ജൂലൈ", "ഓഗസ്റ്റ്", "സെപ്റ്റംബർ", "ഒക്ടോബർ", "നവംബർ", "ഡിസംബർ"];
@@ -46,6 +46,12 @@ export const calendars = {
 // Weekday → which eighth of daylight (1-based), Sunday first.
 const eighths = { rahu: [8, 2, 7, 5, 6, 4, 3], yama: [5, 4, 3, 2, 1, 7, 6], gulika: [7, 6, 5, 4, 3, 2, 1] };
 
+// The fallback library (used for 2028) spells some months differently.
+const mlSpelling = { "കർക്കടകം": "കർക്കിടകം" };
+const mlOf = (iso) => {
+  const m = malayalam(iso);
+  return { ...m, name: mlSpelling[m.name] || m.name };
+};
 const date = (iso) => new Date(iso + "T00:00:00Z");
 const paths = {
   left: "M15 5l-7 7 7 7",
@@ -86,9 +92,9 @@ export function createCalendar({ holidays, bank, hijri, town = "Thiruvananthapur
     day(iso) {
       let d = days.get(iso);
       if (d) return d;
-      const m = malayalam(iso), a = almanac(iso, town), s = a.solar;
+      const m = mlOf(iso), a = almanac(iso, town), s = a.solar;
       d = {
-        iso, mlMonth: m.name, mlDay: m.day, mlYear: m.year, star: a.star, tithi: a.tithi,
+        iso, mlMonth: m.name, mlDay: m.day, mlYear: m.year, mlApprox: Boolean(m.approx), star: a.star, tithi: a.tithi,
         sunrise: clockText(s.sunrise), sunset: clockText(s.sunset), sunriseMs: +s.sunrise, sunsetMs: +s.sunset,
         rahuWindow: a.rahuWindow,
         prayer: { Fajr: clockText(s.fajr), Dhuhr: clockText(s.dhuhr), Asr: clockText(s.asr), Maghrib: clockText(s.maghrib), Isha: clockText(s.isha) },
@@ -134,8 +140,8 @@ export function createCalendar({ holidays, bank, hijri, town = "Thiruvananthapur
     alt(iso, cal, lang) {
       const l = lang === "ml" ? "ml" : "en";
       if (cal === "malayalam") {
-        const m = malayalam(iso);
-        return { day: m.day, month: l === "ml" ? m.name : mlMonthEn[m.name] || m.name, year: m.year };
+        const m = mlOf(iso);
+        return { day: m.day, month: l === "ml" ? m.name : mlMonthEn[m.name] || m.name, year: m.year, approx: Boolean(m.approx) };
       }
       if (cal === "hijri") {
         const h = hijri.findLast((x) => x.start <= iso);
@@ -202,10 +208,10 @@ export function createCalendar({ holidays, bank, hijri, town = "Thiruvananthapur
 }
 
 /** Shape the published JSON files into createCalendar input. */
-export function fromPublished({ calendar, bank, hijri, extra }) {
+export function fromPublished({ calendar, bank, hijri, extra, next = { events: [] } }) {
   const row = (e) => ({ date: e.date, en: e.name.replace(/ \(Birthday.*\)/, ""), ml: e.malayalam_name || "", moon: Boolean(e.moon_dependent) });
   return {
-    holidays: [...extra.map(row), ...calendar.events.filter((e) => /^[PW]/.test(e.id)).map(row)].sort((a, b) => a.date.localeCompare(b.date)),
+    holidays: [...extra.map(row), ...calendar.events.filter((e) => /^[PW]/.test(e.id)).map(row), ...next.events.map((e) => ({ ...row(e), fixed: true }))].sort((a, b) => a.date.localeCompare(b.date)),
     bank: bank.events.filter((e) => !e.regular_closure).map((e) => e.date),
     bankList: bank.events.filter((e) => !e.regular_closure).map(row),
     hijri,

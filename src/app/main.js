@@ -20,7 +20,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -37,7 +37,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -47,6 +47,8 @@ const FEEDS = [
   { key: "restricted", en: ["Restricted holidays", "Only for employees of certain communities."], ml: ["നിയന്ത്രിത അവധി", "ചില സമുദായങ്ങളിലെ ജീവനക്കാർക്ക് മാത്രം."], check: "2027-03-04", name: { en: "Ayya Vaikunda Swami Jayanthi", ml: "അയ്യാ വൈകുണ്ഠ സ്വാമികളുടെ ജന്മദിനം" } },
 ];
 const BASE = "https://arsxd.github.io/kerala-calendar/";
+// Where "Report a wrong date" goes.
+const REPORT = "https://github.com/arsxd/kerala-calendar/issues/new";
 const feedUrl = (k) => BASE + (k === "holidays" ? "kerala.ics" : "feeds/" + k + ".ics");
 const native = Capacitor.isNativePlatform();
 const store = {
@@ -104,7 +106,7 @@ function month() {
       aria-label="${P.long(d, S.lang)}, ${x.month} ${x.day}${a ? `, ${P.star(a.star, S.lang)}` : ""}${off ? `, ${P.esc(P.closedReason(d, S.lang))}` : ""}">
       <b>${P.dom(d)}</b>${ml}${S.cal === "hijri" ? "" : `<i>${a ? P.star(a.star, S.lang) : ""}</i>`}</button>`;
   }).join("");
-  const canPrev = !(y === 2026 && m === 11), canNext = !(y === 2027 && m === 11);
+  const canPrev = !(y === 2026 && m === 11), canNext = !(y === 2028 && m === 11);
   return `<section>
     <div class="mhead">
       <button class="nav" data-move="-1" aria-label="${t().prev}" ${canPrev ? "" : "disabled"}>${P.icon("left", 26)}</button>
@@ -117,6 +119,7 @@ function month() {
     <div class="wk" aria-hidden="true">${[0, 1, 2, 3, 4, 5, 6].map((i) => `<span>${P.wShort(i, S.lang)}</span>`).join("")}</div>
     <div class="grid">${grid}</div>
     <ul class="notes">${notes}</ul>
+    ${y === 2028 ? `<p class="pending">${t().pending}</p>` : ""}
     <p class="legend">${t().legend}</p>
     ${cta()}
   </section>`;
@@ -135,6 +138,7 @@ function leafHTML(iso, cls) {
     ${dateBlock(iso, a)}
     <dl class="facts"><div><dt>${t().rise}</dt><dd>${P.time(a.sunrise, S.lang)}</dd></div><div><dt>${t().set}</dt><dd>${P.time(a.sunset, S.lang)}</dd></div></dl>
     ${S.cal === "hijri" ? "" : panchang(a) + prayers(iso, a, false)}
+    ${P.year(iso) === 2028 ? `<p class="pending">${t().pending}</p>` : ""}
   </article>`;
 }
 
@@ -146,6 +150,7 @@ function dateBlock(iso, a) {
     const n = P.alt(P.shift(iso, 1), "hijri", S.lang);
     extra = `<p class="maghrib">${t().fromMaghrib(P.time(a.prayer.Maghrib, S.lang), `${n.month} ${n.day}`)}</p>${badge(x, iso)}`;
   }
+  if (x.approx) extra = `<span class="src">${t().mlApprox}</span>`;
   return `<p class="mlbig">${x.month} ${x.day}</p><p class="mlyr">${c[S.lang]} ${x.year}</p>${extra}<p class="others">${others}</p>`;
 }
 // Announced months are confirmed; only months that haven't started are estimates.
@@ -183,6 +188,7 @@ function today() {
       <button class="now" data-goto="${P.today}" ${S.sel === P.today ? "disabled" : ""}>${t().backToday}</button>
       <button data-step="1" ${P.inRange(P.shift(S.sel, 1)) ? "" : "disabled"}>${t().tomorrow}${P.icon("right")}</button>
     </div>
+    ${reportLink(S.sel)}
     ${nh ? `<button class="next" data-goto="${nh.date}"><span><small>${t().nextHol}</small><strong>${P.esc(P.holName(nh, S.lang))}</strong></span><em>${P.short(nh.date, S.lang)} · ${t().inDays(n)}</em></button>` : ""}
   </section>`;
 }
@@ -200,6 +206,10 @@ function hol() {
       <time>${String(P.dom(h.date)).padStart(2, "0")}</time><span class="w">${S.lang === "en" ? P.wShort(P.wd(h.date), "en") : W(P.wd(h.date))}</span>
       <span class="n">${P.esc(P.holName(h, S.lang))}${h.moon ? " *" : ""} ${tag}</span></button>`;
   }
+  const later = P.holidays
+    .filter((h) => h.fixed)
+    .map((h) => `<button class="row" data-goto="${h.date}"><time>${String(P.dom(h.date)).padStart(2, "0")}</time><span class="w">${P.short(h.date, S.lang).replace(/^\d+ /, "")}</span><span class="n">${P.esc(P.holName(h, S.lang))}</span></button>`)
+    .join("");
   const tips = listed.breaks.map((b) => {
     const leave = b.leave.length ? `${t().leave}: ${b.leave.map((d) => `${W(P.wd(d))} ${P.short(d, S.lang)}`).join(", ")}` : t().noLeave;
     return `<div class="tip"><b>${P.short(b.from, S.lang)} – ${P.short(b.to, S.lang)}</b><span class="d">${b.days}<small>${t().days}</small></span><span>${leave}</span></div>`;
@@ -209,6 +219,10 @@ function hol() {
     ${cta()}
     ${out}
     <p class="foot">${t().moon}</p>
+    <h2 class="${S.lang === "ml" ? "ml" : ""}" id="y2028">${t().fixedT}</h2>
+    <p class="pending">${t().pending}</p>
+    ${later}
+    ${reportLink()}
     <div class="tips"><h2 class="${S.lang === "ml" ? "ml" : ""}">${t().tipsTitle}</h2><p>${t().tipsSub}</p>${tips}</div>
   </section>`;
 }
@@ -218,7 +232,8 @@ function result(r) {
   const n = P.daysUntil(P.today, r.iso), m = P.alt(r.iso, "malayalam", S.lang);
   const when = n === 0 ? t().todayW : n > 0 ? t().inDays(n) : t().daysAgo(-n);
   const name = r[S.lang] || r.en;
-  const tag = (label, closed) => `<span class="tag ${closed ? "shut" : ""}">${label} ${closed ? t().isClosed : t().isOpen}</span>`;
+  // Before the government list is out, only closures are certain.
+  const tag = (label, closed) => !closed && P.year(r.iso) === 2028 ? "" : `<span class="tag ${closed ? "shut" : ""}">${label} ${closed ? t().isClosed : t().isOpen}</span>`;
   return `<button class="hit" data-goto="${r.iso}">
     <span class="d"><b>${P.dom(r.iso)}</b><small>${S.lang === "ml" ? shortMl[P.mon(r.iso)] : M(P.mon(r.iso)).slice(0, 3)}</small></span>
     <span class="n"><strong>${P.esc(name)}</strong><small>${W(P.wd(r.iso))} · ${m.month} ${m.day} · ${when}</small>
@@ -239,6 +254,11 @@ function find() {
     <div class="box">${P.icon("search", 20)}<input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${t().find}" placeholder="${t().findHint}" value="${P.esc(S.q)}" /></div>
     <div id="results" aria-live="polite">${results()}</div>
   </section>`;
+}
+
+function reportLink(iso) {
+  const q = new URLSearchParams({ title: `Wrong date${iso ? ": " + iso : ""}`, body: "What is shown:\n\nWhat it should be:\n\nSource (if any):\n" });
+  return `<p class="report"><a href="${REPORT}?${P.esc(q.toString())}" target="_blank" rel="noopener">${t().report}</a></p>`;
 }
 
 function cta() {
@@ -374,8 +394,8 @@ async function start() {
   // The installed app takes newer dates (such as an announced Hijri month) from the site,
   // and uses its bundled copy when offline or slow.
   const read = (url) => (native ? get(BASE + url, { signal: AbortSignal.timeout(2500), cache: "no-cache" }).catch(() => get(url)) : get(url));
-  const [calendar, bank, hijri, extra] = await Promise.all(["2027/calendar.json", "2027/bank.json", "data/hijri.json", "data/extra-holidays.json"].map(read));
-  data = fromPublished({ calendar, bank, hijri, extra });
+  const [calendar, bank, hijri, extra, next] = await Promise.all(["2027/calendar.json", "2027/bank.json", "data/hijri.json", "data/extra-holidays.json", "2028/calendar.json"].map(read));
+  data = fromPublished({ calendar, bank, hijri, extra, next });
   const town = store.get("town");
   P = createCalendar({ ...data, town: towns[town] ? town : undefined });
   listed = { bankList: data.bankList, breaks: P.longBreaks(2027) };
@@ -410,6 +430,7 @@ async function start() {
   if (native) App.addListener("backButton", () => (S.tab === "month" ? App.exitApp() : history.back()));
   render();
   if (view === "planner") $(".tips")?.scrollIntoView();
+  if (new URLSearchParams(location.search).get("year") === "2028") $("#y2028")?.scrollIntoView();
 
   // Keep "today" and the next prayer current.
   let current = P.today;
