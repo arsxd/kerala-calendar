@@ -13,14 +13,14 @@ const L = {
     listTitle: "2027 പൊതു അവധികൾ", listSub: (n) => `സർക്കാർ ഓഫീസുകൾക്ക് · ${n} ദിവസം`, tipsTitle: "ലീവ് എടുത്താൽ നീണ്ട അവധി",
     tipsSub: "ഞായറും രണ്ടാം ശനിയും ചേർത്ത്. ഓഫീസിൽ ചോദിച്ച് ഉറപ്പാക്കുക.", days: "ദിവസം", leave: "ലീവ്", noLeave: "ലീവ് വേണ്ട",
     moon: "* ചന്ദ്രദർശനം അനുസരിച്ച് തീയതി മാറാം.", out: "ഈ തീയതിയുടെ വിവരം ലഭ്യമല്ല", closed: "അവധി",
-    sub: "സബ്സ്ക്രൈബ്", second: "രണ്ടാം കലണ്ടർ", town: "സ്ഥലം", pub: "പൊതു അവധി", bankL: "ബാങ്ക് അവധി", bankT: "2027 ബാങ്ക് അവധികൾ", bankS: "ഞായർ, രണ്ടും നാലും ശനി എന്നിവയ്ക്ക് പുറമേ", listL: "അവധി പട്ടിക", approx: "കേരളത്തിലെ ഖാസിമാർ മാസപ്പിറവി പ്രഖ്യാപിക്കുമ്പോൾ തീയതി ഉറപ്പാകും. അതുവരെ ഒരു ദിവസം മാറാം.", approxShort: "ഏകദേശം",
+    sub: "സബ്സ്ക്രൈബ്", second: "രണ്ടാം കലണ്ടർ", town: "സ്ഥലം", approx: "കേരളത്തിലെ ഖാസിമാർ മാസപ്പിറവി പ്രഖ്യാപിക്കുമ്പോൾ തീയതി ഉറപ്പാകും. അതുവരെ ഒരു ദിവസം മാറാം.", approxShort: "ഏകദേശം",
     srcQazi: "കേരളത്തിലെ ഖാസിമാർ പ്രഖ്യാപിച്ചത്", srcGovt: "കേരള സർക്കാർ അവധി പട്ടികയുമായി ഒത്തുനോക്കിയത്", srcCalc: "ഏകദേശം · മാസപ്പിറവി കണ്ടാൽ ഉറപ്പാകും",
     fromMaghrib: (tm, d) => `മഗ്‌രിബ് (${tm}) മുതൽ ${d}`,
     yama: "യമഗണ്ഡം", gulika: "ഗുളികകാലം", prayer: "നമസ്കാര സമയം",
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -30,14 +30,14 @@ const L = {
     listTitle: "2027 public holidays", listSub: (n) => `Government offices · ${n} days`, tipsTitle: "Long breaks for a little leave",
     tipsSub: "Counts Sundays and second Saturdays. Check with your office.", days: "days", leave: "Leave", noLeave: "No leave needed",
     moon: "* Depends on the moon; the date may change.", out: "No data for this date", closed: "Holiday",
-    sub: "Subscribe", second: "Second calendar", town: "Town", pub: "Public", bankL: "Bank", bankT: "2027 bank holidays", bankS: "Besides Sundays and second and fourth Saturdays", listL: "Holiday list", approx: "Dates are confirmed when Kerala's Qazis announce the crescent. Until then they can move by a day.", approxShort: "estimate",
+    sub: "Subscribe", second: "Second calendar", town: "Town", approx: "Dates are confirmed when Kerala's Qazis announce the crescent. Until then they can move by a day.", approxShort: "estimate",
     srcQazi: "As announced by Kerala Qazis", srcGovt: "Checked against the Kerala holiday list", srcCalc: "Estimate until the moon is sighted",
     fromMaghrib: (tm, d) => `From Maghrib (${tm}): ${d}`,
     yama: "Yamagandam", gulika: "Gulika", prayer: "Prayer times",
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Bank holiday", daysAgo: (n) => `${n} days ago`, todayW: "today", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -188,23 +188,24 @@ function today() {
 }
 
 function hol() {
-  const bank = S.list === "bank";
-  const list = bank ? listed.bankList : P.holidays.filter((h) => h.date.startsWith("2027"));
+  // One list: the few days where banks and government offices differ carry a label.
+  const list = P.holidays.filter((h) => h.date.startsWith("2027"));
+  const bankOnly = listed.bankList.filter((b) => !list.some((h) => h.date === b.date)).map((b) => ({ ...b, bankOnly: true }));
   let cur = -1, out = "";
-  for (const h of list) {
+  for (const h of [...list, ...bankOnly].sort((x, y) => x.date.localeCompare(y.date))) {
     const m = P.mon(h.date);
     if (m !== cur) { out += `<h2 class="${S.lang === "ml" ? "ml" : ""}">${M(m)}</h2>`; cur = m; }
+    const tag = h.bankOnly ? `<em class="tag shut">${t().bankOnly}</em>` : P.bankClosed(h.date) ? "" : `<em class="tag">${t().bankOpen}</em>`;
     out += `<button class="row ${h.date < P.today ? "past" : ""}" data-goto="${h.date}">
       <time>${String(P.dom(h.date)).padStart(2, "0")}</time><span class="w">${S.lang === "en" ? P.wShort(P.wd(h.date), "en") : W(P.wd(h.date))}</span>
-      <span class="n">${P.esc(P.holName(h, S.lang))}${h.moon ? " *" : ""}</span></button>`;
+      <span class="n">${P.esc(P.holName(h, S.lang))}${h.moon ? " *" : ""} ${tag}</span></button>`;
   }
   const tips = listed.breaks.map((b) => {
     const leave = b.leave.length ? `${t().leave}: ${b.leave.map((d) => `${W(P.wd(d))} ${P.short(d, S.lang)}`).join(", ")}` : t().noLeave;
     return `<div class="tip"><b>${P.short(b.from, S.lang)} – ${P.short(b.to, S.lang)}</b><span class="d">${b.days}<small>${t().days}</small></span><span>${leave}</span></div>`;
   }).join("");
   return `<section class="list">
-    <h2 class="ht">${bank ? t().bankT : t().listTitle}</h2><p class="sub">${bank ? t().bankS : t().listSub(list.length)}</p>
-    <div class="calsw" role="radiogroup" aria-label="${t().listL}">${[["public", t().pub], ["bank", t().bankL]].map(([k, n]) => `<button role="radio" data-list="${k}" aria-checked="${S.list === k}">${n}</button>`).join("")}</div>
+    <h2 class="ht">${t().listTitle}</h2><p class="sub">${t().listSub(list.length)}</p>
     ${cta()}
     ${out}
     <p class="foot">${t().moon}</p>
@@ -326,7 +327,6 @@ function onClick(e) {
   const d = b.dataset;
   if (d.lang) { S.lang = d.lang; store.set("lang", S.lang); render(); }
   else if (d.cal) { S.cal = d.cal; store.set("cal", S.cal); render(); }
-  else if (d.list) { S.list = d.list; store.set("list", S.list); render(); }
   else if (d.feed) { S.feed = d.feed; S.copied = false; render(); scrollTo(0, 0); }
   else if ("copy" in d) {
     navigator.clipboard?.writeText(feedUrl(S.feed)).then(() => {
@@ -353,7 +353,7 @@ function onClick(e) {
 // Old links: ?date= ?view=today|list|planner ?month= ?type=bank ?subscribe=1
 function fromLink() {
   const q = new URLSearchParams(location.search);
-  if (q.get("type") === "bank") { S.list = "bank"; S.feed = "bank"; }
+  if (q.get("type") === "bank") S.feed = "bank";
   const view = q.get("view");
   if (view === "today") S.tab = "today";
   if (view === "list" || view === "planner" || q.get("type") === "bank") S.tab = "hol";
@@ -383,7 +383,7 @@ async function start() {
     tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
     sel: P.inRange(P.today) ? P.today : FIRST,
     q: "",
-    ym: null, list: store.get("list") === "bank" ? "bank" : "public", feed: "holidays", plat: platform(), copied: false,
+    ym: null, feed: "holidays", plat: platform(), copied: false,
     cal: P.calendars[store.get("cal")] ? store.get("cal") : "malayalam",
   };
   S.ym = clampMonth(S.sel);

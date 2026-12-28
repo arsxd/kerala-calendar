@@ -212,7 +212,6 @@ header { padding-top: calc(14px + env(safe-area-inset-top)); }
 .pad-sw { padding-top: calc(6px + env(safe-area-inset-top)); }
 .pray h3 { align-items: center; }
 .town { font: 600 14px var(--sans); color: var(--ink); background: var(--leaf); border: 1.5px solid var(--rule); border-radius: 999px; min-height: 40px; padding: 0 10px; max-width: 58%; }
-.list .calsw { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .boot { padding: 40px 18px; text-align: center; color: var(--ink-2); }
 .boot a { color: var(--red); font-weight: 700; }
@@ -274,3 +273,4 @@ header .find { margin-left: auto; margin-right: 8px; width: 44px; height: 44px; 
 .tag { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 1px 9px; background: #dcead9; color: #1f5a37; }
 .tag.shut { background: var(--red-soft); color: var(--red); }
 .none { padding: 24px 4px; color: var(--ink-2); }
+.row .tag { font-style: normal; white-space: nowrap; vertical-align: 1px; margin-left: 2px; }
