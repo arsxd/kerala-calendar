@@ -329,7 +329,7 @@ header #share:not([hidden]) + .find { margin-left: 6px; }
 .feedback button { min-height: 50px; margin-top: 8px; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 700; }
 .feedback button:disabled { opacity: .6; }
 .report button { color: var(--ink-2); font-weight: 600; text-decoration: underline; padding: 10px; min-height: 44px; }
-.popup .install.update { grid-template-columns: 1fr; }
+.install.update { grid-template-columns: 1fr; }
 
 /* Tool screens */
 .toolbar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 4px; margin: 0 -10px; padding: calc(6px + env(safe-area-inset-top)) 0 6px; background: var(--paper); border-bottom: 2px solid var(--ink); }
