@@ -9,266 +9,266 @@ X-WR-CALDESC:Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-P01@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 SUMMARY:Mannam Jayanthi
 DESCRIPTION:Public holiday for Kerala government offices.\nSaturday\, 02 Ja
  nuary 2027\nMalayalam 18-5-1202  ·  Saka 12-10-1948\n(day–month–year)
  \n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No
- . 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #1
+ . 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #1\n\nShare this c
+ alendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0103@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 03 Januar
  y 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0109@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 09 January 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 20
- 26 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ 26 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this cale
+ ndar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0110@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 10 Januar
  y 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0117@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 17 Januar
  y 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0124@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 24 Januar
  y 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P02@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 SUMMARY:Republic Day
 DESCRIPTION:Public holiday for Kerala government offices.\nTuesday\, 26 Jan
  uary 2027\nMalayalam 12-6-1202  ·  Saka 6-11-1948\n(day–month–year)\n
  \nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 
- 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #2
+ 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #2\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0131@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 31 Januar
  y 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0207@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 07 Februa
  ry 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0213@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 13 February 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2
- 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0214@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 14 Februa
  ry 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0221@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 21 Februa
  ry 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0228@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 28 Februa
  ry 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P03@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 SUMMARY:Maha Sivarathri
 DESCRIPTION:Public holiday for Kerala government offices.\nSaturday\, 06 Ma
  rch 2027\nMalayalam 22-7-1202  ·  Saka 15-12-1948\n(day–month–year)\n
  \nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 
- 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #3
+ 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #3\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0307@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 07 March 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P04@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 SUMMARY:Id-ul-Fitr (Ramzan) (moon-dependent)
@@ -276,105 +276,105 @@ DESCRIPTION:Date subject to change depending on the appearance of the Moon.
  \nPublic holiday for Kerala government offices.\nWednesday\, 10 March 2027
  \nMalayalam 26-7-1202  ·  Saka 19-12-1948\n(day–month–year)\n\nKerala
   Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/
- GAD\, 1 October 2026 · p. 2\, public holiday #4
+ GAD\, 1 October 2026 · p. 2\, public holiday #4\n\nShare this calendar or
+  view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0313@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 13 March 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026
-  · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calend
+ ar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0314@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 14 March 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0321@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 21 March 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P05@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 SUMMARY:Maundy Thursday
 DESCRIPTION:Public holiday for Kerala government offices.\nThursday\, 25 Ma
  rch 2027\nMalayalam 11-8-1202  ·  Saka 4-1-1949\n(day–month–year)\n\n
  Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22
- /2026/GAD\, 1 October 2026 · p. 2\, public holiday #5
+ /2026/GAD\, 1 October 2026 · p. 2\, public holiday #5\n\nShare this calen
+ dar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P06@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 SUMMARY:Good Friday
 DESCRIPTION:Public holiday for Kerala government offices.\nFriday\, 26 Marc
  h 2027\nMalayalam 12-8-1202  ·  Saka 5-1-1949\n(day–month–year)\n\nKe
  rala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2
- 026/GAD\, 1 October 2026 · p. 2\, public holiday #6
+ 026/GAD\, 1 October 2026 · p. 2\, public holiday #6\n\nShare this calenda
+ r or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W01@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 SUMMARY:Easter
@@ -382,225 +382,225 @@ DESCRIPTION:Kerala government offices closed · Sunday.\nAlready a closed d
  ay under the regular schedule.\nSunday\, 28 March 2027\nMalayalam 14-8-120
  2  ·  Saka 7-1-1949\n(day–month–year)\n\nKerala Gazette Extraordinary
   No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 
- · p. 3\, weekend occasion #1
+ · p. 3\, weekend occasion #1\n\nShare this calendar or view the Gazette\n
+ https://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0404@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 04 April 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0410@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 10 April 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026
-  · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calend
+ ar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0411@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 11 April 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P07@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 SUMMARY:Dr. B.R. Ambedkar Jayanthi
 DESCRIPTION:Public holiday for Kerala government offices.\nWednesday\, 14 A
  pril 2027\nMalayalam 31-8-1202  ·  Saka 24-1-1949\n(day–month–year)\n
  \nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 
- 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #7
+ 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #7\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P08@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 SUMMARY:Vishu
 DESCRIPTION:Public holiday for Kerala government offices.\nThursday\, 15 Ap
  ril 2027\nMalayalam 1-9-1202  ·  Saka 25-1-1949\n(day–month–year)\n\n
  Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22
- /2026/GAD\, 1 October 2026 · p. 2\, public holiday #8
+ /2026/GAD\, 1 October 2026 · p. 2\, public holiday #8\n\nShare this calen
+ dar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0418@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 18 April 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0425@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 25 April 
  2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P
- ) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ ) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P09@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 SUMMARY:May Day
 DESCRIPTION:Public holiday for Kerala government offices.\nSaturday\, 01 Ma
  y 2027\nMalayalam 17-9-1202  ·  Saka 11-2-1949\n(day–month–year)\n\nK
  erala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/
- 2026/GAD\, 1 October 2026 · p. 2\, public holiday #9
+ 2026/GAD\, 1 October 2026 · p. 2\, public holiday #9\n\nShare this calend
+ ar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0502@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 02 May 20
  27\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) 
- No. 22/2026/GAD\, 1 October 2026 · p. 2
+ No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view th
+ e Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0508@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 08 May 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 
- · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calenda
+ r or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0509@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 09 May 20
  27\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) 
- No. 22/2026/GAD\, 1 October 2026 · p. 2
+ No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view th
+ e Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0516@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 16 May 20
  27\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) 
- No. 22/2026/GAD\, 1 October 2026 · p. 2
+ No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view th
+ e Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P10@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
 SUMMARY:Id-ul-Ad’ha (Bakrid) (moon-dependent)
@@ -608,103 +608,103 @@ DESCRIPTION:Date subject to change depending on the appearance of the Moon.
  \nPublic holiday for Kerala government offices.\nMonday\, 17 May 2027\nMal
  ayalam 3-10-1202  ·  Saka 27-2-1949\n(day–month–year)\n\nKerala Gazet
  te Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 
- 1 October 2026 · p. 2\, public holiday #10
+ 1 October 2026 · p. 2\, public holiday #10\n\nShare this calendar or view
+  the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0523@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 23 May 20
  27\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) 
- No. 22/2026/GAD\, 1 October 2026 · p. 2
+ No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view th
+ e Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0530@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 30 May 20
  27\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) 
- No. 22/2026/GAD\, 1 October 2026 · p. 2
+ No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view th
+ e Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0606@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 06 June 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0612@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 12 June 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 
- · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calenda
+ r or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0613@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270613
 DTEND;VALUE=DATE:20270614
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 13 June 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P11@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 SUMMARY:Muharram (moon-dependent)
@@ -712,189 +712,189 @@ DESCRIPTION:Date subject to change depending on the appearance of the Moon.
  \nPublic holiday for Kerala government offices.\nTuesday\, 15 June 2027\nM
  alayalam 32-10-1202  ·  Saka 25-3-1949\n(day–month–year)\n\nKerala Ga
  zette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD
- \, 1 October 2026 · p. 2\, public holiday #11
+ \, 1 October 2026 · p. 2\, public holiday #11\n\nShare this calendar or v
+ iew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0620@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 20 June 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0627@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270627
 DTEND;VALUE=DATE:20270628
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 27 June 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0704@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 04 July 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0710@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270711
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 10 July 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 
- · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calenda
+ r or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0711@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 11 July 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0718@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 18 July 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0725@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 25 July 2
  027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P)
-  No. 22/2026/GAD\, 1 October 2026 · p. 2
+  No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view t
+ he Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0801@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 01 August
   2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (
- P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view
+  the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P12@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 SUMMARY:Karkadaka Vavu
 DESCRIPTION:Public holiday for Kerala government offices.\nMonday\, 02 Augu
  st 2027\nMalayalam 17-12-1202  ·  Saka 11-5-1949\n(day–month–year)\n\
  nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 2
- 2/2026/GAD\, 1 October 2026 · p. 2\, public holiday #12
+ 2/2026/GAD\, 1 October 2026 · p. 2\, public holiday #12\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0808@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270809
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 08 August
   2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (
- P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view
+  the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W02@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
 SUMMARY:Milad-i-Sherif (Birthday of Prophet Muhammed)
@@ -902,18 +902,18 @@ DESCRIPTION:Kerala government offices closed · Second Saturday.\nAlready a
   closed day under the regular schedule.\nSaturday\, 14 August 2027\nMalaya
  lam 29-12-1202  ·  Saka 23-5-1949\n(day–month–year)\n\nKerala Gazette
   Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 
- October 2026 · p. 3\, weekend occasion #2
+ October 2026 · p. 3\, weekend occasion #2\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W03@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 SUMMARY:Independence Day
@@ -921,105 +921,105 @@ DESCRIPTION:Kerala government offices closed · Sunday.\nAlready a closed d
  ay under the regular schedule.\nSunday\, 15 August 2027\nMalayalam 30-12-1
  202  ·  Saka 24-5-1949\n(day–month–year)\n\nKerala Gazette Extraordin
  ary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 202
- 6 · p. 3\, weekend occasion #3
+ 6 · p. 3\, weekend occasion #3\n\nShare this calendar or view the Gazette
+ \nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0822@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270822
 DTEND;VALUE=DATE:20270823
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 22 August
   2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (
- P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view
+  the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P13@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270825
 SUMMARY:Sreekrishna Jayanthi
 DESCRIPTION:Public holiday for Kerala government offices.\nTuesday\, 24 Aug
  ust 2027\nMalayalam 7-1-1203  ·  Saka 2-6-1949\n(day–month–year)\n\nK
  erala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/
- 2026/GAD\, 1 October 2026 · p. 2\, public holiday #13
+ 2026/GAD\, 1 October 2026 · p. 2\, public holiday #13\n\nShare this calen
+ dar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P14@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 SUMMARY:Ayyan Kali Jayanthi
 DESCRIPTION:Public holiday for Kerala government offices.\nSaturday\, 28 Au
  gust 2027\nMalayalam 11-1-1203  ·  Saka 6-6-1949\n(day–month–year)\n\
  nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 2
- 2/2026/GAD\, 1 October 2026 · p. 2\, public holiday #14
+ 2/2026/GAD\, 1 October 2026 · p. 2\, public holiday #14\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0829@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 29 August
   2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (
- P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or view
+  the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0905@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 05 Septem
  ber 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
- . (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ . (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or v
+ iew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W04@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
 SUMMARY:First Onam
@@ -1027,18 +1027,18 @@ DESCRIPTION:Kerala government offices closed · Second Saturday.\nAlready a
   closed day under the regular schedule.\nSaturday\, 11 September 2027\nMal
  ayalam 25-1-1203  ·  Saka 20-6-1949\n(day–month–year)\n\nKerala Gazet
  te Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 
- 1 October 2026 · p. 3\, weekend occasion #4
+ 1 October 2026 · p. 3\, weekend occasion #4\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W05@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 SUMMARY:Thiruvonam
@@ -1046,159 +1046,159 @@ DESCRIPTION:Kerala government offices closed · Sunday.\nAlready a closed d
  ay under the regular schedule.\nSunday\, 12 September 2027\nMalayalam 26-1
  -1203  ·  Saka 21-6-1949\n(day–month–year)\n\nKerala Gazette Extraord
  inary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 2
- 026 · p. 3\, weekend occasion #5
+ 026 · p. 3\, weekend occasion #5\n\nShare this calendar or view the Gazet
+ te\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P15@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
 SUMMARY:Third Onam
 DESCRIPTION:Public holiday for Kerala government offices.\nMonday\, 13 Sept
  ember 2027\nMalayalam 27-1-1203  ·  Saka 22-6-1949\n(day–month–year)\
  n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No.
-  22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #15
+  22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #15\n\nShare this c
+ alendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P16@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
 SUMMARY:Fourth Onam
 DESCRIPTION:Public holiday for Kerala government offices.\nTuesday\, 14 Sep
  tember 2027\nMalayalam 28-1-1203  ·  Saka 23-6-1949\n(day–month–year)
  \n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No
- . 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #16
+ . 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #16\n\nShare this 
+ calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P17@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 SUMMARY:Sree Narayana Guru Jayanthi
 DESCRIPTION:Public holiday for Kerala government offices.\nWednesday\, 15 S
  eptember 2027\nMalayalam 29-1-1203  ·  Saka 24-6-1949\n(day–month–yea
  r)\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) 
- No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #17
+ No. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #17\n\nShare thi
+ s calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0919@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270920
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 19 Septem
  ber 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
- . (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ . (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or v
+ iew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P18@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270923
 SUMMARY:Sree Narayana Guru Samadhi
 DESCRIPTION:Public holiday for Kerala government offices.\nWednesday\, 22 S
  eptember 2027\nMalayalam 5-2-1203  ·  Saka 31-6-1949\n(day–month–year
  )\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) N
- o. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #18
+ o. 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #18\n\nShare this
+  calendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0926@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 26 Septem
  ber 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
- . (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ . (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or v
+ iew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P19@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 SUMMARY:Gandhi Jayanthi
 DESCRIPTION:Public holiday for Kerala government offices.\nSaturday\, 02 Oc
  tober 2027\nMalayalam 15-2-1203  ·  Saka 10-7-1949\n(day–month–year)\
  n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No.
-  22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #19
+  22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #19\n\nShare this c
+ alendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1003@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 03 Octobe
  r 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W06@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
 SUMMARY:Mahanavami
@@ -1206,18 +1206,18 @@ DESCRIPTION:Kerala government offices closed · Second Saturday.\nAlready a
   closed day under the regular schedule.\nSaturday\, 09 October 2027\nMalay
  alam 22-2-1203  ·  Saka 17-7-1949\n(day–month–year)\n\nKerala Gazette
   Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 
- October 2026 · p. 3\, weekend occasion #6
+ October 2026 · p. 3\, weekend occasion #6\n\nShare this calendar or view 
+ the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W07@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 SUMMARY:Vijayadasami
@@ -1225,267 +1225,267 @@ DESCRIPTION:Kerala government offices closed · Sunday.\nAlready a closed d
  ay under the regular schedule.\nSunday\, 10 October 2027\nMalayalam 23-2-1
  203  ·  Saka 18-7-1949\n(day–month–year)\n\nKerala Gazette Extraordin
  ary No. 2800\, 18 October 2026 · G.O. (P) No. 22/2026/GAD\, 1 October 202
- 6 · p. 3\, weekend occasion #7
+ 6 · p. 3\, weekend occasion #7\n\nShare this calendar or view the Gazette
+ \nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1017@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271017
 DTEND;VALUE=DATE:20271018
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 17 Octobe
  r 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1024@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 24 Octobe
  r 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P20@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271029
 SUMMARY:Deepavali
 DESCRIPTION:Public holiday for Kerala government offices.\nThursday\, 28 Oc
  tober 2027\nMalayalam 11-3-1203  ·  Saka 6-8-1949\n(day–month–year)\n
  \nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No. 
- 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #20
+ 22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #20\n\nShare this ca
+ lendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1031@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 31 Octobe
  r 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. 
- (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vie
+ w the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1107@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 07 Novemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1113@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271114
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 13 November 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2
- 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1114@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 14 Novemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1121@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271121
 DTEND;VALUE=DATE:20271122
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 21 Novemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1128@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271128
 DTEND;VALUE=DATE:20271129
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 28 Novemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1205@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271205
 DTEND;VALUE=DATE:20271206
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 05 Decemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1211@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
 SUMMARY:Second Saturday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Second Saturday.\nSaturday\
  , 11 December 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2
- 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+ 026 · G.O. (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this cal
+ endar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1212@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271212
 DTEND;VALUE=DATE:20271213
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 12 Decemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1219@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271219
 DTEND;VALUE=DATE:20271220
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 19 Decemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P21@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 SUMMARY:Christmas
 DESCRIPTION:Public holiday for Kerala government offices.\nSaturday\, 25 De
  cember 2027\nMalayalam 9-5-1203  ·  Saka 4-10-1949\n(day–month–year)\
  n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O. (P) No.
-  22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #21
+  22/2026/GAD\, 1 October 2026 · p. 2\, public holiday #21\n\nShare this c
+ alendar or view the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1226@arsxd.github.io
-DTSTAMP:20261228T074711Z
-SEQUENCE:0
+DTSTAMP:20261228T081754Z
+SEQUENCE:1
 DTSTART;VALUE=DATE:20271226
 DTEND;VALUE=DATE:20271227
 SUMMARY:Sunday · Kerala offices closed
 DESCRIPTION:Kerala government offices closed · Sunday.\nSunday\, 26 Decemb
  er 2027\n\nKerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O.
-  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2
+  (P) No. 22/2026/GAD\, 1 October 2026 · p. 2\n\nShare this calendar or vi
+ ew the Gazette\nhttps://github.com/arsxd/kerala-holidays
 LOCATION:Kerala\, India
-URL:https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYea
- r=2026&req=3
+URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED

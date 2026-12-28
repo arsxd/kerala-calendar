@@ -33,7 +33,10 @@ for key, count in dict(holidays=28, office=85, restricted=3, delhi=1, complete=8
         assert item["STATUS"] == ("TENTATIVE" if day in moon else "CONFIRMED")
         assert uids.setdefault(day, str(item["UID"])) == str(item["UID"])
         assert str(item["SUMMARY"]) == row["Subject"] == by_day[day]["title"]
-        assert str(item["DESCRIPTION"]) == by_day[day]["description"]
+        repo = "https://github.com/arsxd/kerala-holidays"
+        assert str(item["URL"]) == repo
+        assert str(item["DESCRIPTION"]) == row["Description"] == by_day[day]["description"]
+        assert row["Description"].endswith(repo) and "compose.kerala.gov.in" not in row["Description"]
         assert row["Start Date"] == row["End Date"] == day.strftime("%m/%d/%Y")
         assert row["All Day Event"] == "True"
     print(key, count)

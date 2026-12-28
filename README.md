@@ -1,6 +1,6 @@
 # Kerala Holidays
 
-**[Open the website](https://arsxd.github.io/kerala-holidays/)** · [Subscribe to all published years](https://arsxd.github.io/kerala-holidays/feeds/holidays.ics) · [Add another year](#add-another-year)
+**[Open the website](https://arsxd.github.io/kerala-holidays/)** · [Subscribe to all published years](https://arsxd.github.io/kerala-holidays/feeds/holidays.ics) · [2027 Gazette PDF](https://kppha.in/uploads/downloads/Govt%20of%20Keralam%20-%20Public%20Holidays%20-2027.pdf) · [Add another year](#add-another-year)
 
 Use the website to search by name, filter by month, download individual events and plan breaks with or without a day of leave. Choose the calendar type before selecting **Add to calendar**. Month and search filters affect the list only.
 
@@ -41,7 +41,7 @@ https://arsxd.github.io/kerala-holidays/feeds/holidays.ics
 
 Subscriptions can pick up edits published here. There is no automatic monitoring of government orders. Client refresh timing and support for GitHub raw links may vary.
 
-ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each description cites the Gazette page and includes Malayalam and Saka dates where supplied. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
+ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. Each description cites the Gazette page and includes Malayalam and Saka dates where supplied. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
 
 ![Year planner with monthly lists of Kerala holidays](2027/planner.svg)
 
@@ -49,7 +49,7 @@ ICS events use all-day dates, stable identifiers, free availability and no embed
 
 Independent transcription of **Kerala Gazette Extraordinary, Vol. XV, No. 2800**, published 18 October 2026. Government of Keralam, General Administration (Co-ordination) Department, G.O. (P) No. 22/2026/GAD dated 1 October 2026. The schedule covers government public offices. Bank, school and private employer schedules may differ.
 
-[Gazette QR link](https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYear=2026&req=3) · [COMPOSE portal](https://compose.kerala.gov.in/). The QR link returned HTML during preparation. The supplied PDF was used for transcription. Its digital signature and subsequent amendments have not been independently verified.
+[Read the original 2027 notification (PDF, KPPHA)](https://kppha.in/uploads/downloads/Govt%20of%20Keralam%20-%20Public%20Holidays%20-2027.pdf) · [Gazette QR link](https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYear=2026&req=3) · [COMPOSE portal](https://compose.kerala.gov.in/). The KPPHA copy matches the supplied PDF byte for byte. The government QR link returned HTML during preparation. Its digital signature and subsequent amendments have not been independently verified.
 
 Source PDF SHA-256: `fe93e10e72d8cb37b105db8e6d135984a0e3d6daea78421891cc0ea8757a4994`
 
@@ -68,7 +68,7 @@ The source rows use P for page 2 public holidays, W for page 3 weekend occasions
 ## Add another year
 
 1. Wait for the new Gazette. Create `data/2028.csv` using the same column names as `data/2027.csv`. Enter that year's verified dates, weekday abbreviations and unique row IDs. Use `yes` only for dates flagged by the Gazette and leave other moon cells empty. Quote CSV fields containing commas.
-2. Add a "2028" object to `data/years.json`. Set the actual source, link, UTC timestamp in YYYYMMDDTHHMMSSZ format, sequence 0 and verified regular closure rules. Review page numbers, categories, eligibility, weekend rules and wording in build.py if the Gazette format changes.
+2. Add a "2028" object to `data/years.json`. Set the actual source, government QR link, optional verified PDF link (`pdf_url`), UTC timestamp in YYYYMMDDTHHMMSSZ format, sequence 0 and verified regular closure rules. Review page numbers, categories, eligibility, weekend rules and wording in build.py if the Gazette format changes.
 3. Run `python3 build.py` and `uv run --with icalendar==7.3.3 verify.py`. Compare all generated dates and counts with the Gazette. Preview with `python3 -m http.server 8000` and check the year selector at http://localhost:8000/.
 4. Commit the data, annual folder and feeds together. Push to main. GitHub Pages serves the new year at the existing subscription URLs. Check the live files after deployment. The print edition is specific to 2027.
 5. For a correction, retain the row ID, increment that year's sequence and update its timestamp. A new build refreshes the whole year's metadata. Subscription clients control refresh timing. People who previously subscribed to the 2027-only file should replace it with the rolling subscription.

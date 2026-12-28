@@ -5,6 +5,7 @@ import json
 from datetime import date, timedelta
 from pathlib import Path
 
+REPOSITORY = "https://github.com/arsxd/kerala-holidays"
 YEARS = json.loads(Path("data/years.json").read_text(encoding="utf8"))
 OUT = Path("2027")  # Original print edition
 KINDS = dict(P="Public holiday", W="Weekend occasion", R="Restricted holiday",
@@ -68,6 +69,7 @@ def records(year=2027):
         if kind in "PWR":
             ref += f", {KINDS[kind].lower()} #{int(r['id'][1:])}"
         notes.append(f"\n{meta['source']} · {ref}")
+        notes.append(f"\nShare this calendar or view the Gazette\n{REPOSITORY}")
         yield dict(id=r["id"], date=str(day), weekday=day.strftime("%A"), name=r["name"],
                    title=title, category=KINDS[kind], regular_closure=closure or None,
                    moon_dependent=bool(r.get("moon")), eligibility=r.get("eligibility") or None,
@@ -106,13 +108,13 @@ def export(key, label, events, year=None):
             meta = YEARS[str(d.year)]
             location = "New Delhi, India" if r["id"][0] == "D" else "Kerala, India"
             writer.writerow([r["title"], d.strftime("%m/%d/%Y"), d.strftime("%m/%d/%Y"),
-                             "True", r["description"] + "\n" + meta["url"], location])
+                             "True", r["description"], location])
             lines.extend(["BEGIN:VEVENT", f"UID:{d.year}-{r['id']}@arsxd.github.io",
                           f"DTSTAMP:{meta['timestamp']}", f"SEQUENCE:{meta['sequence']}",
                           f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                           f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
                           "SUMMARY:" + escape(r["title"]), "DESCRIPTION:" + escape(r["description"]),
-                          "LOCATION:" + escape(location), "URL:" + meta["url"],
+                          "LOCATION:" + escape(location), "URL:" + REPOSITORY,
                           "CATEGORIES:Kerala," + r["category"], "TRANSP:TRANSPARENT",
                           "STATUS:" + ("TENTATIVE" if r["moon_dependent"] else "CONFIRMED"),
                           "END:VEVENT"])

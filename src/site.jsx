@@ -80,7 +80,9 @@ async function load() {
       : 1;
   $("pdf").hidden = year !== "2027";
   $("citation").textContent = data.source;
-  $("gazette").href = data.qr_url;
+  const pdf = years[year].pdf_url;
+  $("gazette").href = pdf || data.qr_url;
+  $("gazette").textContent = pdf ? "Gazette PDF ↗" : "Gazette portal ↗";
   $("json").href = year + "/calendar.json";
   $("month").value = $("search").value = "";
   render();
