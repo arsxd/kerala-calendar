@@ -5,11 +5,11 @@ const $ = (id) => document.getElementById(id);
 const dialog = document.querySelector("dialog");
 const base = "https://arsxd.github.io/kerala-holidays/";
 const kinds = {
-  holidays: "PW",
+  holidays: "PWF",
   office: "PWC",
   restricted: "R",
   delhi: "D",
-  complete: "PWRDC",
+  complete: "PWRDCF",
 };
 const date = (iso) => new Date(iso + "T00:00:00Z");
 const format = (d, opts) =>
@@ -45,7 +45,7 @@ async function read(url) {
   if (!result.ok) throw Error(url);
   return result.json();
 }
-async function load() {
+async function load(targetMonth) {
   const chosen = $("year").value;
   const next = await read(chosen + "/calendar.json");
   const raw = await (await fetch(chosen + "/complete.ics")).text();
@@ -54,7 +54,7 @@ async function load() {
   next.single = {};
   for (const event of next.events) {
     const block = blocks.find((b) =>
-      b.includes("UID:" + chosen + "-" + event.id + "@"),
+      b.includes("DTSTART;VALUE=DATE:" + event.date.replaceAll("-", "")),
     );
     if (!block) throw Error(event.id);
     next.single[event.id] = [
@@ -71,6 +71,11 @@ async function load() {
   if (chosen !== $("year").value) return;
   year = chosen;
   data = next;
+  const page = new URL(location.href);
+  if (page.searchParams.get("year") || targetMonth) {
+    page.searchParams.set("year", year);
+    history.replaceState(null, "", page);
+  }
   const today = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     year: "numeric",
@@ -80,6 +85,16 @@ async function load() {
     today.find((p) => p.type === "year").value === year
       ? Number(today.find((p) => p.type === "month").value)
       : 1;
+  if (targetMonth) month = targetMonth;
+  const partial = years[year].fixed_only;
+  $("partial").hidden = !partial;
+  $("partial").textContent = year + " · Fixed dates only. Office closures are unverified.";
+  $("gazette").hidden = Boolean(partial);
+  for (const option of $("type").options)
+    option.disabled = !!partial && option.value !== "holidays";
+  if (partial) $("type").value = "holidays";
+  $("type").options[0].text = partial ? "Fixed dates" : "Named holidays";
+  $("type").disabled = !!partial;
   $("pdf").hidden = year !== "2027";
   $("citation").textContent = data.source;
   const pdf = years[year].pdf_url;
@@ -193,7 +208,9 @@ function render() {
   }
   if (!matches.length)
     $("list").innerHTML =
-      monthly && !query
+      monthly && !query && years[year].fixed_only
+        ? "<p>No fixed dates this month. Open List to see the full selection.</p>"
+        : monthly && !query
         ? "<p>No entries this month for this calendar.</p>"
         : "<p>No matching dates. Try another month or clear the search.</p>";
 }
@@ -210,7 +227,9 @@ function subscribe() {
     year +
     ". Includes the whole calendar, regardless of search or month.</p>" +
     "<strong>Subscribe for all years</strong><small>Includes " +
-    Object.keys(years).join(", ") +
+    Object.keys(years)
+      .filter(y => !years[y].fixed_only || kinds[key].includes("F"))
+      .map(y => years[y].fixed_only ? y + " (fixed dates only)" : y).join(", ") +
     ". Future years appear here once we add the published dates. Refresh timing depends on your app.</small>" +
     '<a class="button primary" href="' +
     url.replace("https:", "webcal:") +
@@ -241,7 +260,7 @@ function subscribe() {
 }
 function plan() {
   if (!data) return;
-  const named = data.events.filter((e) => "PW".includes(e.id[0]));
+  const named = data.events.filter((e) => "PWF".includes(e.id[0]));
   const byDate = new Map(named.map((e) => [e.date, e]));
   const days = [];
   for (
@@ -311,8 +330,13 @@ async function init() {
       .reverse()
       .map((y) => new Option(y, y)),
   );
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("year");
+  if (params.get("view") === "list") view = "list";
+  $("year").value = Object.hasOwn(years,requested) ? requested :
+    Object.keys(years).filter(y => !years[y].fixed_only).sort().at(-1);
   await load();
-  $("year").onchange = () => load().catch(failed);
+  $("year").onchange = () => load(month).catch(failed);
   $("filterToggle").onclick = () => {
     const toggle = $("filterToggle");
     const open = toggle.getAttribute("aria-expanded") === "true";
@@ -343,6 +367,14 @@ const icon = (path) => (
 );
 function changeMonth(offset) {
   month = ((month - 1 + offset + 12) % 12) + 1;
+  if ((offset === 1 && month === 1) || (offset === -1 && month === 12)) {
+    const adjacent = String(Number(year) + offset);
+    if (years[adjacent]) {
+      $("year").value = adjacent;
+      load(month).catch(failed);
+      return;
+    }
+  }
   $("search").value = "";
   render();
 }
@@ -403,6 +435,10 @@ function controls() {
         $("month").value = $("search").value = "";
         if (v === "breaks") $("type").value = "holidays";
         view = v;
+        const url = new URL(location.href);
+        if (v === "list") url.searchParams.set("view", "list");
+        else url.searchParams.delete("view");
+        history.replaceState(null, "", url);
         render();
       }}
       options={[

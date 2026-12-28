@@ -6,7 +6,8 @@ COLOR:red
 X-APPLE-CALENDAR-COLOR:#FF0000
 NAME:Kerala · Holidays
 X-WR-CALNAME:Kerala · Holidays
-X-WR-CALDESC:Kerala government holidays · All published years
+X-WR-CALDESC:Kerala government holidays · All published years · 2028 fixe
+ d dates only
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-P01@arsxd.github.io
@@ -572,6 +573,150 @@ DESCRIPTION:ക്രിസ്തുമസ്\nPublic holiday for Kerala go
 LOCATION:Kerala\, India
 URL:https://github.com/arsxd/kerala-holidays
 CATEGORIES:Kerala,Public holiday
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0102@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280102
+DTEND;VALUE=DATE:20280103
+COLOR:red
+SUMMARY:Mannam Jayanthi
+DESCRIPTION:മന്നത്ത് പത്മനാഭന്റെ ജ
+ ന്മദിനം\nSunday\, 02 January 2028\n2028 fixed-date observanc
+ es only. Kerala government office closures have not been verified for 2028
+ .\n\nShare this calendar\nhttps://github.com/arsxd/kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0126@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+COLOR:red
+SUMMARY:Republic Day
+DESCRIPTION:റിപ്പബ്ലിക് ദിനം\nWednesday\, 26 
+ January 2028\n2028 fixed-date observances only. Kerala government office c
+ losures have not been verified for 2028.\n\nShare this calendar\nhttps://g
+ ithub.com/arsxd/kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0414@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280414
+DTEND;VALUE=DATE:20280415
+COLOR:red
+SUMMARY:Dr. B.R. Ambedkar Jayanthi
+DESCRIPTION:ഡോ. ബി. ആർ. അംബേദ്കർ ജയന്
+ തി\nFriday\, 14 April 2028\n2028 fixed-date observances only. Kerala g
+ overnment office closures have not been verified for 2028.\n\nShare this c
+ alendar\nhttps://github.com/arsxd/kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0501@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280501
+DTEND;VALUE=DATE:20280502
+COLOR:red
+SUMMARY:May Day
+DESCRIPTION:മേയ് ദിനം\nMonday\, 01 May 2028\n2028 fixed-dat
+ e observances only. Kerala government office closures have not been verifi
+ ed for 2028.\n\nShare this calendar\nhttps://github.com/arsxd/kerala-holid
+ ays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0815@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280815
+DTEND;VALUE=DATE:20280816
+COLOR:red
+SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
+DESCRIPTION:സ്വാതന്ത്ര്യദിനം\nTuesday\, 15 
+ August 2028\n2028 fixed-date observances only. Kerala government office cl
+ osures have not been verified for 2028.\n\nShare this calendar\nhttps://gi
+ thub.com/arsxd/kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F0828@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20280828
+DTEND;VALUE=DATE:20280829
+COLOR:red
+SUMMARY:Ayyan Kali Jayanthi
+DESCRIPTION:അയ്യൻ കാളി ജന്മദിനം\nMonday\,
+  28 August 2028\n2028 fixed-date observances only. Kerala government offic
+ e closures have not been verified for 2028.\n\nShare this calendar\nhttps:
+ //github.com/arsxd/kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F1002@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281002
+DTEND;VALUE=DATE:20281003
+COLOR:red
+SUMMARY:Gandhi Jayanthi
+DESCRIPTION:ഗാന്ധി ജയന്തി\nMonday\, 02 October 2028
+ \n2028 fixed-date observances only. Kerala government office closures have
+  not been verified for 2028.\n\nShare this calendar\nhttps://github.com/ar
+ sxd/kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2028-F1225@arsxd.github.io
+DTSTAMP:20261228T083452Z
+SEQUENCE:0
+DTSTART;VALUE=DATE:20281225
+DTEND;VALUE=DATE:20281226
+COLOR:red
+SUMMARY:Christmas
+DESCRIPTION:ക്രിസ്തുമസ്\nMonday\, 25 December 2028\n2
+ 028 fixed-date observances only. Kerala government office closures have no
+ t been verified for 2028.\n\nShare this calendar\nhttps://github.com/arsxd
+ /kerala-holidays
+LOCATION:Kerala\, India
+URL:https://github.com/arsxd/kerala-holidays
+CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT

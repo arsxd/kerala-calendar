@@ -649,3 +649,9 @@ summary {
     height: 32px;
   }
 }
+#partial {
+  color: #7c4010;
+  font-size: 14px;
+  font-weight: 550;
+  margin-bottom: 10px;
+}

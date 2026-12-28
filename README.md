@@ -4,6 +4,12 @@
 
 Use the website to search by name, filter by month, download individual events and plan breaks with or without a day of leave. Choose the calendar type before selecting **Add to calendar**. Month and search filters affect the list only.
 
+## 2028 fixed dates
+
+[View all eight dates](https://arsxd.github.io/kerala-holidays/?year=2028&view=list) · [Download 2028 ICS](https://arsxd.github.io/kerala-holidays/2028/holidays.ics)
+
+The Holidays and Complete rolling feeds include eight fixed Gregorian observances carried forward from 2027. The 2028 dates mark the occasions only. Government office closures, restricted holidays, movable festivals and local exceptions await the 2028 Gazette. The office, restricted and Delhi feeds still cover 2027 only.
+
 ## 2027 edition
 
 [Download the 28 named holidays](https://raw.githubusercontent.com/arsxd/kerala-holidays/main/2027/holidays.ics) · [Print the A4 planner](output/pdf/kerala-2027.pdf) · [Browse the data](data/2027.csv)
@@ -70,8 +76,8 @@ The source rows use P for page 2 public holidays, W for page 3 weekend occasions
 ## Add another year
 
 1. Wait for the new Gazette. Create `data/2028.csv` using the same column names as `data/2027.csv`. Enter that year's verified dates, weekday abbreviations and unique row IDs. Use `yes` only for dates flagged by the Gazette and leave other moon cells empty. Quote CSV fields containing commas.
-2. Add a "2028" object to `data/years.json`. Set the actual source, government QR link, optional verified PDF link (`pdf_url`), UTC timestamp in YYYYMMDDTHHMMSSZ format, sequence 0 and verified regular closure rules. Review page numbers, categories, eligibility, weekend rules and wording in build.py if the Gazette format changes.
-3. Run `python3 build.py` and `uv run --with icalendar==7.3.3 verify.py`. Compare all generated dates and counts with the Gazette. Preview with `python3 -m http.server 8000` and check the year selector at http://localhost:8000/.
+2. Replace the "2028" object in `data/years.json`, removing `fixed_only`. Set the actual source, government QR link, optional verified PDF link (`pdf_url`), UTC timestamp in YYYYMMDDTHHMMSSZ format, sequence 1 for the first full 2028 edition and verified regular closure rules. Review page numbers, categories, eligibility, weekend rules and wording in build.py if the Gazette format changes.
+3. Keep existing fixed-date English names or update the FIXED mapping to preserve event UIDs. Run `python3 build.py` and `uv run --with icalendar==7.3.3 verify.py`. Compare all generated dates and counts with the Gazette. Preview with `python3 -m http.server 8000` and check the year selector at http://localhost:8000/.
 4. Commit the data, annual folder and feeds together. Push to main. GitHub Pages serves the new year at the existing subscription URLs. Check the live files after deployment. The print edition is specific to 2027.
 5. For a correction, retain the row ID, increment that year's sequence and update its timestamp. A new build refreshes the whole year's metadata. Subscription clients control refresh timing. People who previously subscribed to the 2027-only file should replace it with the rolling subscription.
 

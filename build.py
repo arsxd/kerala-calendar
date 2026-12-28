@@ -19,8 +19,38 @@ FEEDS = {
 }
 
 
+# Gregorian observances, independent of a year's office closure schedule.
+FIXED = {
+    "Mannam Jayanthi": "01-02",
+    "Republic Day": "01-26",
+    "Dr. B.R. Ambedkar Jayanthi": "04-14",
+    "May Day": "05-01",
+    "Independence Day": "08-15",
+    "Ayyan Kali Jayanthi": "08-28",
+    "Gandhi Jayanthi": "10-02",
+    "Christmas": "12-25",
+}
+
+
+def fixed_records(year):
+    for original in records(2027):
+        name = original["name"]
+        if name not in FIXED:
+            continue
+        day = date.fromisoformat(f"{year}-{FIXED[name]}")
+        assert original["date"][5:] == FIXED[name]
+        notes = [original["malayalam_name"], f"{day:%A, %d %B %Y}",
+                 YEARS[str(year)]["source"], f"\nShare this calendar\n{REPOSITORY}"]
+        yield dict(original, id=f"F{day:%m%d}", date=str(day), weekday=day.strftime("%A"),
+                   category="Fixed-date observance", regular_closure=None,
+                   malayalam=None, saka=None, reference=None, description="\n".join(notes))
+
+
 def records(year=2027):
     meta = YEARS[str(year)]
+    if meta.get("fixed_only"):
+        yield from fixed_records(year)
+        return
     if set(meta["regular"]) != {"Sunday", "Second Saturday"}:
         raise ValueError("Review weekly rules before publishing this year")
     with open(f"data/{year}.csv", encoding="utf8") as f:
@@ -102,6 +132,12 @@ def export(key, label, events, year=None):
     out = Path(str(year)) if year else Path("feeds")
     out.mkdir(exist_ok=True)
     source = YEARS[str(year)]["source"] if year else "Kerala government holidays · All published years"
+    if year and YEARS[str(year)].get("fixed_only"):
+        label = "Fixed dates"
+    if not year and key in ("holidays", "complete"):
+        for y, meta in YEARS.items():
+            if meta.get("fixed_only"):
+                source += f" · {y} fixed dates only"
     name = f"Kerala · {label}" + (f" {year}" if year else "")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//arsxd//Kerala Holidays//EN",
              "CALSCALE:GREGORIAN", "COLOR:red", "X-APPLE-CALENDAR-COLOR:#FF0000",
@@ -116,7 +152,10 @@ def export(key, label, events, year=None):
             location = "New Delhi, India" if r["id"][0] == "D" else "Kerala, India"
             writer.writerow([r["title"], d.strftime("%m/%d/%Y"), d.strftime("%m/%d/%Y"),
                              "True", r["description"], location])
-            lines.extend(["BEGIN:VEVENT", f"UID:{d.year}-{r['id']}@arsxd.github.io",
+            uid = r["id"]
+            if d.year >= 2028 and r["name"] in FIXED:
+                uid = "F" + FIXED[r["name"]].replace("-", "")
+            lines.extend(["BEGIN:VEVENT", f"UID:{d.year}-{uid}@arsxd.github.io",
                           f"DTSTAMP:{meta['timestamp']}", f"SEQUENCE:{meta['sequence']}",
                           f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                           f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
@@ -131,6 +170,10 @@ def export(key, label, events, year=None):
 
 def publish(events, year=None):
     for key, (label, kinds, count) in FEEDS.items():
+        if key in ("holidays", "complete"):
+            kinds += "F"
+        elif year and YEARS[str(year)].get("fixed_only"):
+            continue
         selected = [r for r in events if r["id"][0] in kinds]
         if year == 2027:
             assert len(selected) == count
@@ -142,7 +185,7 @@ if __name__ == "__main__":
     for year, meta in sorted(YEARS.items()):
         rows = list(records(int(year)))
         publish(rows, int(year))
-        data = dict(source=meta["source"], qr_url=meta["url"], era_date_format="day-month-year", events=rows)
+        data = dict(source=meta["source"], qr_url=meta.get("url"), era_date_format="day-month-year", events=rows)
         (Path(year) / "calendar.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf8")
         all_rows.extend(rows)
     publish(all_rows)

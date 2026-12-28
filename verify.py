@@ -58,7 +58,9 @@ for key in feeds:
         parsed = Calendar.from_ical(path.read_bytes())
         return [e.to_ical() for e in parsed.walk("VEVENT")]
 
-    annual = [event for y in sorted(years) for event in components(Path(y, key+".ics"))]
+    annual = [event for y in sorted(years)
+              if not years[y].get("fixed_only") or key in ("holidays", "complete")
+              for event in components(Path(y, key+".ics"))]
     rolling = components(Path("feeds", key+".ics"))
     assert annual == rolling
     ids = [line for event in rolling for line in event.splitlines() if line.startswith(b"UID:")]
@@ -89,3 +91,12 @@ assert {n for n,e in named.items() if any("\u0d00" <= c <= "\u0d7f" for c in e["
     "Good Friday", "Maundy Thursday", "Independence Day"
 }
 print("All 32 Malayalam descriptions and selective title rules checked")
+
+if years.get("2028", {}).get("fixed_only"):
+    fixed = json.loads(Path("2028/calendar.json").read_text(encoding="utf8"))["events"]
+    assert len(fixed) == 8
+    for e in fixed:
+        assert e["date"] == "2028-" + named[e["name"]]["date"][5:]
+        assert not any(e[k] for k in ("malayalam", "saka", "regular_closure", "moon_dependent", "reference"))
+        assert e["weekday"] == date.fromisoformat(e["date"]).strftime("%A")
+    assert any(e["date"] == "2028-08-15" and e["name"] == "Independence Day" for e in fixed)
