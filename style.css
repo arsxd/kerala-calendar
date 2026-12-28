@@ -84,11 +84,16 @@ h1 img {
   flex: none;
   filter: drop-shadow(0 2px 4px #001b164d);
 }
+.period {
+  display: flex;
+  align-items: baseline;
+  gap: inherit;
+  line-height: 1;
+}
 #title {
   font-size: clamp(42px, 4.3vw, 60px);
   letter-spacing: -0.055em;
   font-weight: 570;
-  line-height: 1;
 }
 .heading {
   gap: 18px;
