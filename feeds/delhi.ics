@@ -2,16 +2,19 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//arsxd//Kerala Holidays//EN
 CALSCALE:GREGORIAN
+COLOR:red
+X-APPLE-CALENDAR-COLOR:#FF0000
 NAME:Kerala · New Delhi offices
 X-WR-CALNAME:Kerala · New Delhi offices
 X-WR-CALDESC:Kerala government holidays · All published years
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-D01@arsxd.github.io
-DTSTAMP:20261228T081754Z
-SEQUENCE:1
+DTSTAMP:20261228T082133Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
+COLOR:red
 SUMMARY:Holi · New Delhi only
 DESCRIPTION:New Delhi only · All Kerala State Government offices including
   public sector undertakings functioning in New Delhi only.\nTuesday\, 23 M

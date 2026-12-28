@@ -19,6 +19,8 @@ for key, count in dict(holidays=28, office=85, restricted=3, delhi=1, complete=8
     assert raw.endswith(b"\r\n") and raw.count(b"\r\n") == raw.count(b"\n")
     assert all(len(line) <= 75 and line.decode() for line in raw.splitlines())
     cal = Calendar.from_ical(raw)
+    assert str(cal["COLOR"]) == "red"
+    assert str(cal["X-APPLE-CALENDAR-COLOR"]) == "#FF0000"
     items = cal.walk("VEVENT")
     with (root / f"{key}.csv").open(encoding="utf8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -29,6 +31,7 @@ for key, count in dict(holidays=28, office=85, restricted=3, delhi=1, complete=8
         assert type(day) is date and day.year == 2027 and day not in days
         days.add(day)
         assert not item.errors and item.decoded("DTEND") == day + timedelta(days=1)
+        assert str(item["COLOR"]) == "red"
         assert item["TRANSP"] == "TRANSPARENT"
         assert item["STATUS"] == ("TENTATIVE" if day in moon else "CONFIRMED")
         assert uids.setdefault(day, str(item["UID"])) == str(item["UID"])

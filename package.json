@@ -12,6 +12,6 @@
   },
   "private": true,
   "scripts": {
-    "build": "esbuild src/site.jsx --bundle --jsx=automatic --minify --legal-comments=linked --outfile=assets/site.js && tailwindcss -i src/theme.css -o assets/ui.css --minify"
+    "build": "esbuild src/site.jsx --bundle --jsx=automatic --minify --legal-comments=linked --outfile=assets/site.js && tailwindcss -i src/theme.css -o assets/ui.css --minify && node src/version-assets.mjs"
   }
 }

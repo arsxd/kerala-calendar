@@ -39,6 +39,8 @@ https://arsxd.github.io/kerala-holidays/feeds/holidays.ics
 - [Apple Calendar on Mac](https://support.apple.com/guide/calendar/share-calendars-icl32362/mac) — File → New Calendar Subscription. Paste the URL and choose a refresh interval.
 - [Google Calendar on desktop](https://support.google.com/calendar/answer/37100?hl=en) — Other calendars → + → From URL. Paste the URL and add the calendar.
 
+The ICS files request red for the calendar and its events. Apps can ignore this preference. In [Google Calendar on desktop](https://support.google.com/calendar/answer/37095?hl=en), use the ⋮ menu beside the holiday calendar and choose red or add `#FF0000`. For a file import, choose a separate calendar so you only recolour the holidays.
+
 Subscriptions can pick up edits published here. There is no automatic monitoring of government orders. Client refresh timing and support for GitHub raw links may vary.
 
 ICS events use all-day dates, stable identifiers, free availability and no embedded alarms. Each event links to this repository for sharing, downloads and the original notification. Each description cites the Gazette page and includes Malayalam and Saka dates where supplied. CSV uses MM/DD/YYYY and omits calendar-specific settings. [JSON](2027/calendar.json) uses ISO Gregorian dates and preserves printed era dates as day-month-year.
@@ -83,6 +85,6 @@ The source rows use P for page 2 public holidays, W for page 3 weekend occasions
 
 The site uses [Liquid Glass UI](https://liquidglass.onemorethink.dev/) for its buttons and segmented view selector. The required component sources are vendored in [src/glass](src/glass) under the [MIT license](src/glass/LICENSE). The calendar uses the annual JSON and ICS directly. A data-only update does not require a JavaScript rebuild.
 
-For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Include the regenerated JS and CSS under `assets/` in the commit. GitHub Pages serves these files directly.
+For interface changes, edit `src/site.jsx`, `src/theme.css`, `style.css` and `index.html`. Use `npm ci` and `npm run build`, then serve the root with `python3 -m http.server 8000`. Commit the rebuilt files under `assets/` and the updated `index.html`. The build adds content hashes to script and stylesheet URLs so returning visitors receive matching versions. GitHub Pages serves these files directly.
 
 [Panorama of Munnar Tea Gardens](https://commons.wikimedia.org/wiki/File:Panorama_of_Munnar_Tea_Gardens.jpg) by IM3847 was resized, converted to WebP and cropped in the layout. The photograph and its adaptation are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

@@ -2,16 +2,19 @@ BEGIN:VCALENDAR
 VERSION:2.0
 PRODID:-//arsxd//Kerala Holidays//EN
 CALSCALE:GREGORIAN
+COLOR:red
+X-APPLE-CALENDAR-COLOR:#FF0000
 NAME:Kerala · Restricted holidays
 X-WR-CALNAME:Kerala · Restricted holidays
 X-WR-CALDESC:Kerala government holidays · All published years
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-R01@arsxd.github.io
-DTSTAMP:20261228T081754Z
-SEQUENCE:1
+DTSTAMP:20261228T082133Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
+COLOR:red
 SUMMARY:Ayya Vaikunda Swami Jayanthi · Restricted
 DESCRIPTION:Restricted holiday · Employees of government and quasi-governm
  ent bodies and public sector undertakings and teachers belonging to the Na
@@ -27,10 +30,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R02@arsxd.github.io
-DTSTAMP:20261228T081754Z
-SEQUENCE:1
+DTSTAMP:20261228T082133Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
+COLOR:red
 SUMMARY:Avani Avittam · Restricted
 DESCRIPTION:Restricted holiday · Government employees belonging to the Bra
  hmin community.\nTuesday\, 17 August 2027\n\nKerala Gazette Extraordinary 
@@ -45,10 +49,11 @@ STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R03@arsxd.github.io
-DTSTAMP:20261228T081754Z
-SEQUENCE:1
+DTSTAMP:20261228T082133Z
+SEQUENCE:2
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
+COLOR:red
 SUMMARY:Vishwakarma Day · Restricted
 DESCRIPTION:Restricted holiday · Employees of government and quasi-governm
  ent bodies and public sector undertakings and teachers belonging to the Vi

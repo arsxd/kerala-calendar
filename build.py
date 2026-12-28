@@ -98,7 +98,8 @@ def export(key, label, events, year=None):
     source = YEARS[str(year)]["source"] if year else "Kerala government holidays · All published years"
     name = f"Kerala · {label}" + (f" {year}" if year else "")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//arsxd//Kerala Holidays//EN",
-             "CALSCALE:GREGORIAN", "NAME:" + name, "X-WR-CALNAME:" + name,
+             "CALSCALE:GREGORIAN", "COLOR:red", "X-APPLE-CALENDAR-COLOR:#FF0000",
+             "NAME:" + name, "X-WR-CALNAME:" + name,
              "X-WR-CALDESC:" + escape(source), "X-WR-TIMEZONE:Asia/Kolkata"]
     with (out / f"{key}.csv").open("w", encoding="utf8", newline="") as f:
         writer = csv.writer(f)
@@ -113,7 +114,7 @@ def export(key, label, events, year=None):
                           f"DTSTAMP:{meta['timestamp']}", f"SEQUENCE:{meta['sequence']}",
                           f"DTSTART;VALUE=DATE:{d:%Y%m%d}",
                           f"DTEND;VALUE=DATE:{d + timedelta(days=1):%Y%m%d}",
-                          "SUMMARY:" + escape(r["title"]), "DESCRIPTION:" + escape(r["description"]),
+                          "COLOR:red", "SUMMARY:" + escape(r["title"]), "DESCRIPTION:" + escape(r["description"]),
                           "LOCATION:" + escape(location), "URL:" + REPOSITORY,
                           "CATEGORIES:Kerala," + r["category"], "TRANSP:TRANSPARENT",
                           "STATUS:" + ("TENTATIVE" if r["moon_dependent"] else "CONFIRMED"),
