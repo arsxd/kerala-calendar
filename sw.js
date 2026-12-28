@@ -1,5 +1,5 @@
 // Always prefer live schedules. Only use cached public files when offline.
-const cacheName = "kerala-calendar-v2";
+const cacheName = "kerala-calendar-v3";
 const base = new URL(self.registration.scope);
 const local = (path) => new URL(path, base).href;
 const pathForCache = (url) => {
@@ -36,6 +36,7 @@ self.addEventListener("install", (event) =>
             "assets/app-512.png",
             "assets/touch-180.png",
             "assets/maskable-512.png",
+            "assets/maskable-192.png",
             ...["apple", "google", "office", "outlook"].map(
               (app) => "assets/" + app + ".svg",
             ),

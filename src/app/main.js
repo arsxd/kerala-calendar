@@ -19,7 +19,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -36,7 +36,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -58,7 +58,8 @@ const platform = () => {
   if (/iPhone|iPad|Macintosh/i.test(ua) && "ontouchend" in document) return "ios";
   return "desktop";
 };
-let P, S, listed;
+let P, S, listed, installPrompt;
+const installed = () => native || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const clampMonth = (iso) => { const d = iso < FIRST ? FIRST : iso > LAST ? LAST : iso; return [P.year(d), P.mon(d)]; };
 const $ = (s) => document.querySelector(s);
 const t = () => L[S.lang];
@@ -112,6 +113,7 @@ function month() {
     <ul class="notes">${notes}</ul>
     <p class="legend">${t().legend}</p>
     ${cta()}
+    ${installCard()}
   </section>`;
 }
 
@@ -209,6 +211,14 @@ function cta() {
   return `<button class="cta" data-tab="sub"><b>${t().ctaT}</b>${P.icon("right", 26)}<span>${t().ctaS}</span></button>`;
 }
 
+// Chrome offers a real install prompt; iPhone and the rest need the menu steps.
+function installCard() {
+  if (installed()) return "";
+  if (!installPrompt && S.plat === "desktop") return "";
+  return `<section class="install"><img src="icon.svg" alt="" width="52" height="52" /><div><b>${t().insT}</b><span>${t().insS}</span></div>
+    ${installPrompt ? `<button data-install>${t().insB}</button>` : `<p>${S.plat === "ios" ? t().insIos : t().insMenu}</p>`}</section>`;
+}
+
 function sub() {
   const f = FEEDS.find((x) => x.key === S.feed), url = feedUrl(f.key), webcal = url.replace("https:", "webcal:");
   const name = encodeURIComponent("Kerala · " + f.en[0]), enc = encodeURIComponent(webcal);
@@ -236,6 +246,7 @@ function sub() {
     <details class="more" ${f.key === "holidays" ? "" : "open"}><summary>${t().more}</summary>
       <div class="feeds" role="radiogroup" aria-label="${t().more}">${FEEDS.map((x) => `<button class="feed" role="radio" data-feed="${x.key}" aria-checked="${x.key === S.feed}"><b>${x[S.lang][0]}</b><span>${x[S.lang][1]}</span></button>`).join("")}</div>
     </details>
+    ${installCard()}
   </section>`;
 }
 
@@ -283,6 +294,10 @@ function onClick(e) {
       S.copied = true; render();
       setTimeout(() => { S.copied = false; if (S.tab === "sub") render(); }, 2000);
     });
+  }
+  else if ("install" in d) {
+    installPrompt.prompt();
+    installPrompt.userChoice.finally(() => { installPrompt = null; render(); });
   }
   else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); }
   else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }
@@ -361,6 +376,10 @@ async function start() {
   setInterval(tick, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 }
+
+// Fires before or after start() finishes, so listen from the beginning.
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; if (S) render(); });
+addEventListener("appinstalled", () => { installPrompt = null; if (S) render(); });
 
 start().then(
   () => { if (!native && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {}); },

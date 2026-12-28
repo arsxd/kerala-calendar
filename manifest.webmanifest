@@ -25,6 +25,12 @@
       "purpose": "any"
     },
     {
+      "src": "assets/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "assets/maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
@@ -33,7 +39,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Today in Kerala",
+      "name": "Today",
       "url": "./?view=today"
     },
     {
@@ -41,9 +47,11 @@
       "url": "./?view=list"
     },
     {
-      "name": "Leave planner",
-      "url": "./?view=planner"
+      "name": "Add to calendar",
+      "url": "./?subscribe=1"
     }
   ],
-  "scope": "./"
+  "scope": "./",
+  "description": "Kerala holidays, Malayalam dates, Panchangam and prayer times. No ads.",
+  "lang": "ml"
 }
