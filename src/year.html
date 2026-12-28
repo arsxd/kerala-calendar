@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kerala Government Holidays $year – Dates, Malayalam Names &amp; PDF</title>
+  <meta name="description" content="See Kerala government holidays for $year by month, with weekdays, Malayalam names and restricted holidays. Read the Gazette or add dates to your calendar.">
+  <link rel="canonical" href="$url">
+  <link rel="icon" href="../icon.svg">
+  <meta property="og:title" content="Kerala Government Holidays $year">
+  <meta property="og:url" content="$url">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="${base}assets/munnar.webp">
+  <style>
+    * { box-sizing: border-box }
+    body { margin: auto; max-width: 50rem; padding: 0 5% 3rem; box-sizing: content-box; color: #18211e; font: 1rem/1.5 system-ui, sans-serif }
+    a { color: #0b644b; text-underline-offset: 3px }
+    header, nav, .brand, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem }
+    header { justify-content: space-between; padding: 1.2rem 0; border-bottom: 1px solid #dae5de }
+    .brand { text-decoration: none; font-weight: 650; letter-spacing: -.04em; color: inherit }
+    h1, h2 { letter-spacing: -.04em; line-height: 1.15; font-weight: 620 }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: .5rem; text-wrap: balance }
+    h2 { margin: 1.6rem 0 .45rem; font-size: 1.25rem; scroll-margin-top: 1rem }
+    p { margin: .6rem 0 }
+    .actions { margin: 1.2rem 0 }
+    .actions a, nav a { text-decoration: none; border-radius: 2rem; background: #edf4f0; padding: .65rem 1rem; font-weight: 550; font-size: .94rem }
+    .actions a:first-child { background: #105542; color: white }
+    nav { gap: .4rem; margin: 1.2rem 0 }
+    nav a { padding: .45rem .75rem; background: #f4f5f4; font-size: .88rem }
+    a:hover { text-decoration: underline }
+    ul { padding: 0; list-style: none; margin: 0 }
+    li { padding: .65rem 0; border-top: 1px solid #dfe6e2; display: grid; grid-template-columns: 7rem 1fr; gap: .6rem }
+    time { color: #bb1933; font-variant-numeric: tabular-nums }
+    small, footer { font-size: .9rem; color: #53615a }
+    small { display: block }
+    footer { margin-top: 2rem; border-top: 1px solid #dae5de; padding-top: 1rem }
+    @media (max-width: 480px) { li { grid-template-columns: 6rem 1fr } time { font-size: .92rem } }
+    @media print { header, nav, .actions, footer a { display: none } li { break-inside: avoid } h2 { break-after: avoid } }
+  </style>
+</head>
+<body id="top">
+  <header><a class="brand" href="../"><img src="../icon.svg" width="30" height="30" alt="">Kerala Holidays</a><a href="../?year=$year">Open calendar →</a></header>
+  <main>
+    <h1>Kerala Government Holidays $year</h1>
+    <p>The Kerala Gazette lists $public public holidays plus $weekend occasions that fall on Sundays or second Saturdays. Banks, schools and private employers may follow different schedules.</p>
+    <div class="actions">
+      <a href="../?year=$year&amp;subscribe=1">Add to calendar</a>
+      <a href="holidays.ics" download>Download $year (.ics)</a>
+      <a href="$gazette">$gazette_label ↗</a>
+    </div>
+    $highlight
+    <nav aria-label="Jump to a month">$links</nav>
+    $sections
+  </main>
+  <footer>
+    <p>Independently compiled from <a href="$gazette">$source</a>.</p>
+    <a href="../">Calendar and leave planner</a> · <a href="$repository">Source data on GitHub</a> · <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

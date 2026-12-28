@@ -1,5 +1,7 @@
 """Run with uv run --with icalendar==7.3.3 verify.py."""
 from datetime import date, timedelta
+from html import escape
+from xml.etree import ElementTree
 import csv
 import json
 from pathlib import Path
@@ -131,3 +133,23 @@ for event in Calendar.from_ical(Path("feeds/complete.ics").read_bytes()).walk("V
     assert "Gazette" not in notes and "Saka" not in notes
     assert ("LOCATION" in event) == ("New Delhi" in str(event["SUMMARY"]))
     assert event.decoded("DTSTART").strftime("%d %B %Y") not in notes
+
+# Every listed year must be readable without the interactive calendar.
+site = "https://arsxd.github.io/kerala-holidays/"
+years = json.loads(Path("data/years.json").read_text())
+urls = [node.text for node in ElementTree.parse("sitemap.xml").findall(".//{*}loc")]
+assert urls == [site] + [site + y + "/" for y, meta in years.items() if not meta.get("fixed_only")]
+for url in urls:
+    folder = Path(url.removeprefix(site))
+    page = (folder / "index.html").read_text(encoding="utf8")
+    assert f'<link rel="canonical" href="{url}"' in page
+    if url == site:
+        continue
+    rows = json.loads((folder / "calendar.json").read_text(encoding="utf8"))["events"]
+    listed = [r for r in rows if r["id"][0] in "PWR"]
+    assert page.count("<time ") == len(listed)
+    for row in listed:
+        assert f'datetime="{row["date"]}"' in page and escape(row["name"]) in page
+        if row["malayalam_name"]:
+            assert escape(row["malayalam_name"]) in page
+    assert page.count("Date subject to moon sighting.") == sum(r["moon_dependent"] for r in listed)

@@ -359,6 +359,7 @@ async function init() {
         .sort()
         .at(-1);
   await load();
+  if (params.get("subscribe") === "1") subscribe();
   $("year").onchange = () => load(month).catch(failed);
   $("filterToggle").onclick = () => {
     const toggle = $("filterToggle");

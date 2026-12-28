@@ -1,6 +1,6 @@
 # Kerala Holidays
 
-See all 28 Kerala holidays for 2027, including Onam and other celebrations that fall on weekends.
+See all 28 [Kerala holidays for 2027](https://arsxd.github.io/kerala-holidays/2027/), including Onam and other celebrations that fall on weekends.
 
 [![View holidays](docs/buttons/browse-863de9ae33.svg)](https://arsxd.github.io/kerala-holidays/) [![Download 2027 as a one-time copy](docs/buttons/download-3266ac74e2.svg)](https://arsxd.github.io/kerala-holidays/2027/holidays.ics)
 
@@ -118,6 +118,8 @@ python3 build.py
 python3 planner.py
 uv run --with icalendar==7.3.3 verify.py
 ```
+
+The build also generates annual holiday pages from `src/year.html` and lists complete years in [sitemap.xml](https://arsxd.github.io/kerala-holidays/sitemap.xml).
 
 The source rows use P for page 2 public holidays, W for page 3 weekend occasions, R for restricted holidays and D for the New Delhi note. C rows are generated from the weekly closure rules. Preserve row IDs when correcting dates. Update the event revision timestamp and sequence when publishing changes. The PDF is a print of the SVG on portrait A4 with zero margins and browser headers disabled.
 
