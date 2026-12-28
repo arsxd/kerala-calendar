@@ -217,8 +217,13 @@ function subscribe() {
     encodeURIComponent("Kerala · " + label()) + "&amp;url=" + feed;
   const coverage = Object.keys(years)
     .filter((y) => !years[y].fixed_only || kinds[key].includes("F"))
-    .map((y) => (years[y].fixed_only ? y + " (fixed dates only)" : y))
-    .join(" and ");
+    .map((y) => {
+      const scope = years[y].fixed_only
+        ? "Fixed dates only"
+        : key === "holidays" ? "Full holiday list" : label();
+      return safe(y) + " · " + safe(scope);
+    })
+    .join("<br>");
   const provider = (app, name, href, hint = "") => `
     <a class="button provider" href="${href}" ${app === "apple" ? "" : 'target="_blank" rel="noopener"'}>
       <img src="assets/${app}.svg" alt="" width="30" height="30">
@@ -227,7 +232,7 @@ function subscribe() {
       <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
     </a>`;
   $("body").innerHTML =
-    `<p class="coverage">${safe(label())} · ${coverage}</p>
+    `<p class="coverage">${coverage}</p>
      <p>Choose your app and confirm to get updates.</p>
      <div class="providers">
        ${provider("google", "Google Calendar", "https://calendar.google.com/calendar/r?cid=" + feed, "Desktop preferred")}
