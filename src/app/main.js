@@ -6,6 +6,7 @@ import "./app.css";
 import { ask } from "./smart.js";
 import { SITE, SOURCE, SUPPORT, FEEDBACK_KEY } from "./site.js";
 import { sendFeedback } from "./feedback.js";
+import { buildOf, newerBuild } from "./update.js";
 import { shareView } from "./share.js";
 
 const L = {
@@ -23,7 +24,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", tools: "ഉപകരണങ്ങൾ", longW: "നീണ്ട അവധികൾ", bankH: "ബാങ്ക് അവധികൾ", convert: "മലയാളം തീയതി കൺവെർട്ടർ", birth: "ജന്മനക്ഷത്രം കണ്ടെത്താം", about: "ഞങ്ങളെക്കുറിച്ച്", aboutText: "സൗജന്യം, പരസ്യമില്ല, അക്കൗണ്ട് വേണ്ട.", source: "ഓപ്പൺ സോഴ്സ് (MIT) · GitHub", reportShort: "തെറ്റ് അറിയിക്കുക", coffee: "ഒരു കാപ്പി വാങ്ങിത്തരൂ", fbTitle: "അഭിപ്രായം / തെറ്റ് അറിയിക്കുക", fbMessage: "എന്താണ് പറയാനുള്ളത്?", fbEmail: "ഇമെയിൽ (മറുപടി വേണമെങ്കിൽ)", fbSend: "അയയ്ക്കുക", fbSending: "അയയ്ക്കുന്നു…", fbThanks: "കിട്ടി. നന്ദി!", fbFail: "അയയ്ക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.", fbNote: "സന്ദേശം Web3Forms വഴി ഇമെയിലായി അയയ്ക്കും.", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", tapAgain: "ചിത്രം തയ്യാർ. പങ്കുവെക്കാൻ ഒന്നുകൂടി അമർത്തൂ.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", upT: "പുതിയ പതിപ്പ് വന്നു", upS: "പുതുക്കിയാൽ ഏറ്റവും പുതിയ വിവരങ്ങൾ കിട്ടും.", upB: "പുതുക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", tools: "ഉപകരണങ്ങൾ", longW: "നീണ്ട അവധികൾ", bankH: "ബാങ്ക് അവധികൾ", convert: "മലയാളം തീയതി കൺവെർട്ടർ", birth: "ജന്മനക്ഷത്രം കണ്ടെത്താം", about: "ഞങ്ങളെക്കുറിച്ച്", aboutText: "സൗജന്യം, പരസ്യമില്ല, അക്കൗണ്ട് വേണ്ട.", source: "ഓപ്പൺ സോഴ്സ് (MIT) · GitHub", reportShort: "തെറ്റ് അറിയിക്കുക", coffee: "ഒരു കാപ്പി വാങ്ങിത്തരൂ", fbTitle: "അഭിപ്രായം / തെറ്റ് അറിയിക്കുക", fbMessage: "എന്താണ് പറയാനുള്ളത്?", fbEmail: "ഇമെയിൽ (മറുപടി വേണമെങ്കിൽ)", fbSend: "അയയ്ക്കുക", fbSending: "അയയ്ക്കുന്നു…", fbThanks: "കിട്ടി. നന്ദി!", fbFail: "അയയ്ക്കാനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കൂ.", fbNote: "സന്ദേശം Web3Forms വഴി ഇമെയിലായി അയയ്ക്കും.", open: "തുറക്കുക →", share: "പങ്കുവെക്കുക", sharedBy: "കേരള കലണ്ടർ ഉപയോഗിച്ച് പങ്കുവെച്ചത്", pasteCaption: "അടിക്കുറിപ്പ് കോപ്പി ചെയ്തു. വേണമെങ്കിൽ ഒട്ടിക്കൂ.", shareFail: "ചിത്രം ഉണ്ടാക്കാനായില്ല.", tapAgain: "ചിത്രം തയ്യാർ. പങ്കുവെക്കാൻ ഒന്നുകൂടി അമർത്തൂ.", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -40,7 +41,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", tools: "Tools", longW: "Long weekends", bankH: "Bank holidays", convert: "Malayalam date converter", birth: "Birth star finder", about: "About", aboutText: "Free, with no ads and no account.", source: "Open source (MIT) · GitHub", reportShort: "Report a mistake", coffee: "Buy me a coffee", fbTitle: "Feedback or a mistake", fbMessage: "What would you like to tell us?", fbEmail: "Email (only if you want a reply)", fbSend: "Send", fbSending: "Sending…", fbThanks: "Got it. Thank you!", fbFail: "Could not send. Check your connection and try again.", fbNote: "Your message is emailed to us through Web3Forms.", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", tapAgain: "Picture ready. Tap share once more.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", upT: "Update available", upS: "Update to get the latest dates and fixes.", upB: "Update", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", tools: "Tools", longW: "Long weekends", bankH: "Bank holidays", convert: "Malayalam date converter", birth: "Birth star finder", about: "About", aboutText: "Free, with no ads and no account.", source: "Open source (MIT) · GitHub", reportShort: "Report a mistake", coffee: "Buy me a coffee", fbTitle: "Feedback or a mistake", fbMessage: "What would you like to tell us?", fbEmail: "Email (only if you want a reply)", fbSend: "Send", fbSending: "Sending…", fbThanks: "Got it. Thank you!", fbFail: "Could not send. Check your connection and try again.", fbNote: "Your message is emailed to us through Web3Forms.", open: "Open →", share: "Share", sharedBy: "Shared using Kerala Calendar", pasteCaption: "Caption copied. Paste it with the picture.", shareFail: "Could not make the picture.", tapAgain: "Picture ready. Tap share once more.", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -80,6 +81,8 @@ function render(anim) {
   $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "more"]]
     .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
   $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub, search: find }[S.tab]();
+  // Once the popup is closed, the offer stays at the end of the main screens.
+  if (["month", "today", "hol"].includes(S.tab) && store.get("install") === "dismissed") $("#view").insertAdjacentHTML("beforeend", installCard());
   $("#find").innerHTML = P.icon("search");
   // The Android app's web view cannot share files yet.
   $("#share").innerHTML = P.icon("share");
@@ -88,7 +91,7 @@ function render(anim) {
   $("#find").setAttribute("aria-label", t().find);
   rememberQuery();
   // The Subscribe screen already carries the card.
-  $("#pop").innerHTML = S.tab === "sub" || S.tab === "search" ? "" : installPopup();
+  $("#pop").innerHTML = update && update !== skippedUpdate ? updatePopup() : S.tab === "sub" || S.tab === "search" ? "" : installPopup();
   document.body.classList.toggle("has-popup", Boolean($("#pop").firstChild));
   if (S.tab === "today") wireLeaf(anim);
 }
@@ -290,6 +293,7 @@ function reportLink(iso) {
     : `<p class="report"><a href="${REPORT}?${P.esc(q.toString())}" target="_blank" rel="noopener">${t().report}</a></p>`;
 }
 
+let update = "", skippedUpdate = "";
 let readyPicture; // kept when the browser asks for a second tap
 
 function share() {
@@ -376,6 +380,20 @@ function installCard() {
 function installPopup() {
   const card = store.get("install") === "dismissed" ? "" : installCard();
   return card && `<div class="popup" role="dialog" aria-label="${t().insT}">${card}<button class="close" data-dismiss aria-label="${t().close}">${P.icon("x", 20)}</button></div>`;
+}
+
+function updatePopup() {
+  return `<div class="popup" role="alertdialog" aria-label="${t().upT}"><section class="install update"><div><b>${t().upT}</b><span>${t().upS}</span></div>
+    <button data-update>${t().upB}</button></section><button class="close" data-later aria-label="${t().close}">${P.icon("x", 20)}</button></div>`;
+}
+
+// The installed app can stay open for days: look for a new build now and then.
+async function checkForUpdate(running) {
+  const latest = await newerBuild(running);
+  if (latest && latest !== update) {
+    update = latest;
+    if (!document.activeElement?.matches("select, input, textarea")) render();
+  }
 }
 
 function sub() {
@@ -481,6 +499,8 @@ function onClick(e) {
   else if ("dismiss" in d) { store.set("install", "dismissed"); render(); }
   else if (d.ask) { S.q = d.ask; $("#q").value = S.q; $("#results").innerHTML = results(); rememberQuery(); }
   else if (d.share) share();
+  else if ("update" in d) location.reload();
+  else if ("later" in d) { skippedUpdate = update; render(); }
   else if ("report" in d) {
     S.sent = false;
     S.draft.about = d.report || "holiday list";
@@ -568,6 +588,13 @@ async function start() {
   if (useHere) navigator.permissions?.query({ name: "geolocation" }).then((p) => p.state === "granted" && locate(true)).catch(() => {});
   if (view === "planner") $(".tips")?.scrollIntoView();
   if (new URLSearchParams(location.search).get("year") === "2028") $("#y2028")?.scrollIntoView();
+
+  if (!native) {
+    const running = buildOf(document.head.innerHTML);
+    checkForUpdate(running);
+    setInterval(() => checkForUpdate(running), 30 * 60000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) checkForUpdate(running); });
+  }
 
   // Keep "today" and the next prayer current.
   let current = P.today;
