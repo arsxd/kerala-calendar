@@ -215,25 +215,27 @@ function subscribe() {
   const feed = encodeURIComponent(apple);
   const outlook = "/calendar/0/addfromweb?name=" +
     encodeURIComponent("Kerala · " + label()) + "&amp;url=" + feed;
+  const coverage = Object.keys(years)
+    .filter((y) => !years[y].fixed_only || kinds[key].includes("F"))
+    .map((y) => (years[y].fixed_only ? y + " (fixed dates only)" : y))
+    .join(" and ");
+  const provider = (app, name, href, hint = "") => `
+    <a class="button provider" href="${href}" ${app === "apple" ? "" : 'target="_blank" rel="noopener"'}>
+      <img src="assets/${app}.svg" alt="" width="30" height="30">
+      <span>${name}</span>
+      ${hint ? `<span class="hint">${hint}</span>` : ""}
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>
+    </a>`;
   $("body").innerHTML =
-    "<p>" +
-    safe(label()) +
-    " · " +
-    selected.length +
-    " dates in " +
-    year +
-    ".</p>" +
-    "<strong>Subscribe for all years</strong><small>Includes " +
-    Object.keys(years)
-      .filter((y) => !years[y].fixed_only || kinds[key].includes("F"))
-      .map((y) => (years[y].fixed_only ? y + " (fixed dates only)" : y))
-      .join(", ") +
-    ". New dates sync when your app refreshes.</small>" +
-    `<a class="button primary" href="https://calendar.google.com/calendar/render?cid=${feed}" target="_blank" rel="noopener">Google Calendar · computer</a>
-     <a class="button primary" href="${apple}">Apple Calendar</a>
-     <a class="button primary" href="https://outlook.live.com${outlook}" target="_blank" rel="noopener">Outlook.com</a>
-     <a class="button" href="https://outlook.office.com${outlook}" target="_blank" rel="noopener">Microsoft 365 · work or school</a>
-     <details><summary>Calendar didn’t open? Set up manually</summary>` +
+    `<p class="coverage">${safe(label())} · ${coverage}</p>
+     <p>Choose your app and confirm to get updates.</p>
+     <div class="providers">
+       ${provider("google", "Google Calendar", "https://calendar.google.com/calendar/render?cid=" + feed, "Desktop")}
+       ${provider("apple", "Apple Calendar", apple)}
+       ${provider("outlook", "Outlook.com", "https://outlook.live.com" + outlook, "Personal")}
+       ${provider("office", "Microsoft 365", "https://outlook.office.com" + outlook, "Work or school")}
+     </div>
+     <details><summary>Calendar didn’t open?</summary>` +
     '<input aria-label="Subscription URL" readonly value="' +
     url +
     '"><button id="copy">Copy subscription link</button>' +
@@ -246,7 +248,7 @@ function subscribe() {
     key +
     '.ics">Download ' +
     year +
-    " only (.ics)</a><small>One-time copy. Choose either download or subscription to avoid duplicates.</small>";
+    " only (.ics)</a><small>One-time copy. Skip this if you subscribed.</small>";
   $("copy").onclick = async () => {
     try {
       await navigator.clipboard.writeText(url);
@@ -403,6 +405,7 @@ function controls() {
       </GlassButton>
       <GlassButton
         id="subscribe"
+        material="tinted"
         size="md"
         onClick={subscribe}
         icon={icon("M12 4v16M4 12h16")}

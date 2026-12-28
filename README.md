@@ -31,7 +31,7 @@ Start on a **computer**. Sign in with the Google account you use on your phone.
 ### Apple Calendar
 
 1. Open [Kerala Holidays](https://arsxd.github.io/kerala-holidays/) on your iPhone, iPad or Mac.
-2. Tap **Add to calendar** → **Subscribe in Apple Calendar**.
+2. Tap **Add to calendar** → **Apple Calendar**.
 3. Confirm the subscription in Calendar. If asked where to save it, choose **iCloud** to see it on your other Apple devices.
 
 ### Outlook

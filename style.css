@@ -321,15 +321,29 @@ dialog details a {
 #source small {
   font-size: 12px;
 }
+#actions #subscribe {
+  background: #fffffff2;
+  color: #12271c;
+  box-shadow: 0 2px 10px #07130c26;
+}
 dialog {
   margin: auto;
   border: 0;
   border-radius: 26px;
   width: min(94%, 490px);
   max-height: 92dvh;
-  background: white;
+  background: linear-gradient(155deg, #e7f6ee, #f7fafc 50%, #fff);
+  box-shadow: 0 20px 80px #08170f33;
   color: inherit;
   padding: 28px;
+}
+@media (max-height: 620px) {
+  body dialog { padding: 14px; }
+  dialog .providers { margin-block: 8px 0; }
+  dialog .providers .provider { min-height: 48px; }
+  dialog p { margin-block: 6px; }
+  dialog #body > details { padding-block: 6px; }
+  dialog small { font-size: 12px; }
 }
 dialog::backdrop {
   background: #101b1866;
@@ -337,7 +351,11 @@ dialog::backdrop {
 }
 .close {
   float: right;
-  font-size: 27px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #ffffffab;
+  font-size: 24px;
 }
 dialog h2 {
   font-size: 27px;
@@ -354,18 +372,86 @@ dialog .button,
   width: 100%;
   margin: 5px 0;
 }
-dialog .button,
-#copy {
+dialog p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+dialog .coverage {
+  margin: 3px 0;
+  font-size: 13px;
+  color: #34604b;
+}
+.providers {
+  margin: 18px 0 6px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 4px 18px #203b3010, 0 0 0 1px #203b300d;
+}
+dialog .provider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 12px;
+  margin: 0;
+  font-weight: 540;
+}
+.provider + .provider {
+  border-top: 1px solid var(--line);
+}
+.provider img, .provider svg {
+  flex: none;
+}
+.provider svg {
+  width: 16px;
+  color: var(--dim);
+}
+.provider span:first-of-type {
+  flex: 1;
+}
+.provider .hint {
+  color: var(--dim);
+  font: 400 12px/1.25 system-ui, sans-serif;
+  text-align: right;
+}
+.provider:hover {
+  background: #126b4209;
+}
+dialog details {
+  font-size: 14px;
+  line-height: 1.5;
+}
+dialog #body > details {
+  border-top: none;
+}
+dialog summary {
+  padding: 4px 0;
+  font-weight: 500;
+}
+dialog [download], #copy {
   display: grid;
   place-items: center;
-  border-radius: 30px;
-  min-height: 46px;
-  background: #eef1ef;
-  font-weight: 600;
+  border-radius: 24px;
+  min-height: 44px;
+  background: #eaf1ed;
+  color: #154b36;
+  font-size: 15px;
+  font-weight: 550;
 }
-dialog .primary {
-  background: #181d19;
-  color: #fff;
+dialog small {
+  display: block;
+  text-align: center;
+  margin: 5px 0 0;
+}
+@media (max-width: 380px) {
+  dialog .provider {
+    font-size: 14px;
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .provider .hint {
+    max-width: 60px;
+  }
 }
 details {
   padding: 12px 0;

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="white" stroke="#dadcdf"/>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <text x="16" y="10" font-size="7" font-weight="bold" fill="#e22a26">JAN</text>
+    <text x="16" y="26" font-size="18">26</text>
+  </g>
+</svg>
