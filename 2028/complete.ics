@@ -11,122 +11,122 @@ X-WR-CALDESC:2028 fixed-date observances only. Kerala government office clo
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2028-F0102@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20280102
 DTEND;VALUE=DATE:20280103
 COLOR:red
 SUMMARY:Mannam Jayanthi
 DESCRIPTION:മന്നത്ത് പത്മനാഭന്റെ ജ
  ന്മദിനം\nOffice closure not yet verified.\n\nhttps://github.
- com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0126@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20280126
 DTEND;VALUE=DATE:20280127
 COLOR:red
 SUMMARY:Republic Day
 DESCRIPTION:റിപ്പബ്ലിക് ദിനം\nOffice closure 
- not yet verified.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ not yet verified.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0414@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20280414
 DTEND;VALUE=DATE:20280415
 COLOR:red
 SUMMARY:Dr. B.R. Ambedkar Jayanthi
 DESCRIPTION:ഡോ. ബി. ആർ. അംബേദ്കർ ജയന്
  തി\nOffice closure not yet verified.\n\nhttps://github.com/arsxd/keral
- a-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ a-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0501@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20280501
 DTEND;VALUE=DATE:20280502
 COLOR:red
 SUMMARY:May Day
 DESCRIPTION:മേയ് ദിനം\nOffice closure not yet verified.\n\n
- https://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ https://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0815@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20280815
 DTEND;VALUE=DATE:20280816
 COLOR:red
 SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
 DESCRIPTION:സ്വാതന്ത്ര്യദിനം\nOffice closur
- e not yet verified.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ e not yet verified.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F0828@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20280828
 DTEND;VALUE=DATE:20280829
 COLOR:red
 SUMMARY:Ayyan Kali Jayanthi
 DESCRIPTION:അയ്യൻ കാളി ജന്മദിനം\nOffice c
- losure not yet verified.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ losure not yet verified.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F1002@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20281002
 DTEND;VALUE=DATE:20281003
 COLOR:red
 SUMMARY:Gandhi Jayanthi
 DESCRIPTION:ഗാന്ധി ജയന്തി\nOffice closure not yet v
- erified.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ erified.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2028-F1225@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:2
+DTSTAMP:20261228T101408Z
+SEQUENCE:3
 DTSTART;VALUE=DATE:20281225
 DTEND;VALUE=DATE:20281226
 COLOR:red
 SUMMARY:Christmas
 DESCRIPTION:ക്രിസ്തുമസ്\nOffice closure not yet verif
- ied.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ ied.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Fixed-date observance
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED

@@ -11,181 +11,181 @@ X-WR-CALDESC:Kerala Gazette Extraordinary No. 2800\, 18 October 2026 · G.O
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-P01@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270102
 DTEND;VALUE=DATE:20270103
 COLOR:red
 SUMMARY:Mannam Jayanthi
 DESCRIPTION:മന്നത്ത് പത്മനാഭന്റെ ജ
- ന്മദിനം\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ ന്മദിനം\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0103@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270103
 DTEND;VALUE=DATE:20270104
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0109@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0110@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270110
 DTEND;VALUE=DATE:20270111
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0117@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270117
 DTEND;VALUE=DATE:20270118
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0124@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270124
 DTEND;VALUE=DATE:20270125
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P02@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270126
 DTEND;VALUE=DATE:20270127
 COLOR:red
 SUMMARY:Republic Day
 DESCRIPTION:റിപ്പബ്ലിക് ദിനം\n\nhttps://githu
- b.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ b.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0131@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270131
 DTEND;VALUE=DATE:20270201
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0207@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270207
 DTEND;VALUE=DATE:20270208
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0213@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270213
 DTEND;VALUE=DATE:20270214
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0214@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270214
 DTEND;VALUE=DATE:20270215
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0221@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270221
 DTEND;VALUE=DATE:20270222
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0228@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270228
 DTEND;VALUE=DATE:20270301
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R01@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270304
 DTEND;VALUE=DATE:20270305
 COLOR:red
@@ -193,739 +193,739 @@ SUMMARY:Ayya Vaikunda Swami Jayanthi · Restricted
 DESCRIPTION:അയ്യാ വൈകുണ്ഠ സ്വാമികള
  ുടെ ജന്മദിനം\nEmployees of government and quasi-gove
  rnment bodies and public sector undertakings and teachers belonging to the
-  Nadar community.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+  Nadar community.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Restricted holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P03@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270306
 DTEND;VALUE=DATE:20270307
 COLOR:red
 SUMMARY:Maha Sivarathri
 DESCRIPTION:മഹാശിവരാത്രി\n\nhttps://github.com/arsx
- d/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ d/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0307@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270307
 DTEND;VALUE=DATE:20270308
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P04@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270310
 DTEND;VALUE=DATE:20270311
 COLOR:red
 SUMMARY:Eid-ul-Fitr (ചെറിയ പെരുന്നാൾ)
 DESCRIPTION:ഈദ്-ഉൽ-ഫിത്തർ (റംസാൻ)\nRamzan\n
- Date may change with moon sighting.\n\nhttps://github.com/arsxd/kerala-hol
- idays
-URL:https://github.com/arsxd/kerala-holidays
+ Date may change with moon sighting.\n\nhttps://github.com/arsxd/kerala-cal
+ endar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0313@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270313
 DTEND;VALUE=DATE:20270314
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0314@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270314
 DTEND;VALUE=DATE:20270315
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0321@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270321
 DTEND;VALUE=DATE:20270322
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-D01@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 COLOR:red
 SUMMARY:Holi · New Delhi only
 DESCRIPTION:ഹോളി\nAll Kerala State Government offices including pub
  lic sector undertakings functioning in New Delhi only.\n\nhttps://github.c
- om/arsxd/kerala-holidays
+ om/arsxd/kerala-calendar
 LOCATION:New Delhi\, India
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,New Delhi only
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P05@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270325
 DTEND;VALUE=DATE:20270326
 COLOR:red
 SUMMARY:Maundy Thursday (പെസഹാ വ്യാഴം)
 DESCRIPTION:പെസഹാ വ്യാഴാഴ്ച\n\nhttps://github.c
- om/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ om/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P06@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270326
 DTEND;VALUE=DATE:20270327
 COLOR:red
 SUMMARY:Good Friday (ദുഃഖവെള്ളി)
 DESCRIPTION:ദുഃഖ വെള്ളിയാഴ്ച\n\nhttps://githu
- b.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ b.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W01@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270328
 DTEND;VALUE=DATE:20270329
 COLOR:red
 SUMMARY:Easter
-DESCRIPTION:ഈസ്റ്റർ\n\nhttps://github.com/arsxd/kerala-holida
- ys
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:ഈസ്റ്റർ\n\nhttps://github.com/arsxd/kerala-calend
+ ar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0404@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270404
 DTEND;VALUE=DATE:20270405
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0410@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270410
 DTEND;VALUE=DATE:20270411
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0411@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270411
 DTEND;VALUE=DATE:20270412
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P07@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270414
 DTEND;VALUE=DATE:20270415
 COLOR:red
 SUMMARY:Dr. B.R. Ambedkar Jayanthi
 DESCRIPTION:ഡോ. ബി. ആർ. അംബേദ്കർ ജയന്
- തി\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ തി\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P08@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270415
 DTEND;VALUE=DATE:20270416
 COLOR:red
 SUMMARY:Vishu
-DESCRIPTION:വിഷു\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:വിഷു\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0418@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270418
 DTEND;VALUE=DATE:20270419
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0425@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270425
 DTEND;VALUE=DATE:20270426
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P09@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270501
 DTEND;VALUE=DATE:20270502
 COLOR:red
 SUMMARY:May Day
-DESCRIPTION:മേയ് ദിനം\n\nhttps://github.com/arsxd/kerala-ho
- lidays
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:മേയ് ദിനം\n\nhttps://github.com/arsxd/kerala-ca
+ lendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0502@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270502
 DTEND;VALUE=DATE:20270503
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0508@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270508
 DTEND;VALUE=DATE:20270509
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0509@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270509
 DTEND;VALUE=DATE:20270510
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0516@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270516
 DTEND;VALUE=DATE:20270517
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P10@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270517
 DTEND;VALUE=DATE:20270518
 COLOR:red
 SUMMARY:Bakrid (വലിയ പെരുന്നാൾ)
 DESCRIPTION:Eid-ul-Adha · ഈദ്-ഉൽ-അദ്ഹ (ബക്രീ
  ദ്)\nDate may change with moon sighting.\n\nhttps://github.com/arsxd/k
- erala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ erala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0523@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270523
 DTEND;VALUE=DATE:20270524
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0530@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270530
 DTEND;VALUE=DATE:20270531
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0606@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270606
 DTEND;VALUE=DATE:20270607
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0612@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270612
 DTEND;VALUE=DATE:20270613
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0613@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270613
 DTEND;VALUE=DATE:20270614
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P11@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270615
 DTEND;VALUE=DATE:20270616
 COLOR:red
 SUMMARY:Muharram
 DESCRIPTION:മുഹറം\nDate may change with moon sighting.\n\nhttps:/
- /github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ /github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:TENTATIVE
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0620@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270620
 DTEND;VALUE=DATE:20270621
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0627@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270627
 DTEND;VALUE=DATE:20270628
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0704@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270704
 DTEND;VALUE=DATE:20270705
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0710@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270710
 DTEND;VALUE=DATE:20270711
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0711@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270711
 DTEND;VALUE=DATE:20270712
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0718@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270718
 DTEND;VALUE=DATE:20270719
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0725@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270725
 DTEND;VALUE=DATE:20270726
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0801@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270801
 DTEND;VALUE=DATE:20270802
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P12@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270802
 DTEND;VALUE=DATE:20270803
 COLOR:red
 SUMMARY:Karkadaka Vavu
 DESCRIPTION:കർക്കടകവാവ്\n\nhttps://github.com/arsxd/k
- erala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ erala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0808@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270808
 DTEND;VALUE=DATE:20270809
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W02@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270814
 DTEND;VALUE=DATE:20270815
 COLOR:red
 SUMMARY:Milad-i-Sherif (നബിദിനം)
 DESCRIPTION:മിലാദി-ഷെരീഫ് (നബിദിനം)\n
- Birthday of Prophet Muhammed\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ Birthday of Prophet Muhammed\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W03@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270815
 DTEND;VALUE=DATE:20270816
 COLOR:red
 SUMMARY:Independence Day (സ്വാതന്ത്ര്യദിനം)
 DESCRIPTION:സ്വാതന്ത്ര്യദിനം\n\nhttps://git
- hub.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ hub.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R02@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270817
 DTEND;VALUE=DATE:20270818
 COLOR:red
 SUMMARY:Avani Avittam · Restricted
 DESCRIPTION:ആവണി അവിട്ടം\nGovernment employees belong
- ing to the Brahmin community.\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ ing to the Brahmin community.\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Restricted holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0822@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270822
 DTEND;VALUE=DATE:20270823
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P13@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270824
 DTEND;VALUE=DATE:20270825
 COLOR:red
 SUMMARY:Sreekrishna Jayanthi
 DESCRIPTION:ശ്രീകൃഷ്ണജയന്തി\n\nhttps://github
- .com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ .com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P14@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270828
 DTEND;VALUE=DATE:20270829
 COLOR:red
 SUMMARY:Ayyan Kali Jayanthi
 DESCRIPTION:അയ്യൻ കാളി ജന്മദിനം\n\nhttps:
- //github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ //github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0829@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270829
 DTEND;VALUE=DATE:20270830
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0905@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270905
 DTEND;VALUE=DATE:20270906
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W04@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270911
 DTEND;VALUE=DATE:20270912
 COLOR:red
 SUMMARY:First Onam
 DESCRIPTION:ഒന്നാം ഓണം\n\nhttps://github.com/arsxd/kerala
- -holidays
-URL:https://github.com/arsxd/kerala-holidays
+ -calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W05@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270912
 DTEND;VALUE=DATE:20270913
 COLOR:red
 SUMMARY:Thiruvonam
-DESCRIPTION:തിരുവോണം\n\nhttps://github.com/arsxd/kerala-hol
- idays
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:തിരുവോണം\n\nhttps://github.com/arsxd/kerala-cal
+ endar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P15@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270913
 DTEND;VALUE=DATE:20270914
 COLOR:red
 SUMMARY:Third Onam
 DESCRIPTION:മൂന്നാം ഓണം\n\nhttps://github.com/arsxd/ker
- ala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ ala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P16@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270914
 DTEND;VALUE=DATE:20270915
 COLOR:red
 SUMMARY:Fourth Onam
-DESCRIPTION:നാലാം ഓണം\n\nhttps://github.com/arsxd/kerala-ho
- lidays
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:നാലാം ഓണം\n\nhttps://github.com/arsxd/kerala-ca
+ lendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P17@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270915
 DTEND;VALUE=DATE:20270916
 COLOR:red
 SUMMARY:Sree Narayana Guru Jayanthi
 DESCRIPTION:ശ്രീനാരായണഗുരു ജയന്തി\n
- \nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ \nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-R03@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270917
 DTEND;VALUE=DATE:20270918
 COLOR:red
@@ -933,306 +933,306 @@ SUMMARY:Vishwakarma Day · Restricted
 DESCRIPTION:വിശ്വകർമ്മദിനം\nEmployees of govern
  ment and quasi-government bodies and public sector undertakings and teache
  rs belonging to the Vishwakarma community.\n\nhttps://github.com/arsxd/ker
- ala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ ala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Restricted holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0919@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270919
 DTEND;VALUE=DATE:20270920
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P18@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270922
 DTEND;VALUE=DATE:20270923
 COLOR:red
 SUMMARY:Sree Narayana Guru Samadhi
 DESCRIPTION:ശ്രീനാരായണഗുരു സമാധി ദ
- ിനം\n\nhttps://github.com/arsxd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ ിനം\n\nhttps://github.com/arsxd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C0926@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270926
 DTEND;VALUE=DATE:20270927
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P19@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271002
 DTEND;VALUE=DATE:20271003
 COLOR:red
 SUMMARY:Gandhi Jayanthi
 DESCRIPTION:ഗാന്ധി ജയന്തി\n\nhttps://github.com/ars
- xd/kerala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ xd/kerala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1003@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271003
 DTEND;VALUE=DATE:20271004
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W06@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271009
 DTEND;VALUE=DATE:20271010
 COLOR:red
 SUMMARY:Mahanavami
-DESCRIPTION:മഹാനവമി\n\nhttps://github.com/arsxd/kerala-holida
- ys
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:മഹാനവമി\n\nhttps://github.com/arsxd/kerala-calend
+ ar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-W07@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271010
 DTEND;VALUE=DATE:20271011
 COLOR:red
 SUMMARY:Vijayadasami
-DESCRIPTION:വിജയദശമി\n\nhttps://github.com/arsxd/kerala-hol
- idays
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:വിജയദശമി\n\nhttps://github.com/arsxd/kerala-cal
+ endar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Weekend occasion
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1017@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271017
 DTEND;VALUE=DATE:20271018
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1024@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271024
 DTEND;VALUE=DATE:20271025
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P20@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271028
 DTEND;VALUE=DATE:20271029
 COLOR:red
 SUMMARY:Deepavali
-DESCRIPTION:ദീപാവലി\n\nhttps://github.com/arsxd/kerala-holida
- ys
-URL:https://github.com/arsxd/kerala-holidays
+DESCRIPTION:ദീപാവലി\n\nhttps://github.com/arsxd/kerala-calend
+ ar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1031@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271031
 DTEND;VALUE=DATE:20271101
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1107@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271107
 DTEND;VALUE=DATE:20271108
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1113@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271113
 DTEND;VALUE=DATE:20271114
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1114@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271114
 DTEND;VALUE=DATE:20271115
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1121@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271121
 DTEND;VALUE=DATE:20271122
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1128@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271128
 DTEND;VALUE=DATE:20271129
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1205@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271205
 DTEND;VALUE=DATE:20271206
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1211@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271211
 DTEND;VALUE=DATE:20271212
 COLOR:red
 SUMMARY:Second Saturday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1212@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271212
 DTEND;VALUE=DATE:20271213
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1219@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271219
 DTEND;VALUE=DATE:20271220
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-P21@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271225
 DTEND;VALUE=DATE:20271226
 COLOR:red
 SUMMARY:Christmas
 DESCRIPTION:ക്രിസ്തുമസ്\n\nhttps://github.com/arsxd/k
- erala-holidays
-URL:https://github.com/arsxd/kerala-holidays
+ erala-calendar
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Public holiday
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
 UID:2027-C1226@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20271226
 DTEND;VALUE=DATE:20271227
 COLOR:red
 SUMMARY:Sunday · Kerala offices closed
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,Regular closure
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED

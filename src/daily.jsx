@@ -332,7 +332,7 @@ export function Daily({
               Bank holidays
             </a>{" "}
             ·{" "}
-            <a href="https://github.com/arsxd/kerala-holidays#daily-calendar">
+            <a href="https://github.com/arsxd/kerala-calendar#daily-calendar">
               Calculation notes
             </a>
           </p>

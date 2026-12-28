@@ -38,7 +38,7 @@ for key, count in dict(holidays=28, office=85, restricted=3, delhi=1, complete=8
         assert item["STATUS"] == ("TENTATIVE" if day in moon else "CONFIRMED")
         assert uids.setdefault(day, str(item["UID"])) == str(item["UID"])
         assert str(item["SUMMARY"]) == row["Subject"] == by_day[day]["title"]
-        repo = "https://github.com/arsxd/kerala-holidays"
+        repo = "https://github.com/arsxd/kerala-calendar"
         assert str(item["URL"]) == repo
         assert str(item.get("DESCRIPTION", "")) == row["Description"] == by_day[day]["description"]
         assert "compose.kerala.gov.in" not in row["Description"]
@@ -135,7 +135,7 @@ for event in Calendar.from_ical(Path("feeds/complete.ics").read_bytes()).walk("V
     assert event.decoded("DTSTART").strftime("%d %B %Y") not in notes
 
 # Every listed year must be readable without the interactive calendar.
-site = "https://arsxd.github.io/kerala-holidays/"
+site = "https://arsxd.github.io/kerala-calendar/"
 years = json.loads(Path("data/years.json").read_text())
 urls = [node.text for node in ElementTree.parse("sitemap.xml").findall(".//{*}loc")]
 assert urls == [site] + [site + y + "/" for y, meta in years.items() if not meta.get("fixed_only")]

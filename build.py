@@ -7,9 +7,9 @@ from pathlib import Path
 from html import escape as html
 from string import Template
 
-SITE = "https://arsxd.github.io/kerala-holidays/"
+SITE = "https://arsxd.github.io/kerala-calendar/"
 
-REPOSITORY = "https://github.com/arsxd/kerala-holidays"
+REPOSITORY = "https://github.com/arsxd/kerala-calendar"
 YEARS = json.loads(Path("data/years.json").read_text(encoding="utf8"))
 OUT = Path("2027")  # Original print edition
 SHORT_NAMES = {

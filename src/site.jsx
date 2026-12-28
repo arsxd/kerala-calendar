@@ -5,7 +5,7 @@ import { GlassButton } from "./glass/glass-button";
 import { GlassTabs } from "./glass/glass-tabs";
 const $ = (id) => document.getElementById(id);
 const dialog = document.querySelector("dialog");
-const base = "https://arsxd.github.io/kerala-holidays/";
+const base = "https://arsxd.github.io/kerala-calendar/";
 const kinds = {
   holidays: "PWF",
   bank: "B",

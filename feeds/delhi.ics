@@ -10,17 +10,17 @@ X-WR-CALDESC:Kerala government holidays · All published years
 X-WR-TIMEZONE:Asia/Kolkata
 BEGIN:VEVENT
 UID:2027-D01@arsxd.github.io
-DTSTAMP:20261228T091419Z
-SEQUENCE:8
+DTSTAMP:20261228T101408Z
+SEQUENCE:9
 DTSTART;VALUE=DATE:20270323
 DTEND;VALUE=DATE:20270324
 COLOR:red
 SUMMARY:Holi · New Delhi only
 DESCRIPTION:ഹോളി\nAll Kerala State Government offices including pub
  lic sector undertakings functioning in New Delhi only.\n\nhttps://github.c
- om/arsxd/kerala-holidays
+ om/arsxd/kerala-calendar
 LOCATION:New Delhi\, India
-URL:https://github.com/arsxd/kerala-holidays
+URL:https://github.com/arsxd/kerala-calendar
 CATEGORIES:Kerala,New Delhi only
 TRANSP:TRANSPARENT
 STATUS:CONFIRMED

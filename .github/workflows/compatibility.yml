@@ -1,0 +1,36 @@
+name: Update previous calendar URLs
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: previous-calendar-urls
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: arsxd/kerala-holidays
+          path: previous
+          ssh-key: ${{ secrets.LEGACY_FEEDS_KEY }}
+      - name: Keep old subscriptions and annual downloads available
+        run: |
+          set -eu
+          cmp kerala.ics feeds/holidays.ics
+          git ls-files -z -- kerala.ics 'feeds/*' '[0-9][0-9][0-9][0-9]/*' data/years.json |
+            while IFS= read -r -d '' file; do
+              case "$file" in
+                *.ics|*.csv|*.json|*/planner.svg) install -Dm644 "$file" "previous/$file" ;;
+              esac
+            done
+          cd previous
+          git add .
+          git diff --cached --quiet && exit 0
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Sync calendars from arsxd/kerala-calendar at $(git -C .. rev-parse --short HEAD)"
+          git push origin HEAD:main

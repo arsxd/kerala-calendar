@@ -3,8 +3,8 @@
     "source": "Kerala Gazette Extraordinary No. 2800, 18 October 2026 · G.O. (P) No. 22/2026/GAD, 1 October 2026",
     "url": "https://compose.kerala.gov.in/GazetteDownload?gazetteNO=2800&gazetteYear=2026&req=3",
     "pdf_url": "https://kppha.in/uploads/downloads/Govt%20of%20Keralam%20-%20Public%20Holidays%20-2027.pdf",
-    "timestamp": "20261228T091419Z",
-    "sequence": 8,
+    "timestamp": "20261228T101408Z",
+    "sequence": 9,
     "regular": [
       "Sunday",
       "Second Saturday"
@@ -13,7 +13,7 @@
   "2028": {
     "fixed_only": true,
     "source": "2028 fixed-date observances only. Kerala government office closures have not been verified for 2028.",
-    "timestamp": "20261228T091419Z",
-    "sequence": 2
+    "timestamp": "20261228T101408Z",
+    "sequence": 3
   }
 }
