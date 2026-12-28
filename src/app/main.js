@@ -19,7 +19,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    android: "ഫോണിൽ ചേർക്കാൻ ചോദിച്ചില്ലെങ്കിൽ", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -36,7 +36,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    android: "If your phone doesn't ask to add it", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -213,22 +213,22 @@ function sub() {
   const f = FEEDS.find((x) => x.key === S.feed), url = feedUrl(f.key), webcal = url.replace("https:", "webcal:");
   const name = encodeURIComponent("Kerala · " + f.en[0]), enc = encodeURIComponent(webcal);
   const apps = {
-    google: [S.lang === "ml" ? "Google Calendar" : "Google Calendar", S.lang === "ml" ? "ആൻഡ്രോയിഡ് ഫോണുകൾ, ജിമെയിൽ" : "Android phones, Gmail", "https://calendar.google.com/calendar/r?cid=" + enc],
+    google: [S.lang === "ml" ? "Google Calendar" : "Google Calendar", S.lang === "ml" ? "ലിങ്ക് കോപ്പി ചെയ്ത് ഗൂഗിൾ തുറക്കും" : "Copies the link and opens Google", "https://calendar.google.com/calendar/r/settings/addbyurl"],
     apple: ["Apple Calendar", S.lang === "ml" ? "ഐഫോൺ, ഐപാഡ്, മാക്" : "iPhone, iPad and Mac", webcal],
     outlook: ["Outlook.com", S.lang === "ml" ? "വ്യക്തിപരമായ അക്കൗണ്ട്" : "Personal account", "https://outlook.live.com/calendar/0/addfromweb?name=" + name + "&url=" + enc],
     office: ["Microsoft 365", S.lang === "ml" ? "ജോലി / സ്കൂൾ അക്കൗണ്ട്" : "Work or school", "https://outlook.office.com/calendar/0/addfromweb?name=" + name + "&url=" + enc],
   };
   const order = S.plat === "ios" ? ["apple", "google", "outlook", "office"] : S.plat === "android" ? ["google", "outlook", "office"] : ["google", "apple", "outlook", "office"];
   const steps = S.lang === "ml"
-    ? ["താഴെയുള്ള ലിങ്ക് <b>കോപ്പി</b> ചെയ്യുക.", "കമ്പ്യൂട്ടറിൽ <b>calendar.google.com</b> തുറന്ന് Other calendars → <b>From URL</b> എടുക്കുക.", "ലിങ്ക് ഒട്ടിച്ച് <b>Add calendar</b> അമർത്തുക.", "ഫോണിലെ Google Calendar-ൽ ☰ തുറന്ന് <b>Kerala</b> കലണ്ടർ ടിക്ക് ചെയ്യുക."]
-    : ["<b>Copy</b> the link below.", "On a computer, open <b>calendar.google.com</b> → Other calendars → <b>From URL</b>.", "Paste the link and choose <b>Add calendar</b>.", "In Google Calendar on your phone, open ☰ and tick the <b>Kerala</b> calendar."];
+    ? ["മുകളിലെ <b>Google Calendar</b> അമർത്തുക. ലിങ്ക് കോപ്പിയാകും, ഗൂഗിളിന്റെ <b>From URL</b> പേജ് തുറക്കും.", "ലിങ്ക് ഒട്ടിച്ച് <b>Add calendar</b> അമർത്തുക.", "ആ പേജ് തുറക്കുന്നില്ലെങ്കിലോ ആവർത്തിച്ച് റീഡയറക്ട് ചെയ്യുന്നെങ്കിലോ, കമ്പ്യൂട്ടറിൽ <b>calendar.google.com</b> → Other calendars → <b>From URL</b> വഴി ചേർക്കുക.", "ഫോണിലെ Google Calendar-ൽ ☰ തുറന്ന് <b>Kerala</b> കലണ്ടർ ടിക്ക് ചെയ്യുക."]
+    : ["Tap <b>Google Calendar</b> above. It copies the link and opens Google's <b>From URL</b> page.", "Paste the link and choose <b>Add calendar</b>.", "If that page doesn't open or keeps redirecting, do it on a computer: <b>calendar.google.com</b> → Other calendars → <b>From URL</b>.", "In Google Calendar on your phone, open ☰ and tick the <b>Kerala</b> calendar."];
   const checkName = f.name ? f.name[S.lang] : (S.lang === "ml" ? "റിപ്പബ്ലിക് ദിനം" : "Republic Day");
   return `<section class="subs">
     <h2 class="ht">${t().subT}</h2><p>${t().subP}</p>
     ${f.key === "holidays" ? "" : `<p class="adding">${t().adding}: <b>${f[S.lang][0]}</b></p>`}
     <h2><i>1</i>${t().s2}</h2>
-    <div class="apps">${order.map((k, i) => `<a class="app-link ${i === 0 ? "first" : ""}" href="${P.esc(apps[k][2])}" target="_blank" rel="noopener"><span class="ic"><img src="assets/${k}.svg" alt="" width="34" height="34" /></span><span><b>${apps[k][0]}</b><small>${apps[k][1]}</small></span>${P.icon("right")}</a>`).join("")}</div>
-    ${S.plat !== "ios" ? `<p class="stepsT">${t().android}:</p><ol class="steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>` : ""}
+    <div class="apps">${order.map((k, i) => `<a class="app-link ${i === 0 ? "first" : ""}" data-app="${k}" href="${P.esc(apps[k][2])}" target="_blank" rel="noopener"><span class="ic"><img src="assets/${k}.svg" alt="" width="34" height="34" /></span><span><b>${apps[k][0]}</b><small>${apps[k][1]}</small></span>${P.icon("right")}</a>`).join("")}</div>
+    <p class="stepsT">${t().gsteps}</p><ol class="steps">${steps.map((x) => `<li>${x}</li>`).join("")}</ol>
     <div class="copy"><code>${url}</code><button data-copy>${P.icon(S.copied ? "check" : "copy", 18)}${S.copied ? t().copied : t().copy}</button></div>
     <h2><i>2</i>${t().s3}</h2>
     <p class="check">${t().check(P.long(f.check, S.lang), checkName)}</p>
@@ -269,6 +269,8 @@ function go(tab) {
 }
 
 function onClick(e) {
+  // Google has no dependable one-tap subscribe link: copy the address as its "From URL" page opens.
+  if (e.target.closest('[data-app="google"]')) navigator.clipboard?.writeText(feedUrl(S.feed)).catch(() => {});
   const b = e.target.closest("button");
   if (!b) return;
   const d = b.dataset;
