@@ -3,7 +3,7 @@ import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { createCalendar, fromPublished, towns, FIRST, LAST } from "./core.js";
 import "./app.css";
-import { search } from "./search.js";
+import { ask } from "./smart.js";
 import { shareImage } from "./share.js";
 
 const L = {
@@ -21,7 +21,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", shareDay: "ഈ ദിവസം പങ്കുവെക്കാം", shareMonth: "ഈ മാസം പങ്കുവെക്കാം", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "എന്തും ചോദിക്കാം: നാളെ അവധിയുണ്ടോ?", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി മാത്രം", bankOpen: "ബാങ്ക് തുറക്കും", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", open: "തുറക്കുക →", shareDay: "ഈ ദിവസം പങ്കുവെക്കാം", shareMonth: "ഈ മാസം പങ്കുവെക്കാം", locFail: "സ്ഥലം കിട്ടിയില്ല. ലൊക്കേഷൻ അനുമതി നൽകുക, അല്ലെങ്കിൽ പട്ടണം തിരഞ്ഞെടുക്കുക.", locAbroad: "സമയങ്ങൾ ഇന്ത്യൻ സമയത്തിലാണ്, അതിനാൽ ഇന്ത്യയ്ക്ക് പുറത്ത് ലൊക്കേഷൻ ഉപയോഗിക്കാനാവില്ല.", report: "തെറ്റായ തീയതി കണ്ടോ? അറിയിക്കുക", fixedT: "2028: സ്ഥിരം തീയതികൾ", pending: "2028-ലെ സർക്കാർ അവധി പട്ടിക വന്നിട്ടില്ല. സ്ഥിരം തീയതിയുള്ള അവധികൾ മാത്രമാണ് കാണിക്കുന്നത്.", mlApprox: "മലയാളം തീയതി ഏകദേശം", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -38,7 +38,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", shareDay: "Share this day", shareMonth: "Share this month", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Ask: is tomorrow a holiday?", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Banks only", bankOpen: "Banks open", daysAgo: (n) => `${n} days ago`, todayW: "today", open: "Open →", shareDay: "Share this day", shareMonth: "Share this month", locFail: "Could not get your location. Allow location access or pick a town.", locAbroad: "Times are in Indian Standard Time, so location works only in India.", report: "Seen a wrong date? Report it", fixedT: "2028 fixed dates", pending: "The 2028 government holiday list is not out. Only holidays with a fixed date are shown.", mlApprox: "Malayalam date is an estimate", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -80,6 +80,7 @@ function render(anim) {
   $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub, search: find }[S.tab]();
   $("#find").innerHTML = P.icon("search");
   $("#find").setAttribute("aria-label", t().find);
+  rememberQuery();
   // The Subscribe screen already carries the card.
   $("#pop").innerHTML = S.tab === "sub" || S.tab === "search" ? "" : installPopup();
   document.body.classList.toggle("has-popup", Boolean($("#pop").firstChild));
@@ -243,13 +244,32 @@ function result(r) {
     <span class="tags">${r.kind === "bank" ? `<span class="tag shut">${t().bankOnly}</span>` : ""}${tag(t().office, P.officeClosed(r.iso))}${tag(t().bankS2, P.bankClosed(r.iso))}</span></span></button>`;
 }
 
+const examples = {
+  ml: ["നാളെ അവധിയുണ്ടോ?", "അടുത്ത ബാങ്ക് അവധി", "ഓണം എന്നാണ്?", "സെപ്റ്റംബർ അവധികൾ", "നീണ്ട അവധി", "അസ്ർ സമയം"],
+  en: ["Is tomorrow a holiday?", "Next bank holiday", "Days until Christmas", "Holidays in September", "Long weekends", "Asr time Kozhikode"],
+};
+
+function answerCard(a) {
+  const lines = a.lines.map((l) => `<span>${P.esc(l[S.lang])}</span>`).join("");
+  const body = `<strong>${P.esc(a.head[S.lang])}</strong>${lines}`;
+  if (a.href) return `<a class="answer-card" href="${BASE}${a.href}" target="_blank" rel="noopener">${body}<em>${t().open}</em></a>`;
+  return a.iso ? `<button class="answer-card" data-goto="${a.iso}">${body}<em>${t().open}</em></button>` : `<div class="answer-card">${body}</div>`;
+}
+
 function results() {
   if (!S.q.trim()) {
-    const next = data.holidays.filter((h) => h.date >= P.today).slice(0, 5);
-    return `<h3>${t().upcoming}</h3>${next.map((h) => result({ iso: h.date, en: h.en, ml: h.ml || h.en })).join("")}`;
+    const next = data.holidays.filter((h) => h.date >= P.today).slice(0, 4);
+    return `<div class="chips">${examples[S.lang].map((q) => `<button data-ask="${P.esc(q)}">${P.esc(q)}</button>`).join("")}</div>
+      <h3>${t().upcoming}</h3>${next.map((h) => result({ iso: h.date, en: h.en, ml: h.ml || h.en })).join("")}`;
   }
-  const found = search(P, data, S.q);
-  return found.length ? found.map(result).join("") : `<p class="none">${t().findNone}</p>`;
+  const { answer, results: found } = ask(P, data, S.q);
+  if (!answer && !found.length) return `<p class="none">${t().findNone}</p>`;
+  return (answer ? answerCard(answer) : "") + found.map(result).join("");
+}
+
+// Keep the question in the address, so it can be bookmarked or sent to someone.
+function rememberQuery() {
+  history.replaceState(history.state, "", S.tab === "search" && S.q.trim() ? "?q=" + encodeURIComponent(S.q.trim()) : location.pathname);
 }
 
 function find() {
@@ -387,6 +407,7 @@ function onClick(e) {
     installPrompt.userChoice.finally(() => { installPrompt = null; render(); });
   }
   else if ("dismiss" in d) { store.set("install", "dismissed"); render(); }
+  else if (d.ask) { S.q = d.ask; $("#q").value = S.q; $("#results").innerHTML = results(); rememberQuery(); }
   else if (d.share) {
     const options = { lang: S.lang, cal: S.cal, words: { ...t(), app: S.lang === "ml" ? "കേരള കലണ്ടർ" : "Kerala Calendar" } };
     shareImage(P, d.share === "day" ? S.sel : S.ym, options).catch(() => {});
@@ -413,6 +434,7 @@ function fromLink() {
   const day = q.get("date");
   if (/^\d{4}-\d\d-\d\d$/.test(day || "") && P.inRange(day)) { S.sel = day; S.ym = clampMonth(day); S.tab = "today"; }
   if (q.get("subscribe") === "1") S.tab = "sub";
+  if (q.get("q")) { S.q = q.get("q").slice(0, 100); S.tab = "search"; }
   return view;
 }
 
@@ -449,6 +471,7 @@ async function start() {
     if (e.target.id !== "q") return;
     S.q = e.target.value;
     $("#results").innerHTML = results();
+    rememberQuery();
   });
   document.addEventListener("change", (e) => {
     if (!e.target.matches(".town")) return;

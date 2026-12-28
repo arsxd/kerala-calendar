@@ -114,6 +114,15 @@ export function createCalendar({ holidays, bank, hijri, town = "Thiruvananthapur
       days.set(iso, d);
       return d;
     },
+    /** Sun and prayer times for a town without changing the chosen one. */
+    dayIn(name, iso) {
+      const s = almanac(iso, name).solar;
+      return {
+        iso, sunrise: clockText(s.sunrise), sunset: clockText(s.sunset), sunriseMs: +s.sunrise, sunsetMs: +s.sunset,
+        prayer: { Fajr: clockText(s.fajr), Dhuhr: clockText(s.dhuhr), Asr: clockText(s.asr), Maghrib: clockText(s.maghrib), Isha: clockText(s.isha) },
+        star: almanac(iso, name).star,
+      };
+    },
     inRange: (iso) => iso >= FIRST && iso <= LAST,
     hol: (iso) => holByIso[iso],
     wd: (iso) => date(iso).getUTCDay(),
