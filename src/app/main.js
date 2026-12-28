@@ -215,7 +215,7 @@ function cta() {
 function installCard() {
   if (installed()) return "";
   if (!installPrompt && S.plat === "desktop") return "";
-  return `<section class="install"><img src="icon.svg" alt="" width="52" height="52" /><div><b>${t().insT}</b><span>${t().insS}</span></div>
+  return `<section class="install"><img src="${document.querySelector('link[rel="icon"]').getAttribute("href")}" alt="" width="52" height="52" /><div><b>${t().insT}</b><span>${t().insS}</span></div>
     ${installPrompt ? `<button data-install>${t().insB}</button>` : `<p>${S.plat === "ios" ? t().insIos : t().insMenu}</p>`}</section>`;
 }
 
