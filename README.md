@@ -8,10 +8,10 @@ See all 28 Kerala holidays for 2027, including Onam and other celebrations that 
 
 Choose your app and confirm the subscription. New dates appear when your calendar refreshes.
 
-[![Google Calendar on a computer](docs/buttons/google-d90d759f92.svg)](https://calendar.google.com/calendar/render?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple-2545b51c91.svg)](https://arsxd.github.io/kerala-holidays/apple.html)<br>[![Outlook.com for personal accounts](docs/buttons/outlook-699521a1c7.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Microsoft 365 for work or school](docs/buttons/office-f11be47246.svg)](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
+[![Google Calendar on a computer](docs/buttons/google-d90d759f92.svg)](https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Apple Calendar](docs/buttons/apple-2545b51c91.svg)](https://arsxd.github.io/kerala-holidays/apple.html)<br>[![Outlook.com for personal accounts](docs/buttons/outlook-699521a1c7.svg)](https://outlook.live.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics) [![Microsoft 365 for work or school](docs/buttons/office-f11be47246.svg)](https://outlook.office.com/calendar/0/addfromweb?name=Kerala%20%C2%B7%20Holidays&url=webcal%3A%2F%2Farsxd.github.io%2Fkerala-holidays%2Fkerala.ics)
 
 <details>
-<summary>Calendar didn’t open? Set it up manually</summary>
+<summary>Calendar didn’t open or kept redirecting? Set it up manually</summary>
 
 ### Google Calendar
 
