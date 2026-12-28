@@ -5,7 +5,7 @@ import { SITE } from "./site.js";
 
 const ADDRESS = SITE.replace(/^https:\/\/|\/$/g, "");
 // Things you can tap but cannot use in a picture.
-const CONTROLS = ".calsw, .cta, .tips, .share, .report, .leafnav, .hint, .leaf.under, .box, .chips, .answer-card em, .approx, .pending, .sr, .links, .install";
+const CONTROLS = ".calsw, .cta, .tips, .share, .report, .leafnav, .hint, .leaf.under, .box, .chips, .answer-card em, .approx, .pending, .sr, .links, .install, .toolbar button, .fields, button.cta";
 
 /** A copy of the current screen with the app header, without its controls. */
 export function poster(view, { name, title }) {
@@ -34,8 +34,8 @@ async function render(view, words) {
   const holder = Object.assign(document.createElement("div"), { className: "shot-holder" });
   const shot = poster(view, words);
   // A town dropdown loses its choice when copied: read it from the live screen.
-  const chosen = view.querySelector(".leaf.top select")?.selectedOptions[0]?.textContent;
-  const town = shot.querySelector(".leaf.top .pray h3 span:last-child");
+  const chosen = view.querySelector(".leaf.top select, .tool .pray select")?.selectedOptions[0]?.textContent;
+  const town = shot.querySelector(".pray h3 span:last-child");
   if (chosen && town) town.textContent = chosen;
   holder.append(shot);
   document.body.append(holder);

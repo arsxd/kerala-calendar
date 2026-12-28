@@ -195,8 +195,8 @@ export function ask(P, data, query) {
   take(state, FILLER);
   const rest = state.q;
 
-  if (state.birth) return done({ head: both("Birth star finder", "ജന്മനക്ഷത്രം കണ്ടെത്താം"), lines: [], href: "nakshatra-finder/" });
-  if (state.convert) return done({ head: both("Malayalam date converter", "മലയാളം തീയതി കൺവെർട്ടർ"), lines: [], href: "malayalam-date-converter/" });
+  if (state.birth) return done({ head: both("Birth star finder", "ജന്മനക്ഷത്രം കണ്ടെത്താം"), lines: [], tool: "star" });
+  if (state.convert) return done({ head: both("Malayalam date converter", "മലയാളം തീയതി കൺവെർട്ടർ"), lines: [], tool: "convert" });
   if (state.longWeekend) {
     const list = P.longBreaks(2027, 20).filter((b) => b.to >= P.today);
     return done({
@@ -205,7 +205,7 @@ export function ask(P, data, query) {
         `${P.short(b.from, "en")} – ${P.short(b.to, "en")}: ${b.days} days, ${b.leave.length ? `${b.leave.length} leave` : "no leave"}`,
         `${P.short(b.from, "ml")} – ${P.short(b.to, "ml")}: ${b.days} ദിവസം, ${b.leave.length ? `${b.leave.length} ലീവ്` : "ലീവ് വേണ്ട"}`,
       )),
-      href: "2027/long-weekends/",
+      tool: "long",
     });
   }
   if (state.secondSat) {

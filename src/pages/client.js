@@ -1,6 +1,6 @@
 // Interactive parts of the search pages.
 import { createCalendar, fromPublished, shift, starMl, starNames, mlMonthEn } from "../app/core.js";
-import { starAt } from "../almanac.mjs";
+import { birthStar, fromMalayalam } from "../app/tools.js";
 import { dayBody } from "./render.js";
 
 const body = document.body;
@@ -43,11 +43,7 @@ async function converter() {
     $("ml-result").textContent = `${m.month} ${m.day}, ${m.year} (${mlMonthEn[m.month]}) · ${star} (${P.star(star, "en")})`;
   };
   const fromMl = () => {
-    const month = $("mlm").value, day = Number($("mld").value), hits = [];
-    for (let d = "2026-01-01"; d <= "2027-12-31"; d = shift(d, 1)) {
-      const m = P.alt(d, "malayalam", "ml");
-      if (m.month === month && m.day === day) hits.push(`${label(d)} (${m.year})`);
-    }
+    const hits = fromMalayalam(P, $("mlm").value, Number($("mld").value)).map((h) => `${label(h.iso)} (${h.year})`);
     $("greg-result").textContent = hits.length ? hits.join(" · ") : "That month does not have this day in 2026 or 2027.";
   };
   $("greg").value = P.today >= "2026-01-01" && P.today <= "2027-12-31" ? P.today : "2027-01-01";
@@ -63,14 +59,9 @@ function finder() {
   const show = () => {
     const dob = $("dob").value, tob = $("tob").value, out = $("star-result");
     if (!dob || !$("dob").validity.valid) return void (out.textContent = "Enter a date of birth.");
-    const at = (time) => starAt(new Date(`${dob}T${time}:00+05:30`));
-    if (tob) {
-      const s = at(tob);
-      out.textContent = `Birth star: ${name(s.index)}${s.edge ? ". This is close to a change of star, so confirm the birth time." : ""}`;
-      return;
-    }
-    const first = at("00:00").index, last = at("23:59").index;
-    out.textContent = first === last ? `Birth star: ${name(first)}` : `The star changed that day: ${name(first)} then ${name(last)}. Add the birth time.`;
+    const { stars, edge } = birthStar(dob, tob);
+    if (tob) out.textContent = `Birth star: ${name(stars[0])}${edge ? ". This is close to a change of star, so confirm the birth time." : ""}`;
+    else out.textContent = stars.length === 1 ? `Birth star: ${name(stars[0])}` : `The star changed that day: ${name(stars[0])} then ${name(stars[1])}. Add the birth time.`;
   };
   $("finder").oninput = show;
   $("finder").onsubmit = (e) => e.preventDefault();

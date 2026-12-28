@@ -8,6 +8,7 @@ import { SITE, SOURCE, SUPPORT, FEEDBACK_KEY } from "./site.js";
 import { sendFeedback } from "./feedback.js";
 import { buildOf, newerBuild } from "./update.js";
 import { shareView } from "./share.js";
+import { TOOLS, toolScreen, toolResults } from "./tools.js";
 
 const L = {
   ml: { mark: "കേരള <span>കലണ്ടർ</span>", month: "മാസം", today: "ഇന്ന്", hol: "അവധികൾ", prev: "മുൻ മാസം", next: "അടുത്ത മാസം",
@@ -80,13 +81,14 @@ function render(anim) {
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
   $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "more"]]
     .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
-  $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub, search: find }[S.tab]();
+  $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + (S.tool ? tool() : { month, today, hol, sub, search: find }[S.tab]());
   // Once the popup is closed, the offer stays at the end of the main screens.
   if (["month", "today", "hol"].includes(S.tab) && store.get("install") === "dismissed") $("#view").insertAdjacentHTML("beforeend", installCard());
   $("#find").innerHTML = P.icon("search");
   // The Android app's web view cannot share files yet.
   $("#share").innerHTML = P.icon("share");
-  $("#share").hidden = native || S.tab === "sub";
+  // Not on the form tools: a picture of them could carry a date of birth.
+  $("#share").hidden = native || (S.tab === "sub" && !["long", "bank", "prayer"].includes(S.tool));
   $("#share").setAttribute("aria-label", t().share);
   $("#find").setAttribute("aria-label", t().find);
   rememberQuery();
@@ -94,6 +96,11 @@ function render(anim) {
   $("#pop").innerHTML = update && update !== skippedUpdate ? updatePopup() : S.tab === "sub" || S.tab === "search" ? "" : installPopup();
   document.body.classList.toggle("has-popup", Boolean($("#pop").firstChild));
   if (S.tab === "today") wireLeaf(anim);
+  if (anim === "push") $(".tool")?.classList.add("enter");
+}
+
+function tool() {
+  return toolScreen(P, S, { bankList: data.bankList, prayers, today: P.inRange(P.today) ? P.today : FIRST });
 }
 
 function calSwitch() {
@@ -259,7 +266,7 @@ const examples = {
 function answerCard(a) {
   const lines = a.lines.map((l) => `<span>${P.esc(l[S.lang])}</span>`).join("");
   const body = `<strong>${P.esc(a.head[S.lang])}</strong>${lines}`;
-  if (a.href) return `<a class="answer-card" href="${SITE}${a.href}" target="_blank" rel="noopener">${body}<em>${t().open}</em></a>`;
+  if (a.tool) return `<button class="answer-card" data-tool="${a.tool}">${body}<em>${t().open}</em></button>`;
   return a.iso ? `<button class="answer-card" data-goto="${a.iso}">${body}<em>${t().open}</em></button>` : `<div class="answer-card">${body}</div>`;
 }
 
@@ -276,7 +283,8 @@ function results() {
 
 // Keep the question in the address, so it can be bookmarked or sent to someone.
 function rememberQuery() {
-  history.replaceState(history.state, "", S.tab === "search" && S.q.trim() ? "?q=" + encodeURIComponent(S.q.trim()) : location.pathname);
+  const query = S.tool ? "?tool=" + S.tool : S.tab === "search" && S.q.trim() ? "?q=" + encodeURIComponent(S.q.trim()) : "";
+  history.replaceState(history.state, "", query || location.pathname);
 }
 
 function find() {
@@ -302,8 +310,8 @@ function share() {
     sharedBy: t().sharedBy,
     title: S.tab === "search" ? S.q.trim() : "",
   };
-  const ready = readyPicture?.of === location.href + S.tab + S.sel + S.lang + S.cal ? readyPicture.file : null;
-  const key = location.href + S.tab + S.sel + S.lang + S.cal;
+  const ready = readyPicture?.of === location.href + S.tab + S.tool + S.sel + S.lang + S.cal ? readyPicture.file : null;
+  const key = location.href + S.tab + S.tool + S.sel + S.lang + S.cal;
   shareView($("#view"), words, ready).then(({ status, file }) => {
     readyPicture = file ? { file, of: key } : null;
     if (status === "paste") toast(t().pasteCaption);
@@ -325,18 +333,18 @@ function cta() {
 // Chrome offers a real install prompt; iPhone and the rest need the menu steps.
 // Tools, project links and support, below the subscription steps.
 function moreLinks() {
-  const root = native ? SITE : "";
-  const link = (href, name, outside) => `<a href="${href}" ${outside ? 'target="_blank" rel="noopener"' : ""}><span>${name}</span>${P.icon("right", 18)}</a>`;
+  const names = { long: t().longW, bank: t().bankH, convert: t().convert, star: t().birth, prayer: t().prayer };
+  const link = (href, name) => `<a href="${href}" target="_blank" rel="noopener"><span>${name}</span>${P.icon("right", 18)}</a>`;
   return `<section class="links">
     <h2>${t().tools}</h2>
-    ${[["today/", t().today], ["2027/long-weekends/", t().longW], ["2027/bank-holidays/", t().bankH], ["malayalam-date-converter/", t().convert], ["nakshatra-finder/", t().birth], ["prayer-times/kozhikode/", t().prayer]].map(([p, n]) => link(root + p, n)).join("")}
+    ${TOOLS.map((k) => `<button data-tool="${k}"><span>${names[k]}</span>${P.icon("right", 18)}</button>`).join("")}
     <h2>${t().about}</h2>
     <p>${t().aboutText}</p>
     <div class="project">
       <a href="${SOURCE}" target="_blank" rel="noopener">${GITHUB_MARK}<span>GitHub</span></a>
       ${native ? "" : `<a href="${SUPPORT}" target="_blank" rel="noopener">${CUP}<span>${t().coffee}</span></a>`}
     </div>
-    ${FEEDBACK_KEY ? feedbackForm() : link(REPORT, t().reportShort, true)}
+    ${FEEDBACK_KEY ? feedbackForm() : link(REPORT, t().reportShort)}
   </section>`;
 }
 
@@ -452,9 +460,14 @@ function wireLeaf(anim) {
   });
 }
 
-function go(tab) {
-  if (tab !== S.tab) history.pushState({ tab }, "");
+function go(tab, tool = "") {
+  if (tab !== S.tab || tool !== S.tool) {
+    // Remember where this screen was scrolled, for the way back.
+    history.replaceState({ ...history.state, y: scrollY }, "");
+    history.pushState({ tab, tool, pushed: true }, "");
+  }
   S.tab = tab;
+  S.tool = tool;
 }
 
 // Prayer and daily timings for where the visitor is. The position stays on this device.
@@ -506,6 +519,13 @@ function onClick(e) {
     S.draft.about = d.report || "holiday list";
     go("sub"); render(); $("#feedback")?.scrollIntoView(); $("#fb-message")?.focus();
   }
+  else if (d.tool) { go("sub", d.tool); render("push"); scrollTo(0, 0); }
+  else if ("back" in d) {
+    if (history.state?.pushed) history.back();
+    else { go("sub"); render(); scrollTo(0, 0); }
+  }
+  else if (d.subscribe) { S.feed = d.subscribe; go("sub"); render(); scrollTo(0, 0); }
+  else if (d.pmonth) { let [y, m] = S.pm; m += +d.pmonth; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.pm = [y, m]; render(); }
   else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); if (d.tab === "search") $("#q").focus(); }
   else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }
   else if (d.day || d.goto) {
@@ -528,6 +548,7 @@ function fromLink() {
   const day = q.get("date");
   if (/^\d{4}-\d\d-\d\d$/.test(day || "") && P.inRange(day)) { S.sel = day; S.ym = clampMonth(day); S.tab = "today"; }
   if (q.get("subscribe") === "1") S.tab = "sub";
+  if (TOOLS.includes(q.get("tool"))) { S.tab = "sub"; S.tool = q.get("tool"); }
   if (q.get("q")) { S.q = q.get("q").slice(0, 100); S.tab = "search"; }
   return view;
 }
@@ -552,17 +573,32 @@ async function start() {
   S = {
     tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
     sel: P.inRange(P.today) ? P.today : FIRST,
-    q: "", draft: { message: "", email: "", about: "" },
+    q: "", tool: "", pm: null, conv: { greg: "", month: "", day: 1 }, birth: { dob: "", tob: "" }, draft: { message: "", email: "", about: "" },
     ym: null, feed: "holidays", plat: platform(), copied: false,
     cal: P.calendars[store.get("cal")] ? store.get("cal") : "malayalam",
   };
   S.ym = clampMonth(S.sel);
+  S.pm = S.ym;
+  // The converter opens on today's date.
+  S.conv.greg = S.sel;
+  S.conv.month = P.alt(S.sel, "malayalam", "ml").month;
+  S.conv.day = P.alt(S.sel, "malayalam", "ml").day;
   const view = fromLink();
-  history.replaceState({ tab: S.tab }, "");
+  history.scrollRestoration = "manual";
+  history.replaceState({ tab: S.tab, tool: S.tool }, "");
   document.addEventListener("click", onClick);
   document.addEventListener("submit", onFeedback);
   document.addEventListener("input", (e) => { if (e.target.closest(".feedback")) S.draft[e.target.name] = e.target.value; });
   // Typing only redraws the results, so the keyboard stays up.
+  const onField = (e) => {
+    const form = e.target.closest("[data-form]");
+    if (!form) return;
+    (form.dataset.form === "star" ? S.birth : S.conv)[e.target.name] = e.target.value;
+    for (const [id, html] of Object.entries(toolResults(P, S))) $("#" + id).innerHTML = html;
+  };
+  document.addEventListener("input", onField);
+  // Enter in a field must not reload the page.
+  document.addEventListener("submit", (e) => { if (e.target.matches("[data-form]")) e.preventDefault(); });
   document.addEventListener("input", (e) => {
     if (e.target.id !== "q") return;
     S.q = e.target.value;
@@ -580,7 +616,7 @@ async function start() {
     if (e.key === "ArrowRight") step(1);
     if (e.key === "ArrowLeft") step(-1);
   });
-  addEventListener("popstate", (e) => { S.tab = e.state?.tab || "month"; render(); });
+  addEventListener("popstate", (e) => { S.tab = e.state?.tab || "month"; S.tool = e.state?.tool || ""; render(); scrollTo(0, e.state?.y || 0); });
   // Android back: previous tab first, then leave the app from the calendar.
   if (native) App.addListener("backButton", () => (S.tab === "month" ? App.exitApp() : history.back()));
   render();
