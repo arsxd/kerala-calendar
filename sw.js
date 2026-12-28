@@ -32,6 +32,10 @@ self.addEventListener("install", (event) =>
           ...new Set([
             ...assets,
             "manifest.webmanifest",
+            "assets/app-192.png",
+            "assets/app-512.png",
+            "assets/touch-180.png",
+            "assets/maskable-512.png",
             ...["apple", "google", "office", "outlook"].map(
               (app) => "assets/" + app + ".svg",
             ),

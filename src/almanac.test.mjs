@@ -1,6 +1,13 @@
 import { strict as assert } from "node:assert";
 import { readFileSync } from "node:fs";
-import { almanac, malayalam, shift, towns, era } from "./almanac.mjs";
+import {
+  almanac,
+  malayalam,
+  shift,
+  towns,
+  era,
+  alternateDate,
+} from "./almanac.mjs";
 const { events } = JSON.parse(readFileSync("2027/calendar.json"));
 for (const row of events.filter((e) => e.malayalam)) {
   const ml = malayalam(row.date);
@@ -13,6 +20,11 @@ for (let iso = "2027-01-01"; iso < "2028-01-01"; iso = shift(iso, 1)) {
   assert(next.day === 1 || next.day === ml.day + 1);
   for (const town in towns) {
     const a = almanac(iso, town);
+    assert(
+      a.solar.sunrise <= a.rahuWindow[0] &&
+        a.rahuWindow[0] < a.rahuWindow[1] &&
+        a.rahuWindow[1] <= a.solar.sunset,
+    );
     assert(a.star && a.tithi && a.phase);
     const { fajr, sunrise, dhuhr, asr, maghrib, isha } = a.solar;
     assert(
@@ -42,3 +54,15 @@ assert.match(era("2027-01-26", "indian"), /1948/);
 console.log(
   "28 published Malayalam dates, all 2027 town/day calculations and two prayer timetable samples passed",
 );
+
+for (const calendar of ["indian", "islamic-civil", "malayalam"]) {
+  for (let d = "2027-01-01"; d < "2029-01-01"; d = shift(d, 1)) {
+    const item = alternateDate(d, calendar);
+    assert(item.name && item.year && item.day > 0 && item.day <= 32, d);
+    if (calendar !== "malayalam") {
+      assert(era(d, calendar).startsWith(item.day + " " + item.name), d);
+      assert.equal(item.approx, calendar === "islamic-civil");
+    }
+  }
+}
+console.log("Secondary dates checked for all 731 days including leap day.");

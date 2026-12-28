@@ -1442,42 +1442,6 @@ summary {
 #grid button:not(.named):hover {
   background: var(--tint);
 }
-#prayer-preview {
-  order: 5;
-}
-.prayer-link {
-  margin-top: 18px;
-  border-radius: 16px;
-  background: var(--tint);
-  color: var(--leaf);
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 16px 18px;
-  font-size: 16px;
-  width: 100%;
-  text-align: left;
-  cursor: pointer;
-  font-variant-numeric: tabular-nums;
-}
-.prayer-link svg {
-  flex: none;
-  width: 24px;
-  height: 24px;
-}
-.prayer-link svg:last-child {
-  margin-left: auto;
-  width: 16px;
-}
-.prayer-link small {
-  font-size: 13px;
-  color: inherit;
-  margin-bottom: 4px;
-}
-.prayer-link strong {
-  font-weight: 600;
-}
-.prayer-link em,
 .prayer-badge em {
   display: inline-block;
   font-size: 13px;
@@ -1583,7 +1547,7 @@ summary {
   width: 18px;
 }
 #source :is(#appLinks, .resources) a:hover,
-.prayer-link:hover {
+.strip-items button:hover {
   box-shadow: 0 0 0 1px var(--leaf);
 }
 #source summary {
@@ -1674,18 +1638,6 @@ summary {
   }
   #dates:not(.listView) #count {
     font-size: 14px;
-  }
-  .prayer-link {
-    font-size: 14px;
-    padding: 12px;
-    gap: 10px;
-    margin-top: 10px;
-  }
-  .prayer-link small {
-    font-size: 12px;
-  }
-  .prayer-link svg:first-child {
-    width: 20px;
   }
   .resources {
     grid-template-columns: 1fr 1fr;
@@ -1780,5 +1732,272 @@ summary {
   }
   #language button {
     padding: 0 4px;
+  }
+}
+
+#dates {
+  row-gap: 0;
+}
+#day-preview {
+  order: 5;
+}
+#day-preview:empty {
+  display: none;
+}
+.date-options,
+.strip-heading,
+.strip-heading label,
+.strip-items button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.date-options {
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--dim);
+  min-height: 38px;
+}
+.date-options label {
+  flex-shrink: 0;
+}
+.date-options select,
+.strip-heading select {
+  color: var(--leaf);
+  font-weight: 550;
+  min-height: 38px;
+}
+.date-options select {
+  field-sizing: content;
+  max-width: 136px;
+}
+#range {
+  font-size: 12px;
+  text-align: right;
+  line-height: 1.45;
+}
+#grid.dual button {
+  height: 52px;
+  width: min(90%, 48px);
+  border-radius: 14px;
+  line-height: 1.15;
+  align-content: center;
+  gap: 2px;
+}
+#grid.dual button span {
+  font-size: 13px;
+  font-weight: 450;
+  color: var(--dim);
+}
+#grid.dual .named span {
+  color: white;
+}
+#grid.dual button .new-month {
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.today-strip {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  color: var(--ink);
+}
+.strip-heading {
+  margin-bottom: 6px;
+}
+.strip-heading h2 {
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: -0.4px;
+}
+.strip-heading time {
+  font-size: 13px;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: var(--dim);
+  margin-left: 5px;
+}
+.strip-heading > label {
+  margin-left: auto;
+  color: var(--leaf);
+  font-size: 14px;
+  gap: 3px;
+}
+.strip-heading label svg {
+  width: 17px;
+}
+.strip-heading > button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--surface);
+  flex-shrink: 0;
+}
+#customize {
+  margin: auto;
+  padding: 22px;
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--ink);
+  width: min(320px, 92vw);
+  box-shadow: 0 10px 50px #0002;
+}
+#customize::backdrop {
+  background: #081a1855;
+  backdrop-filter: blur(3px);
+}
+#customize h3 {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+#customize label {
+  min-height: 46px;
+}
+#customize input {
+  width: 20px;
+  height: 20px;
+  appearance: auto;
+  accent-color: #106047;
+  padding: 0;
+}
+#customize button,
+#install {
+  background: var(--leaf);
+  color: var(--surface);
+  border-radius: 24px;
+  min-height: 42px;
+  width: 100%;
+  margin-top: 10px;
+}
+.strip-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.strip-items .daylight,
+.strip-items button:nth-child(2):last-child {
+  grid-column: 1/-1;
+}
+.strip-items .daylight {
+  padding: 10px 16px;
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .strip-items {
+    grid-template-columns: 1fr;
+  }
+}
+.strip-items button {
+  font-size: 16px;
+  font-weight: 570;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  border-radius: 16px;
+  background: var(--surface);
+  padding: 12px 18px;
+  justify-content: space-between;
+}
+.strip-items svg {
+  width: 16px;
+  flex: none;
+  color: var(--dim);
+}
+.strip-items small {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.strip-items .daylight {
+  background: linear-gradient(110deg, #fff1d8, #eff4fa);
+  font-size: 14px;
+  gap: 10px;
+}
+:root[data-theme="dark"] .daylight {
+  background: linear-gradient(110deg, #453423, #192f3f);
+}
+.daylight span:nth-child(-n + 2) {
+  white-space: nowrap;
+}
+.strip-items .daylight small {
+  color: inherit;
+  opacity: 0.8;
+}
+.strip-items .daylight span:last-child {
+  text-align: right;
+}
+#install {
+  width: auto;
+  padding: 0 16px;
+}
+@media (max-width: 1000px) {
+  .strip-items button {
+    padding: 11px 12px;
+    font-size: 15px;
+  }
+  .strip-items .daylight {
+    font-size: 13px;
+  }
+}
+@media (max-width: 800px) {
+  .strip-items {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .strip-items button {
+    padding: 9px 14px;
+  }
+  .strip-items .daylight {
+    font-size: 14px;
+  }
+  .strip-heading time {
+    display: block;
+    margin: 0;
+    font-size: 12px;
+  }
+  .strip-heading h2 {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .strip-heading > label {
+    font-size: 13px;
+  }
+  .strip-heading select {
+    min-width: 0;
+    max-width: 46vw;
+  }
+  .strip-heading {
+    gap: 5px;
+  }
+  #grid.dual button {
+    height: 45px;
+    font-size: 17px;
+  }
+  #grid.dual button span {
+    font-size: 12px;
+  }
+  .date-options {
+    font-size: 12px;
+  }
+  .date-options:has(#range:empty) {
+    justify-content: center;
+  }
+  #grid {
+    padding-bottom: 2px;
+  }
+  #range {
+    font-size: 11px;
+  }
+  .today-strip {
+    margin-top: 10px;
+  }
+}
+@media (display-mode: standalone) {
+  header {
+    padding-top: env(safe-area-inset-top);
+  }
+  main {
+    padding-bottom: calc(18px + env(safe-area-inset-bottom));
   }
 }

@@ -103,12 +103,14 @@ export function almanac(iso, town, hanafi = false) {
   const longitude = (EclipticGeoMoon(sunrise).lon - offset + 360) % 360;
   const slot = [7, 1, 6, 4, 5, 3, 2][new Date(iso).getUTCDay()];
   const eighth = (sunset - sunrise) / 8;
-  const rahu = [slot, slot + 1]
-    .map((i) => time(+sunrise + Math.round((i * eighth) / 60000) * 60000))
-    .join(" – ");
+  const rahuWindow = [slot, slot + 1].map(
+    (i) => +sunrise + Math.round((i * eighth) / 60000) * 60000,
+  );
+  const rahu = rahuWindow.map(time).join(" – ");
   return {
     solar,
     rahu,
+    rahuWindow,
     qibla: Math.round(Qibla(point)),
     star: stars[Math.floor((longitude * 27) / 360)],
     phase: phases[Math.round(phase / 45) % 8],
@@ -120,7 +122,9 @@ export function almanac(iso, town, hanafi = false) {
           : (t < 15 ? "Shukla " : "Krishna ") + tithis[t % 15],
   };
 }
-export function era(iso, calendar) {
+const formatters = new Map();
+function dateFormatter(calendar) {
+  if (formatters.has(calendar)) return formatters.get(calendar);
   const fmt = new Intl.DateTimeFormat("en-IN", {
     timeZone,
     calendar,
@@ -128,6 +132,25 @@ export function era(iso, calendar) {
     month: "long",
     year: "numeric",
   });
+  formatters.set(calendar, fmt);
+  return fmt;
+}
+export function alternateDate(iso, calendar) {
+  if (calendar === "malayalam") return malayalam(iso);
+  const fmt = dateFormatter(calendar);
+  if (fmt.resolvedOptions().calendar !== calendar) return null;
+  const parts = Object.fromEntries(
+    fmt.formatToParts(new Date(iso)).map(({ type, value }) => [type, value]),
+  );
+  return {
+    day: Number(parts.day),
+    name: parts.month,
+    year: parts.year,
+    approx: calendar === "islamic-civil",
+  };
+}
+export function era(iso, calendar) {
+  const fmt = dateFormatter(calendar);
   return fmt.resolvedOptions().calendar === calendar
     ? fmt.format(new Date(iso))
     : "Unavailable";

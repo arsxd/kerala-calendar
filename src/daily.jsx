@@ -60,30 +60,121 @@ function upcomingPrayer(solar, now, iso, town, asr) {
   };
 }
 
-export function PrayerPreview({ onOpen }) {
-  const [saved] = useSetting("town", "Thiruvananthapuram");
+export function TodayPreview({ onOpen }) {
+  const [saved, setTown] = useSetting("town", "Thiruvananthapuram");
   const town = Object.hasOwn(towns, saved) ? saved : "Thiruvananthapuram";
   const [asr] = useSetting("asr", "Shafi");
+  const [panch, setPanch] = useSetting("preview.panchangam", "yes");
+  const [prayer, setPrayer] = useSetting("preview.prayer", "yes");
   const now = useClock();
   const iso = todayIST();
-  const { solar } = useMemo(
+  const { solar, rahu, rahuWindow, star, tithi, phase } = useMemo(
     () => almanac(iso, town, asr === "Hanafi"),
     [iso, town, asr],
   );
-  const next = upcomingPrayer(solar, now, iso, town, asr);
+  const next = prayer === "yes" && upcomingPrayer(solar, now, iso, town, asr);
+  const arrow = (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M9 6l6 6-6 6" />
+    </svg>
+  );
   return (
-    <button className="prayer-link" onClick={onOpen}>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z M17 3v6m-3-3h6" />
-      </svg>
-      <span>
-        <small>Islamic prayer time · {town}</small>
-        <strong>Next · {next.when}</strong> <em>{next.remaining}</em>
-      </span>
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M9 6l6 6-6 6" />
-      </svg>
-    </button>
+    <section className="today-strip" aria-label="Today in Kerala">
+      <div className="strip-heading">
+        <h2>
+          Today <time dateTime={iso}>{pretty(iso)}</time>
+        </h2>
+        <label>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+            <circle cx="12" cy="10" r="2.5" />
+          </svg>
+          <select
+            aria-label="Town for local times"
+            value={town}
+            onChange={(e) => setTown(e.target.value)}
+          >
+            {Object.keys(towns).map((t) => (
+              <option key={t}>{t}</option>
+            ))}
+          </select>
+        </label>
+        <button
+          aria-label="Customize today"
+          title="Customize today"
+          popoverTarget="customize"
+        >
+          <svg viewBox="0 0 24 24">
+            <path d="M3 7h5m4 0h9M3 17h10m4 0h4" />
+            <circle cx="10" cy="7" r="2" />
+            <circle cx="15" cy="17" r="2" />
+          </svg>
+        </button>
+        <div popover="auto" id="customize">
+          <h3>Show on the homepage</h3>
+          <label>
+            <input
+              type="checkbox"
+              checked={panch === "yes"}
+              onChange={(e) => setPanch(e.target.checked ? "yes" : "no")}
+            />{" "}
+            Panchangam
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={prayer === "yes"}
+              onChange={(e) => setPrayer(e.target.checked ? "yes" : "no")}
+            />{" "}
+            Islamic prayer time
+          </label>
+          <button popoverTarget="customize" popoverTargetAction="hide">
+            Done
+          </button>
+        </div>
+      </div>
+      <div className="strip-items">
+        <button className="daylight" onClick={() => onOpen(null)}>
+          <span>
+            <small>Sunrise</small>
+            {time(solar.sunrise)}
+          </span>
+          <span>
+            <small>Sunset</small>
+            {time(solar.sunset)}
+          </span>
+          <span>
+            <small>Moon</small>
+            {phase}
+          </span>
+        </button>
+        {panch === "yes" && (
+          <button className="panch-link" onClick={() => onOpen("panchangam")}>
+            <span>
+              <small>
+                Panchangam · Rahu Kalam
+                {now >= rahuWindow[0] && now < rahuWindow[1] && " · Now"}
+              </small>
+              {rahu}
+              <small>
+                <span lang="ml">{star}</span> · {tithi}
+              </small>
+            </span>
+            {arrow}
+          </button>
+        )}
+        {next && (
+          <button className="prayer-link" onClick={() => onOpen("prayer")}>
+            <span>
+              <small>Islamic prayer time</small>
+              {next.when}
+              <small>Next prayer {next.remaining}</small>
+            </span>
+            {arrow}
+          </button>
+        )}
+      </div>
+    </section>
   );
 }
 const pretty = (iso) => iso.split("-").reverse().join("-");
@@ -119,7 +210,7 @@ function Panel({ name, summary, children, reveal }) {
   );
 }
 export function Daily({
-  focusPrayer,
+  focusPanel,
   preferML,
   siteUrl,
   iso,
@@ -335,7 +426,11 @@ export function Daily({
             Moon<strong>{a.phase}</strong>
           </span>
         </div>
-        <Panel name="Panchangam" summary={a.star}>
+        <Panel
+          name="Panchangam"
+          summary={a.star}
+          reveal={focusPanel === "panchangam"}
+        >
           <Pair name="Nakshatram">{a.star}</Pair>
           <Pair name="Tithi">{a.tithi}</Pair>
           <Pair name="Rahu Kalam">{a.rahu}</Pair>
@@ -346,7 +441,7 @@ export function Daily({
         </Panel>
         <Panel
           name="Islamic prayer time"
-          reveal={focusPrayer}
+          reveal={focusPanel === "prayer"}
           summary={
             prayer ? (
               <b className="prayer-badge">

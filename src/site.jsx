@@ -1,5 +1,5 @@
-import { Daily, PrayerPreview } from "./daily";
-import { todayIST, malayalam } from "./almanac.mjs";
+import { Daily, TodayPreview } from "./daily";
+import { todayIST, malayalam, alternateDate } from "./almanac.mjs";
 import { createRoot } from "react-dom/client";
 import { GlassButton } from "./glass/glass-button";
 import { GlassTabs } from "./glass/glass-tabs";
@@ -123,7 +123,7 @@ async function load(targetMonth) {
   render();
   plan();
 }
-const preview = createRoot($("prayer-preview"));
+const preview = createRoot($("day-preview"));
 const systemTheme = matchMedia("(prefers-color-scheme: dark)");
 function applyTheme() {
   const choice = $("theme").value;
@@ -149,7 +149,7 @@ $("theme").onchange = () => {
 };
 systemTheme.addEventListener("change", applyTheme);
 applyTheme();
-let focusPrayer = false;
+let focusPanel = null;
 let useMalayalam = false;
 try {
   useMalayalam = localStorage.getItem("kerala.names") === "ml";
@@ -260,9 +260,9 @@ function render() {
   }
   preview.render(
     monthly ? (
-      <PrayerPreview
-        onOpen={() => {
-          focusPrayer = true;
+      <TodayPreview
+        onOpen={(panel) => {
+          focusPanel = panel;
           goDay(todayIST());
         }}
       />
@@ -771,7 +771,7 @@ async function showDaily() {
   const y = dailyDate.slice(0, 4);
   dailyRoot.render(
     <Daily
-      focusPrayer={focusPrayer}
+      focusPanel={focusPanel}
       preferML={useMalayalam}
       siteUrl={base}
       iso={dailyDate}
@@ -803,13 +803,30 @@ async function showDaily() {
       }}
     />,
   );
-  focusPrayer = false;
+  focusPanel = null;
 }
+const alternate = $("alternate");
+try {
+  const previous = localStorage.getItem("kerala.alternate");
+  if (Array.from(alternate.options).some((o) => o.value === previous))
+    alternate.value = previous;
+} catch {}
+alternate.onchange = () => {
+  try {
+    localStorage.setItem("kerala.alternate", alternate.value);
+  } catch {}
+  drawMonth();
+};
+
 function drawMonth() {
   const first = new Date(Date.UTC(year, month - 1, 1));
   const total = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const grid = $("grid");
   grid.replaceChildren();
+  const calendar = alternate.value;
+  grid.classList.toggle("dual", !!calendar);
+  const ranges = [];
+  let estimated = false;
   for (let n = 1; n <= total; n++) {
     const iso = year + "-" + pad(month) + "-" + pad(n);
     const holiday = selected.find((e) => e.date === iso);
@@ -823,6 +840,16 @@ function drawMonth() {
       !(keyBank && holiday.name === holiday.regular_closure);
     const cell = document.createElement("button");
     cell.textContent = n;
+    const extra = calendar && alternateDate(iso, calendar);
+    if (extra) {
+      const sub = document.createElement("span");
+      sub.textContent = extra.day;
+      sub.className = extra.day === 1 ? "new-month" : "";
+      cell.append(sub);
+      estimated ||= extra.approx;
+      const period = extra.name + " " + extra.year;
+      if (ranges.at(-1) !== period) ranges.push(period);
+    }
     if (n === 1) cell.style.gridColumnStart = first.getUTCDay() + 1;
     if (named) cell.classList.add("named");
     else if (regular) cell.classList.add("regular");
@@ -830,12 +857,44 @@ function drawMonth() {
     if (holiday) cell.title = holiday.title;
     cell.setAttribute(
       "aria-label",
-      format(date(iso)) + (holiday ? " " + holiday.title : ""),
+      format(date(iso)) +
+        (holiday ? " " + holiday.title : "") +
+        (extra
+          ? ", " +
+            extra.day +
+            " " +
+            extra.name +
+            " " +
+            extra.year +
+            (extra.approx ? " estimated" : "")
+          : ""),
     );
     cell.onclick = () => goDay(iso);
     grid.append(cell);
   }
+  $("range").textContent = calendar
+    ? (ranges.join(" → ") || "Unavailable in this browser") +
+      (estimated ? " · estimated" : "")
+    : "";
 }
+const installed =
+  matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+$("installGuide").hidden =
+  installed || !matchMedia("(pointer: coarse)").matches;
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  $("installGuide").hidden = true;
+  $("install").hidden = false;
+  $("install").onclick = async () => {
+    $("install").hidden = true;
+    await event.prompt();
+    if ((await event.userChoice).outcome === "dismissed")
+      $("installGuide").hidden = false;
+  };
+});
+window.addEventListener("appinstalled", () => {
+  $("install").hidden = $("installGuide").hidden = true;
+});
 function connectionStatus() {
   $("offline").hidden = navigator.onLine;
 }

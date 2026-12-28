@@ -16,6 +16,7 @@
           ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       } catch {}
     </script>
+    <link rel="apple-touch-icon" href="assets/touch-180.png" />
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="canonical" href="https://arsxd.github.io/kerala-calendar/" />
     <meta property="og:type" content="website" />
@@ -26,9 +27,9 @@
     <meta property="og:image:alt" content="Tea gardens in Munnar, Kerala" />
     <meta name="theme-color" content="#15251d" />
     <link rel="stylesheet" href="assets/ui.css?v=f795a204e023" />
-    <link rel="stylesheet" href="style.css?v=bf877365068b" />
+    <link rel="stylesheet" href="style.css?v=54ee4a778f00" />
     <link rel="icon" href="icon.svg?v=39d915a596b4" />
-    <script defer src="assets/site.js?v=95c3897fb61c"></script>
+    <script defer src="assets/site.js?v=15794dc6c1fa"></script>
   </head>
   <body>
     <header>
@@ -90,6 +91,17 @@
         <div id="calendar">
           <div id="week" aria-hidden="true"></div>
           <div id="grid"></div>
+          <div class="date-options">
+            <label>Second date
+              <select id="alternate">
+                <option value="">Off</option>
+                <option value="malayalam">Malayalam</option>
+                <option value="islamic-civil">Hijri (estimate)</option>
+                <option value="indian">Saka</option>
+              </select>
+            </label>
+            <small id="range" role="status"></small>
+          </div>
         </div>
         <div id="agenda">
           <div id="monthBar">
@@ -127,7 +139,7 @@
           </div>
           <small id="scopeNote" hidden></small>
           <div id="list"></div>
-          <div id="prayer-preview"></div>
+          <div id="day-preview"></div>
         </div>
       </section>
       <section id="breaks" hidden>
@@ -201,6 +213,11 @@
             >Liquid Glass UI</a
           ></small
         >
+        </details>
+        <button id="install" hidden>Install Kerala Calendar</button>
+        <details id="installGuide" hidden>
+          <summary>Add to Home Screen</summary>
+          <p>On iPhone or iPad, open this page in Safari. Tap Share, then Add to Home Screen and Add. On Android, look in the browser menu for Install app or Add to Home screen.</p>
         </details>
       </footer>
     </main>
