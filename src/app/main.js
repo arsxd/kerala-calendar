@@ -3,6 +3,7 @@ import { App } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { createCalendar, fromPublished, towns, FIRST, LAST } from "./core.js";
 import "./app.css";
+import { search } from "./search.js";
 
 const L = {
   ml: { mark: "കേരള <span>കലണ്ടർ</span>", month: "മാസം", today: "ഇന്ന്", hol: "അവധികൾ", prev: "മുൻ മാസം", next: "അടുത്ത മാസം",
@@ -19,7 +20,7 @@ const L = {
     ctaT: "ഈ അവധികൾ നിങ്ങളുടെ ഫോൺ കലണ്ടറിൽ", ctaS: "ഒരിക്കൽ ചേർത്താൽ മതി, പുതിയ തീയതികൾ തനിയെ വരും",
     subT: "അവധികൾ ഫോൺ കലണ്ടറിൽ", subP: "ഒരിക്കൽ സബ്സ്ക്രൈബ് ചെയ്താൽ മതി. തിരുത്തലുകളും അടുത്ത വർഷത്തെ തീയതികളും തനിയെ വരും.",
     more: "മറ്റ് കലണ്ടറുകൾ (ബാങ്ക്, നിയന്ത്രിത അവധി)", adding: "ചേർക്കുന്നത്", s2: "ഏത് കലണ്ടർ ആപ്പ്?", s3: "ശരിയായോ എന്ന് നോക്കാം",
-    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
+    gsteps: "Google Calendar-ൽ ചേർക്കാൻ:", close: "അടയ്ക്കുക", find: "തിരയുക", findHint: "ഓണം, Eid, ചിങ്ങം, 15 May", findNone: "ഒന്നും കണ്ടില്ല. അവധിയുടെ പേരോ തീയതിയോ മാസമോ ടൈപ്പ് ചെയ്യൂ.", upcoming: "വരാനുള്ള അവധികൾ", office: "ഓഫീസ്", bankS2: "ബാങ്ക്", isOpen: "തുറക്കും", isClosed: "അവധി", bankOnly: "ബാങ്ക് അവധി", daysAgo: (n) => `${n} ദിവസം മുമ്പ്`, todayW: "ഇന്ന്", insT: "ഫോണിൽ ആപ്പ് പോലെ വെക്കാം", insS: "പരസ്യമില്ല. ഇന്റർനെറ്റ് ഇല്ലാതെയും തുറക്കും.", insB: "ഇൻസ്റ്റാൾ ചെയ്യുക", insIos: "Safari-യിൽ <b>Share</b> ബട്ടൺ അമർത്തി <b>Add to Home Screen</b> തിരഞ്ഞെടുക്കുക.", insMenu: "Chrome മെനു <b>⋮</b> തുറന്ന് <b>Add to Home screen</b> അമർത്തുക.", copy: "കോപ്പി", copied: "കോപ്പി ചെയ്തു",
     check: (d, n) => `കലണ്ടറിൽ <strong>${d}</strong> തുറക്കുക. <strong>${n}</strong> കാണണം. രണ്ടു തവണ കണ്ടാൽ, ഫയലും ഇംപോർട്ട് ചെയ്തിട്ടുണ്ടോ എന്ന് നോക്കുക.`,
     once: "ഒരു തവണത്തേക്ക് മാത്രം മതിയോ?", onceA: "2027 ഫയൽ ഡൗൺലോഡ് (.ics)", onceN: "ഇതിൽ തിരുത്തലുകൾ വരില്ല." },
   en: { mark: "Kerala <span>Calendar</span>", month: "Month", today: "Today", hol: "Holidays", prev: "Previous month", next: "Next month",
@@ -36,7 +37,7 @@ const L = {
     ctaT: "Get these holidays in your phone calendar", ctaS: "Subscribe once and new dates arrive by themselves",
     subT: "Holidays in your phone calendar", subP: "Subscribe once. Corrections and next year's dates arrive by themselves.",
     more: "Other calendars (bank, restricted)", adding: "Adding", s2: "Which calendar app?", s3: "Check it worked",
-    gsteps: "Adding to Google Calendar:", close: "Close", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
+    gsteps: "Adding to Google Calendar:", close: "Close", find: "Search", findHint: "Onam, ഈദ്, Chingam, 15 May", findNone: "Nothing found. Type a holiday, a date or a month.", upcoming: "Coming holidays", office: "Office", bankS2: "Bank", isOpen: "open", isClosed: "closed", bankOnly: "Bank holiday", daysAgo: (n) => `${n} days ago`, todayW: "today", insT: "Keep it on your phone like an app", insS: "No ads. Opens without internet.", insB: "Install", insIos: "In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.", insMenu: "Open the Chrome menu <b>⋮</b>, then tap <b>Add to Home screen</b>.", copy: "Copy", copied: "Copied",
     check: (d, n) => `Open <strong>${d}</strong> in your calendar. You should see <strong>${n}</strong>. If it appears twice, check you didn't also import the file.`,
     once: "Only want 2027?", onceA: "Download a one-time copy (.ics)", onceN: "It won't receive corrections." },
 };
@@ -58,7 +59,7 @@ const platform = () => {
   if (/iPhone|iPad|Macintosh/i.test(ua) && "ontouchend" in document) return "ios";
   return "desktop";
 };
-let P, S, listed, installPrompt;
+let P, S, data, listed, installPrompt;
 const installed = () => native || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const clampMonth = (iso) => { const d = iso < FIRST ? FIRST : iso > LAST ? LAST : iso; return [P.year(d), P.mon(d)]; };
 const $ = (s) => document.querySelector(s);
@@ -73,9 +74,11 @@ function render(anim) {
   document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === S.lang));
   $("#tabs").innerHTML = [["month", "grid"], ["today", "sun"], ["hol", "list"], ["sub", "plus"]]
     .map(([k, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${P.icon(i)}${t()[k]}</button>`).join("");
-  $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub }[S.tab]();
+  $("#view").innerHTML = `<h1 class="sr">Kerala Calendar</h1>` + { month, today, hol, sub, search: find }[S.tab]();
+  $("#find").innerHTML = P.icon("search");
+  $("#find").setAttribute("aria-label", t().find);
   // The Subscribe screen already carries the card.
-  $("#pop").innerHTML = S.tab === "sub" ? "" : installPopup();
+  $("#pop").innerHTML = S.tab === "sub" || S.tab === "search" ? "" : installPopup();
   document.body.classList.toggle("has-popup", Boolean($("#pop").firstChild));
   if (S.tab === "today") wireLeaf(anim);
 }
@@ -209,6 +212,33 @@ function hol() {
   </section>`;
 }
 
+function result(r) {
+  const n = P.daysUntil(P.today, r.iso), m = P.alt(r.iso, "malayalam", S.lang);
+  const when = n === 0 ? t().todayW : n > 0 ? t().inDays(n) : t().daysAgo(-n);
+  const name = r[S.lang] || r.en;
+  const tag = (label, closed) => `<span class="tag ${closed ? "shut" : ""}">${label} ${closed ? t().isClosed : t().isOpen}</span>`;
+  return `<button class="hit" data-goto="${r.iso}">
+    <span class="d"><b>${P.dom(r.iso)}</b><small>${S.lang === "ml" ? M(P.mon(r.iso)) : M(P.mon(r.iso)).slice(0, 3)}</small></span>
+    <span class="n"><strong>${P.esc(name)}</strong><small>${W(P.wd(r.iso))} · ${m.month} ${m.day} · ${when}</small>
+    <span class="tags">${r.kind === "bank" ? `<span class="tag shut">${t().bankOnly}</span>` : ""}${tag(t().office, P.officeClosed(r.iso))}${tag(t().bankS2, P.bankClosed(r.iso))}</span></span></button>`;
+}
+
+function results() {
+  if (!S.q.trim()) {
+    const next = data.holidays.filter((h) => h.date >= P.today).slice(0, 5);
+    return `<h3>${t().upcoming}</h3>${next.map((h) => result({ iso: h.date, en: h.en, ml: h.ml || h.en })).join("")}`;
+  }
+  const found = search(P, data, S.q);
+  return found.length ? found.map(result).join("") : `<p class="none">${t().findNone}</p>`;
+}
+
+function find() {
+  return `<section class="search">
+    <div class="box">${P.icon("search", 20)}<input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="${t().find}" placeholder="${t().findHint}" value="${P.esc(S.q)}" /></div>
+    <div id="results" aria-live="polite">${results()}</div>
+  </section>`;
+}
+
 function cta() {
   return `<button class="cta" data-tab="sub"><b>${t().ctaT}</b>${P.icon("right", 26)}<span>${t().ctaS}</span></button>`;
 }
@@ -309,7 +339,7 @@ function onClick(e) {
     installPrompt.userChoice.finally(() => { installPrompt = null; render(); });
   }
   else if ("dismiss" in d) { store.set("install", "dismissed"); render(); }
-  else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); }
+  else if (d.tab) { go(d.tab); render(); scrollTo(0, 0); if (d.tab === "search") $("#q").focus(); }
   else if (d.move) { let [y, m] = S.ym; m += +d.move; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } S.ym = [y, m]; render(); }
   else if (d.day || d.goto) {
     const iso = d.day || d.goto;
@@ -344,13 +374,14 @@ async function start() {
   // and uses its bundled copy when offline or slow.
   const read = (url) => (native ? get(BASE + url, { signal: AbortSignal.timeout(2500), cache: "no-cache" }).catch(() => get(url)) : get(url));
   const [calendar, bank, hijri, extra] = await Promise.all(["2027/calendar.json", "2027/bank.json", "data/hijri.json", "data/extra-holidays.json"].map(read));
-  const data = fromPublished({ calendar, bank, hijri, extra });
+  data = fromPublished({ calendar, bank, hijri, extra });
   const town = store.get("town");
   P = createCalendar({ ...data, town: towns[town] ? town : undefined });
   listed = { bankList: data.bankList, breaks: P.longBreaks(2027) };
   S = {
     tab: "month", lang: store.get("lang") === "en" ? "en" : "ml",
     sel: P.inRange(P.today) ? P.today : FIRST,
+    q: "",
     ym: null, list: store.get("list") === "bank" ? "bank" : "public", feed: "holidays", plat: platform(), copied: false,
     cal: P.calendars[store.get("cal")] ? store.get("cal") : "malayalam",
   };
@@ -358,6 +389,12 @@ async function start() {
   const view = fromLink();
   history.replaceState({ tab: S.tab }, "");
   document.addEventListener("click", onClick);
+  // Typing only redraws the results, so the keyboard stays up.
+  document.addEventListener("input", (e) => {
+    if (e.target.id !== "q") return;
+    S.q = e.target.value;
+    $("#results").innerHTML = results();
+  });
   document.addEventListener("change", (e) => {
     if (!e.target.matches(".town")) return;
     P.setTown(e.target.value); store.set("town", P.townName); render();
@@ -376,7 +413,7 @@ async function start() {
   // Keep "today" and the next prayer current.
   let current = P.today;
   const tick = () => {
-    if (document.querySelector(".tearing") || document.activeElement?.matches("select")) return;
+    if (document.querySelector(".tearing") || document.activeElement?.matches("select, input")) return;
     if (current !== P.today) {
       if (S.sel === current && P.inRange(P.today)) { S.sel = P.today; S.ym = clampMonth(S.sel); }
       current = P.today;

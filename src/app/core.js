@@ -22,12 +22,12 @@ const tithiMl = {
   Panchami: "പഞ്ചമി", Shashthi: "ഷഷ്ഠി", Saptami: "സപ്തമി", Ashtami: "അഷ്ടമി", Navami: "നവമി", Dashami: "ദശമി",
   Ekadashi: "ഏകാദശി", Dwadashi: "ദ്വാദശി", Trayodashi: "ത്രയോദശി", Chaturdashi: "ചതുർദശി", Pournami: "പൗർണമി", Amavasya: "അമാവാസി",
 };
-const mlMonthEn = {
+export const mlMonthEn = {
   "വൃശ്ചികം": "Vrischikam", "ധനു": "Dhanu", "മകരം": "Makaram", "കുംഭം": "Kumbham", "മീനം": "Meenam", "മേടം": "Medam",
   "ഇടവം": "Edavam", "മിഥുനം": "Midhunam", "കർക്കിടകം": "Karkidakam", "ചിങ്ങം": "Chingam", "കന്നി": "Kanni", "തുലാം": "Thulam",
 };
-const starNames = "Ashwathi Bharani Karthika Rohini Makayiram Thiruvathira Punartham Pooyam Ayilyam Makam Pooram Uthram Atham Chithira Chothi Vishakham Anizham Thrikketta Moolam Pooradam Uthradam Thiruvonam Avittam Chathayam Pooruruttathi Uthrattathi Revathi".split(" ");
-const starMl = "അശ്വതി ഭരണി കാർത്തിക രോഹിണി മകയിരം തിരുവാതിര പുണർതം പൂയം ആയില്യം മകം പൂരം ഉത്രം അത്തം ചിത്തിര ചോതി വിശാഖം അനിഴം തൃക്കേട്ട മൂലം പൂരാടം ഉത്രാടം തിരുവോണം അവിട്ടം ചതയം പൂരുരുട്ടാതി ഉത്രട്ടാതി രേവതി".split(" ");
+export const starNames = "Ashwathi Bharani Karthika Rohini Makayiram Thiruvathira Punartham Pooyam Ayilyam Makam Pooram Uthram Atham Chithira Chothi Vishakham Anizham Thrikketta Moolam Pooradam Uthradam Thiruvonam Avittam Chathayam Pooruruttathi Uthrattathi Revathi".split(" ");
+export const starMl = "അശ്വതി ഭരണി കാർത്തിക രോഹിണി മകയിരം തിരുവാതിര പുണർതം പൂയം ആയില്യം മകം പൂരം ഉത്രം അത്തം ചിത്തിര ചോതി വിശാഖം അനിഴം തൃക്കേട്ട മൂലം പൂരാടം ഉത്രാടം തിരുവോണം അവിട്ടം ചതയം പൂരുരുട്ടാതി ഉത്രട്ടാതി രേവതി".split(" ");
 const altMonths = {
   hijri: {
     en: ["Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani", "Jumada al-Awwal", "Jumada al-Thani", "Rajab", "Shaban", "Ramadan", "Shawwal", "Dhu al-Qadah", "Dhu al-Hijjah"],
@@ -55,6 +55,7 @@ const paths = {
   list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
   check: "M5 12.5l4.5 4.5L19 7.5",
   plus: "M12 5v14M5 12h14",
+  search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5",
   x: "M6 6l12 12M18 6L6 18",
   copy: "M9 9h11v11H9zM5 15H4V4h11v1",
 };

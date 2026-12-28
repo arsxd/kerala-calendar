@@ -71,3 +71,14 @@ test("long breaks start and end on days off and need at most two leave days", ()
     assert.ok(P.officeClosed(b.from) && P.officeClosed(b.to) && b.leave.length <= 2);
   }
 });
+
+// Transcribed from page 12 of the Kerala government calendar 2026 (December).
+// https://gad.kerala.gov.in/sites/default/files/inline-files/calender2026.pdf
+test("stars and Malayalam days match the government calendar for December 2026", () => {
+  const stars = "മകം പൂരം ഉത്രം അത്തം ചിത്തിര ചോതി വിശാഖം അനിഴം തൃക്കേട്ട മൂലം പൂരാടം ഉത്രാടം തിരുവോണം തിരുവോണം അവിട്ടം ചതയം പൂരുരുട്ടാതി ഉത്രട്ടാതി രേവതി അശ്വതി ഭരണി കാർത്തിക രോഹിണി തിരുവാതിര പുണർതം പൂയം ആയില്യം മകം പൂരം ഉത്രം അത്തം".split(" ");
+  stars.forEach((star, i) => {
+    const iso = `2026-12-${String(i + 1).padStart(2, "0")}`;
+    assert.equal(P.day(iso).star, star, iso);
+    assert.equal(P.alt(iso, "malayalam", "ml").day, i < 15 ? 15 + i : i - 14, iso);
+  });
+});
